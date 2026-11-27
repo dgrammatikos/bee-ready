@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bee Ready Spelling Practice</title>
+<title>Panda Bee Spelling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--honey2);outline-offset:2px}
 h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
 [hidden]{display:none!important}
-.comb{background-color:var(--honey);color:var(--onhoney);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48'%3E%3Cpath d='M0 0V8L13.856 16L27.713 8V0M13.856 16V32M0 48V40L13.856 32L27.713 40V48' fill='none' stroke='%232B1D0E' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E");background-size:41.57px 72px}
+.comb{background-color:var(--honey);color:var(--onhoney);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%23E8890C' stroke-opacity='.4' stroke-width='2.2' stroke-linecap='round' fill='none'%3E%3Ccircle cx='26' cy='26' r='7' fill='%23FFE48A' fill-opacity='.85'/%3E%3Cpath d='M26 10v5M26 37v5M10 26h5M37 26h5M15 15l3.5 3.5M33.5 33.5l3.5 3.5M15 37l3.5-3.5M33.5 18.5l3.5-3.5'/%3E%3C/g%3E%3Cg fill='%234CAF50' fill-opacity='.3'%3E%3Cpath d='M78 92c7-13 20-17 29-15-7 11-18 17-29 15z'/%3E%3Cpath d='M78 92c-3-13 4-24 13-29 3 11-4 22-13 29z'/%3E%3C/g%3E%3Ccircle cx='92' cy='26' r='3' fill='%23FF7A90' fill-opacity='.35'/%3E%3Ccircle cx='26' cy='94' r='3' fill='%235BB5F0' fill-opacity='.35'/%3E%3C/svg%3E");background-size:120px 120px}
 .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* header */
@@ -66,7 +66,21 @@ body.inbee .tabs{display:none}
 .hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
 .hero p{margin:12px 0 0;max-width:34em;font-size:18px}
 .art{display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:190px}
-.art .micsvg{width:120px;height:170px}
+.pandabtn{border:0;background:none;padding:0;width:170px;flex:none;cursor:pointer}
+.panda{display:block;width:100%;height:auto;overflow:visible}
+.panda .head{transform-box:fill-box;transform-origin:50% 85%}
+.panda .wings{transform-box:fill-box;transform-origin:50% 60%}
+.panda .mouth-open{opacity:0}
+.talking .panda .smile{opacity:0}
+.talking .panda .mouth-open{animation:talk .34s steps(1) infinite}
+.talking .panda .head{animation:bob 1s ease-in-out infinite}
+.talking .panda .wings{animation:flutter .22s ease-in-out infinite}
+@keyframes talk{0%{opacity:1}50%{opacity:.2}}
+@keyframes bob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes flutter{50%{transform:scaleY(.82)}}
+.countdown{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;background:#FFFDF6;color:#2B1D0E;border:3px solid #2B1D0E;border-radius:999px;padding:8px 18px 8px 10px;font:600 18px/1.2 var(--fd);box-shadow:4px 4px 0 rgba(43,29,14,.2)}
+.countdown b{font-size:26px}
+.countdown svg{width:34px;height:34px;flex:none}
 .placard{background:#FFFDF6;color:#2B1D0E;border:3px solid #2B1D0E;border-radius:14px;padding:14px 18px 12px;transform:rotate(-4deg);box-shadow:6px 6px 0 rgba(43,29,14,.25);text-align:center;margin-bottom:36px;min-width:150px}
 .placard small{display:block;font:800 13px/1 var(--fb);letter-spacing:.02em;color:#8A6A2E}
 .placard b{display:block;font:700 30px/1.1 var(--fd);margin-top:6px;overflow-wrap:anywhere}
@@ -107,7 +121,32 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 .col{display:grid;gap:14px;align-content:start}
 @media (min-width:960px) and (orientation:landscape),(min-width:1160px){.beegrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .stage{display:flex;align-items:center;gap:8px;border-radius:22px;padding:14px 16px 10px;border:3px solid var(--onhoney);min-height:170px}
-.stage .micsvg{width:92px;height:140px;flex:none}
+.stagepanda{width:104px;flex:none;align-self:flex-end}
+.stage{overflow:hidden;position:relative}
+.nightcap{display:none;margin:0;font:600 clamp(18px,2.1vw,22px)/1.3 var(--fd)}
+.captions-off #caption{display:none}.captions-off .nightcap{display:block}
+body.night .stage{padding-left:62px;padding-right:62px}
+body.night .stage::before,body.night .stage::after{content:"";position:absolute;top:0;bottom:0;width:48px;background:repeating-linear-gradient(90deg,#F7798F 0 12px,#E85D77 12px 24px);box-shadow:inset 0 -10px 0 rgba(43,29,14,.12)}
+body.night .stage::before{left:0;border-radius:0 26px 26px 0}
+body.night .stage::after{right:0;border-radius:26px 0 0 26px}
+.respanda{width:130px;margin-left:auto}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:15px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
+.nightcard{margin-top:18px;position:relative;background:linear-gradient(180deg,#FFF1F4,#FFFFFF 60%);border-color:#F6C9D3;color:#2B1D0E}
+.lights{height:26px;margin:-8px -6px 10px;background:radial-gradient(circle at 12px 14px,#FF7A90 6px,transparent 7px) 0 0/96px 26px,radial-gradient(circle at 36px 14px,#FFC93C 6px,transparent 7px) 0 0/96px 26px,radial-gradient(circle at 60px 14px,#6CC04A 6px,transparent 7px) 0 0/96px 26px,radial-gradient(circle at 84px 14px,#5BB5F0 6px,transparent 7px) 0 0/96px 26px;border-top:2px solid rgba(43,29,14,.25)}
+.nightbody{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nightbody>div{flex:1 1 340px}
+.nightbody h2{font-size:30px}
+.nightbody p{margin:8px 0 0}
+.nightbest{font-weight:800;color:#B4325A}
+.btn.big{min-height:60px;font-size:21px;padding:12px 30px;font-family:var(--fd);font-weight:600}
+.garden{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,4vw,48px);flex-wrap:wrap}
+.stalk{display:grid;justify-items:center;gap:6px;text-align:center}
+.stalk svg{width:110px;height:300px}
+.stalk b{font:600 20px/1 var(--fd)}
+.stalk span{font-weight:700;color:var(--muted);font-size:15px}
+.gardenpanda{width:150px;align-self:flex-end}
 .bubble{position:relative;flex:1;background:#FFFDF6;color:#2B1D0E;border:3px solid #2B1D0E;border-radius:18px;padding:12px 16px;min-height:96px;margin-bottom:10px}
 .bubble::before{content:"";position:absolute;left:-14px;top:30px;border:12px solid transparent;border-right-color:#2B1D0E;border-left:0}
 .bubble::after{content:"";position:absolute;left:-9px;top:33px;border:9px solid transparent;border-right-color:#FFFDF6;border-left:0}
@@ -217,7 +256,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 .prow .bar{height:16px}
 .prow .nums{font-weight:700;color:var(--muted);font-size:15px;white-space:nowrap}
 @media (max-width:640px){.prow{grid-template-columns:1fr}}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .kpi{background:var(--paper2);border-radius:18px;padding:14px 16px}
 .kpi b{display:block;font:700 clamp(30px,4vw,40px)/1 var(--fd)}
 .kpi span{font-weight:700;color:var(--muted);font-size:15px}
@@ -227,7 +266,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 .field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .field label,.field .fl{font-weight:800}
 .field p{margin:2px 0 0;font-size:15px;color:var(--muted)}
-.field input[type=text],.field select{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;font:inherit;font-size:16px;max-width:300px;width:100%}
+.field input[type=text],.field input[type=date],.field select{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;font:inherit;font-size:16px;max-width:300px;width:100%}
 .field input[type=range]{width:220px;accent-color:var(--honey2)}
 .sw{position:relative;width:64px;height:38px;border-radius:99px;border:0;background:var(--line);flex:none}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
@@ -235,39 +274,45 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 .stackfield{grid-template-columns:1fr}
 
 /* mic */
-.micsvg .waves path{opacity:.18}
-.talking .waves path{animation:wave 1.2s ease-in-out infinite}
-.talking .waves path:nth-child(2){animation-delay:.15s}.talking .waves path:nth-child(3){animation-delay:.3s}
-@keyframes wave{0%,100%{opacity:.2}50%{opacity:1}}
 @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.talking .waves path{animation:none;opacity:1}.tile.caret::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.talking .panda .head,.talking .panda .wings{animation:none}.talking .panda .mouth-open{animation:none;opacity:1}.tile.caret::after{animation:none}}
 
 @media (max-width:760px){
- .hero{grid-template-columns:1fr}.art{min-height:150px}.art .micsvg{width:90px;height:130px}
+ .hero{grid-template-columns:1fr}.art{min-height:150px}.pandabtn{width:120px}.respanda{width:90px}
  .levels,.opts,.kpis{grid-template-columns:1fr}
- .stage .micsvg{width:64px;height:100px}
+ .stagepanda{width:70px}body.night .stage{padding-left:40px;padding-right:40px}body.night .stage::before,body.night .stage::after{width:28px}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <clipPath id="micclip"><rect x="36" y="10" width="48" height="70" rx="24"/></clipPath>
-  <symbol id="micbody" viewBox="0 0 160 200">
-   <ellipse cx="60" cy="191" rx="46" ry="7" fill="#2B1D0E" opacity=".2"/>
-   <ellipse cx="60" cy="184" rx="34" ry="8" fill="#2B1D0E"/>
-   <rect x="56" y="112" width="8" height="72" rx="3" fill="#5A4430"/>
-   <path d="M44 84h32l-7 32H51z" fill="#3A2A19"/>
-   <rect x="38" y="74" width="44" height="12" rx="4" fill="#F2A900" stroke="#2B1D0E" stroke-width="2"/>
-   <rect x="36" y="10" width="48" height="70" rx="24" fill="#2B1D0E"/>
-   <g clip-path="url(#micclip)" stroke="#9C8263" stroke-width="2.2" opacity=".75"><path d="M30 22h60M30 30h60M30 38h60M30 46h60M30 54h60M30 62h60M30 70h60M48 0v90M60 0v90M72 0v90"/></g>
-   <path d="M44 24c-3 9-3 30 0 42" stroke="#fff" stroke-opacity=".4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  </symbol>
- </defs>
-</svg>
+<template id="pandaTpl"><svg class="panda" viewBox="0 0 200 222" aria-hidden="true">
+ <ellipse cx="100" cy="214" rx="62" ry="7" fill="#2B1D0E" opacity=".12"/>
+ <g class="wings" fill="#EAF7FF" stroke="#7CC4E8" stroke-width="3"><ellipse cx="46" cy="130" rx="32" ry="18" transform="rotate(-32 46 130)"/><ellipse cx="154" cy="130" rx="32" ry="18" transform="rotate(32 154 130)"/></g>
+ <ellipse cx="100" cy="162" rx="47" ry="45" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="4"/>
+ <path d="M58 150Q100 162 142 150L145 165Q100 177 55 165Z" fill="#FFC93C"/>
+ <path d="M57 178Q100 190 143 178L137 193Q100 204 63 193Z" fill="#FFC93C"/>
+ <ellipse cx="74" cy="204" rx="19" ry="11" fill="#3A2A1C"/><ellipse cx="126" cy="204" rx="19" ry="11" fill="#3A2A1C"/>
+ <ellipse cx="57" cy="152" rx="13" ry="22" fill="#3A2A1C" transform="rotate(28 57 152)"/>
+ <g transform="translate(20 12) rotate(22 140 132)"><rect x="131" y="106" width="20" height="50" rx="10" fill="#8BC34A" stroke="#3E6B1F" stroke-width="3"/><circle cx="137" cy="118" r="2" fill="#3E6B1F"/><circle cx="145" cy="128" r="2" fill="#3E6B1F"/><circle cx="137" cy="139" r="2" fill="#3E6B1F"/><circle cx="145" cy="148" r="1.8" fill="#3E6B1F"/></g>
+ <ellipse cx="143" cy="152" rx="13" ry="21" fill="#3A2A1C" transform="rotate(-30 143 152)"/>
+ <g class="head">
+  <path d="M80 42Q70 16 57 13M120 42Q130 16 143 13" stroke="#2B1D0E" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g stroke="#E8890C" stroke-width="2.5" stroke-linecap="round"><path d="M57 1v4M57 21v4M45 13h4M65 13h4M143 1v4M143 21v4M131 13h4M151 13h4"/></g>
+  <circle cx="57" cy="13" r="8" fill="#FFC93C" stroke="#E8890C" stroke-width="2.5"/><circle cx="143" cy="13" r="8" fill="#FFC93C" stroke="#E8890C" stroke-width="2.5"/>
+  <circle cx="57" cy="52" r="18" fill="#3A2A1C"/><circle cx="143" cy="52" r="18" fill="#3A2A1C"/>
+  <ellipse cx="100" cy="84" rx="57" ry="51" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="4"/>
+  <ellipse cx="77" cy="82" rx="15" ry="19" fill="#3A2A1C" transform="rotate(28 77 82)"/><ellipse cx="123" cy="82" rx="15" ry="19" fill="#3A2A1C" transform="rotate(-28 123 82)"/>
+  <circle cx="79" cy="82" r="6.5" fill="#fff"/><circle cx="80" cy="83" r="3.6" fill="#2B1D0E"/><circle cx="78" cy="80.5" r="1.6" fill="#fff"/>
+  <circle cx="121" cy="82" r="6.5" fill="#fff"/><circle cx="122" cy="83" r="3.6" fill="#2B1D0E"/><circle cx="120" cy="80.5" r="1.6" fill="#fff"/>
+  <ellipse cx="62" cy="105" rx="10" ry="6.5" fill="#FF9EB5" opacity=".85"/><ellipse cx="138" cy="105" rx="10" ry="6.5" fill="#FF9EB5" opacity=".85"/>
+  <path d="M92 98Q100 93 108 98Q105 106 100 107Q95 106 92 98Z" fill="#2B1D0E"/>
+  <path class="smile" d="M89 111Q100 122 111 111" stroke="#2B1D0E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse class="mouth-open" cx="100" cy="116" rx="8" ry="7" fill="#D9534F" stroke="#2B1D0E" stroke-width="2.5"/>
+ </g>
+</svg></template>
 
 <header class="top">
- <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="14" cy="11" rx="7" ry="5" fill="#fff" stroke="#2B1D0E" stroke-width="2" transform="rotate(-28 14 11)"/><ellipse cx="25" cy="10" rx="6" ry="4.5" fill="#fff" stroke="#2B1D0E" stroke-width="2" transform="rotate(24 25 10)"/><ellipse cx="20" cy="24" rx="13" ry="10" fill="#FFC93C" stroke="#2B1D0E" stroke-width="2.4"/><path d="M16 14.6c-2 5.8-2 12.4 0 18.8M24 14.6c2 5.8 2 12.4 0 18.8" stroke="#2B1D0E" stroke-width="3.4" fill="none"/><circle cx="29" cy="22" r="1.6" fill="#2B1D0E"/></svg><span>Bee Ready</span></div>
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 9Q11 3 7 3M26 9Q29 3 33 3" stroke="#2B1D0E" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="7" cy="3.5" r="3" fill="#FFC93C" stroke="#E8890C"/><circle cx="33" cy="3.5" r="3" fill="#FFC93C" stroke="#E8890C"/><circle cx="9" cy="13" r="6" fill="#3A2A1C"/><circle cx="31" cy="13" r="6" fill="#3A2A1C"/><ellipse cx="20" cy="23" rx="15" ry="13.5" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="2"/><ellipse cx="14.5" cy="22" rx="4" ry="5" fill="#3A2A1C" transform="rotate(28 14.5 22)"/><ellipse cx="25.5" cy="22" rx="4" ry="5" fill="#3A2A1C" transform="rotate(-28 25.5 22)"/><circle cx="15" cy="22" r="1.6" fill="#fff"/><circle cx="25" cy="22" r="1.6" fill="#fff"/><ellipse cx="11" cy="28" rx="2.6" ry="1.7" fill="#FF9EB5"/><ellipse cx="29" cy="28" rx="2.6" ry="1.7" fill="#FF9EB5"/><path d="M18.3 26.5q1.7-1 3.4 0-1 1.8-1.7 1.8t-1.7-1.8z" fill="#2B1D0E"/><path d="M17.5 30q2.5 2 5 0" stroke="#2B1D0E" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>Panda Bee</span></div>
  <nav class="tabs" aria-label="Sections">
   <button data-view="practice" class="on">Practice</button>
   <button data-view="study">Study</button>
@@ -281,12 +326,13 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 <section id="v-practice">
  <div class="hero comb">
   <div>
-   <h1 id="hello">Ready for the bee?</h1>
-   <p>All 450 words from the 2026-2027 School Spelling Bee Study List. The judge says the word out loud, you ask your questions, then you spell it.</p>
+   <h1 id="hello">Ready for the Panda Bee?</h1>
+   <p>All 450 words from the 2026-2027 School Spelling Bee Study List. The Panda judge says the word out loud, you ask your questions, then you spell it.</p>
+   <p class="countdown" id="countdown" hidden></p>
   </div>
-  <div class="art" aria-hidden="true">
-   <svg class="micsvg" viewBox="0 0 160 200"><use href="#micbody" xlink:href="#micbody"/><g class="waves" fill="none" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"><path d="M98 30a20 20 0 0 1 0 30"/><path d="M110 20a34 34 0 0 1 0 50"/><path d="M122 10a48 48 0 0 1 0 70"/></g></svg>
-   <div class="placard"><small>SPELLER</small><b id="placardName">Speller</b><span class="num">No. 1</span></div>
+  <div class="art">
+   <button class="pandabtn talker" id="pandaBtn" aria-label="Say hi to the Panda Bee"><span class="panda-slot"></span></button>
+   <div class="placard" aria-hidden="true"><small>SPELLER</small><b id="placardName">Nora</b><span class="num" id="placardNum">No. 1</span></div>
   </div>
  </div>
  <div class="wrap">
@@ -303,6 +349,13 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
    <div><h2 class="lbl">Time limit per word</h2><div class="seg" data-set="timer"><button data-v="0">No timer</button><button data-v="60">1 minute</button><button data-v="90">1.5 minutes</button></div></div>
    <div class="startrow"><button class="btn primary" id="startBtn">Start the bee</button><button class="btn" id="soundBtn">Test sound</button><span id="poolInfo"></span></div>
    <p class="soundtip">No sound on the iPad? Turn off Silent Mode (the bell in Control Center), turn the volume up, and check that no Bluetooth headphones are connected.</p>
+  </div>
+  <div class="panel nightcard">
+   <div class="lights" aria-hidden="true"></div>
+   <div class="nightbody">
+    <div><h2>Bee Night</h2><p>Practice it just like the real thing. The judge calls you up to the microphone, one miss ends the night, letters can't be erased, and the judge's words stay off the screen. Every right word gets applause!</p><p class="nightbest" id="nightBest"></p></div>
+    <button class="btn honey big" id="nightBtn">Start Bee Night</button>
+   </div>
   </div>
   <details class="how panel">
    <summary>How the real spelling bee works</summary>
@@ -330,8 +383,8 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
  <div class="beegrid" id="beegrid">
   <div class="col">
    <div class="stage comb" id="stage">
-    <svg class="micsvg" viewBox="0 0 160 200" aria-hidden="true"><use href="#micbody" xlink:href="#micbody"/><g class="waves" fill="none" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"><path d="M98 30a20 20 0 0 1 0 30"/><path d="M110 20a34 34 0 0 1 0 50"/><path d="M122 10a48 48 0 0 1 0 70"/></g></svg>
-    <div class="bubble"><div class="who">THE JUDGE SAYS</div><p id="caption" aria-live="polite">Listen for your word.</p></div>
+    <div class="stagepanda talker"><span class="panda-slot"></span></div>
+    <div class="bubble"><div class="who" id="who">THE JUDGE SAYS</div><p id="caption" aria-live="polite">Listen for your word.</p><p class="nightcap">Listen carefully, and use the buttons to ask the judge anything you need.</p></div>
    </div>
    <p class="nospeech" id="soundHelp" hidden>Can't hear the judge? Turn off Silent Mode (swipe down from the top-right corner and tap the bell), turn the volume up, and check for Bluetooth headphones. Then tap Say it again.</p>
    <p class="nospeech" id="noSpeech" hidden>This browser can't speak out loud, so the judge's words will only show on screen.</p>
@@ -361,6 +414,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
  <div class="reshero comb">
   <div class="bigscore" id="resScore">0 of 0</div>
   <div><h1 id="resMsg">Nice work!</h1><p id="resSub" style="margin:8px 0 0;font-size:18px"></p></div>
+  <div class="respanda talker"><span class="panda-slot"></span></div>
  </div>
  <div class="wrap">
   <div class="actions" id="resActions"></div>
@@ -395,6 +449,11 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
    <div id="prows"></div>
   </div>
   <div class="panel" style="margin-top:18px">
+   <h2 style="font-size:26px">Nora's bamboo garden</h2>
+   <p class="muted" style="margin:6px 0 12px">Every 10 words learned grows a new piece of bamboo. Fill all three stalks to the top!</p>
+   <div class="garden" id="garden"></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
    <h2 style="font-size:26px">Tricky words</h2>
    <p class="muted" style="margin:6px 0 12px">Words that were missed. Spell one right twice in a row to clear it.</p>
    <div class="chips" id="trickyChips" style="max-height:none"></div>
@@ -409,6 +468,8 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
   <div class="panel form">
    <h1 style="font-size:clamp(30px,4vw,42px);margin-bottom:10px">Options</h1>
    <div class="field"><div><label for="optName">Speller's name</label><p>The judge will use it when giving each word.</p></div><input type="text" id="optName" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="First name"></div>
+   <div class="field"><div><label for="optNum">Speller number</label><p>Shown on the placard and called out on Bee Night.</p></div><input type="text" id="optNum" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+   <div class="field"><div><label for="optDate">Spelling bee date</label><p>For the countdown on the home screen.</p></div><input type="date" id="optDate"></div>
    <div class="field"><div><label for="optVoice">Judge's voice</label><p>Automatic picks the clearest English voice Safari offers. If you downloaded an Enhanced or Premium voice in the iPad's Settings and it shows in this list, pick it here, or try "iPad's voice setting." If the judge goes quiet after a change, switch back to Automatic.</p></div><div style="display:grid;gap:8px;justify-items:end"><select id="optVoice"></select><button class="btn" id="testVoice">Test the voice</button></div></div>
    <div class="field"><div><label for="optRate">Speaking speed</label><p id="rateLbl">Normal</p></div><input type="range" id="optRate" min="0.6" max="1.2" step="0.05"></div>
    <div class="field"><div><span class="fl" id="l-echo">Say each letter as it's tapped</span><p>Like spelling out loud on stage.</p></div><button class="sw" role="switch" data-opt="echo" aria-labelledby="l-echo"></button></div>
@@ -436,7 +497,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"shoot","l":1,"p":"verb","d":"to send something flying through the air toward a target","s":"Maya likes to shoot baskets in the driveway after school.","o":"Old English"},
 {"w":"claws","l":1,"p":"plural noun","d":"the sharp, curved nails on the feet of an animal or bird","s":"The kitten used its claws to climb the tree.","o":"Old English"},
 {"w":"winter","l":1,"p":"noun","d":"the coldest season of the year, between fall and spring","s":"We go sledding every winter when it snows.","o":"Old English"},
-{"w":"yellow","l":1,"p":"adjective","d":"having the color of a lemon or a ripe banana","s":"She wore a yellow raincoat on the stormy day.","o":"Old English"},
+{"w":"yellow","l":1,"p":"adjective","d":"having the color of a lemon or a ripe banana","s":"Nora painted a big yellow sun on her picture.","o":"Old English"},
 {"w":"mouth","l":1,"p":"noun","d":"the opening in your face that you use to eat and speak","s":"Please don't talk with food in your mouth.","o":"Old English"},
 {"w":"paper","l":1,"p":"noun","d":"a thin material made from wood pulp, used for writing, printing, and wrapping","s":"Write your name at the top of the paper.","o":"Greek, through Latin and French"},
 {"w":"inside","l":1,"p":"adverb","d":"in or into a building, room, or other space","s":"When it started to rain, we went inside.","o":"English"},
@@ -446,16 +507,16 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"wind","l":1,"p":"noun","d":"moving air, especially a strong breeze","s":"The wind blew my hat right off my head.","o":"Old English","n":"This is the \"wind\" that rhymes with \"pinned.\""},
 {"w":"good","l":1,"p":"adjective","d":"pleasing, helpful, or of high quality","s":"That was a really good book.","o":"Old English"},
 {"w":"bunny","l":1,"p":"noun","d":"a rabbit, especially a young or small one","s":"The bunny wiggled its nose and hopped away.","o":"English"},
-{"w":"silly","l":1,"p":"adjective","d":"playful and a little foolish, in a funny way","s":"My little brother made silly faces at dinner.","o":"Old English"},
+{"w":"silly","l":1,"p":"adjective","d":"playful and a little foolish, in a funny way","s":"Nora made silly faces at the baby panda.","o":"Old English"},
 {"w":"stars","l":1,"p":"plural noun","d":"the bright points of light you see in the night sky","s":"We counted the stars from our tent.","o":"Old English"},
-{"w":"hello","l":1,"p":"interjection","d":"a word used to greet someone","s":"Say hello to your new classmate.","o":"English"},
+{"w":"hello","l":1,"p":"interjection","d":"a word used to greet someone","s":"Say hello to the baby panda at the zoo.","o":"English"},
 {"w":"shell","l":1,"p":"noun","d":"the hard outer covering of an animal like a snail, turtle, or clam, or of an egg or nut","s":"I found a pink shell on the beach.","o":"Old English"},
 {"w":"easy","l":1,"p":"adjective","d":"not hard to do","s":"The first math problem was easy.","o":"French"},
 {"w":"shift","l":1,"p":"verb","d":"to move or change from one place or position to another","s":"Please shift your chair so I can get by.","o":"Old English"},
 {"w":"seal","l":1,"p":"noun","d":"a sea animal with flippers and a sleek body that lives in cold waters","s":"The seal balanced a ball on its nose at the aquarium.","o":"Old English"},
 {"w":"crack","l":1,"p":"noun","d":"a thin line where something has split but not broken all the way apart","s":"There is a crack in the sidewalk in front of our house.","o":"Old English"},
 {"w":"apple","l":1,"p":"noun","d":"a round fruit with red, green, or yellow skin","s":"I packed an apple in my lunch box.","o":"Old English"},
-{"w":"shine","l":1,"p":"verb","d":"to give off or reflect bright light","s":"The stars shine brightly on a clear night.","o":"Old English"},
+{"w":"shine","l":1,"p":"verb","d":"to give off or reflect bright light","s":"The sun will shine all day long, just like Nora's smile.","o":"Old English"},
 {"w":"spray","l":1,"p":"noun","d":"a mist of tiny drops of liquid","s":"The spray from the waterfall cooled us off.","o":"Dutch"},
 {"w":"rabbit","l":1,"p":"noun","d":"a small furry animal with long ears and a short, fluffy tail","s":"A rabbit nibbled the lettuce in our garden.","o":"English, probably from French"},
 {"w":"frozen","l":1,"p":"adjective","d":"turned to ice, or made very cold","s":"We went skating on the frozen pond.","o":"Old English"},
@@ -479,7 +540,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"feed","l":1,"p":"verb","d":"to give food to a person or animal","s":"It is my job to feed the goldfish.","o":"Old English"},
 {"w":"speak","l":1,"p":"verb","d":"to say words out loud; to talk","s":"Please speak clearly so everyone can hear you.","o":"Old English"},
 {"w":"flock","l":1,"p":"noun","d":"a group of birds or sheep that stay together","s":"A flock of geese flew over the school.","o":"Old English"},
-{"w":"sparkle","l":1,"p":"verb","d":"to shine with many small flashes of light","s":"The snow seemed to sparkle in the sunshine.","o":"English"},
+{"w":"sparkle","l":1,"p":"verb","d":"to shine with many small flashes of light","s":"Nora's eyes sparkle every time she sees a panda.","o":"English"},
 {"w":"hopped","l":1,"p":"past tense verb","d":"moved by making small, quick jumps","s":"The frog hopped onto a lily pad.","o":"Old English"},
 {"w":"dirt","l":1,"p":"noun","d":"loose earth or soil; also, anything that makes something unclean","s":"The puppy dug a hole in the dirt.","o":"Old Norse"},
 {"w":"hurt","l":1,"p":"verb","d":"to cause pain or injury","s":"I hurt my elbow when I fell off my scooter.","o":"French"},
@@ -497,7 +558,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"truth","l":1,"p":"noun","d":"what is real or what actually happened","s":"Always tell the truth, even when it is hard.","o":"Old English"},
 {"w":"tallest","l":1,"p":"adjective","d":"the most tall; taller than all the others","s":"Jamal is the tallest kid in our class.","o":"English"},
 {"w":"cliffs","l":1,"p":"plural noun","d":"high, steep walls of rock","s":"Seabirds build nests on the cliffs by the ocean.","o":"Old English"},
-{"w":"crunch","l":1,"p":"verb","d":"to chew or crush something with a loud, cracking noise","s":"I love to crunch on fresh carrots.","o":"English, imitating the sound"},
+{"w":"crunch","l":1,"p":"verb","d":"to chew or crush something with a loud, cracking noise","s":"Nora loves to crunch on a cold pickle.","o":"English, imitating the sound"},
 {"w":"sweater","l":1,"p":"noun","d":"a warm knitted shirt, often with long sleeves","s":"Wear a sweater, because it's chilly outside.","o":"English"},
 {"w":"money","l":1,"p":"noun","d":"coins and paper bills used to buy things","s":"I saved my money to buy a new book.","o":"Latin, through French"},
 {"w":"cabin","l":1,"p":"noun","d":"a small, simple house, often made of logs","s":"We stayed in a cabin in the mountains.","o":"Latin, through French"},
@@ -530,7 +591,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"indoors","l":1,"p":"adverb","d":"inside a building","s":"We played board games indoors because of the storm.","o":"English"},
 {"w":"holiday","l":1,"p":"noun","d":"a special day of celebration when many people do not work or go to school","s":"Thanksgiving is my favorite holiday.","o":"Old English, from words meaning \"holy day\""},
 {"w":"entire","l":1,"p":"adjective","d":"whole; complete","s":"We ate the entire pizza.","o":"Latin, through French"},
-{"w":"mustard","l":1,"p":"noun","d":"a yellow, tangy sauce often put on hot dogs and sandwiches","s":"I like mustard on my pretzel.","o":"Latin, through French"},
+{"w":"mustard","l":1,"p":"noun","d":"a yellow, tangy sauce often put on hot dogs and sandwiches","s":"Nora likes mustard on her ham sandwich.","o":"Latin, through French"},
 {"w":"medium","l":1,"p":"adjective","d":"in the middle in size or amount; not big and not small","s":"I would like a medium bowl of popcorn, please.","o":"Latin"},
 {"w":"afraid","l":1,"p":"adjective","d":"feeling fear; scared","s":"My dog is afraid of thunder.","o":"French, through English"},
 {"w":"source","l":1,"p":"noun","d":"the place or thing that something comes from","s":"The sun is our main source of light.","o":"Latin, through French"},
@@ -540,7 +601,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"bamboo","l":1,"p":"noun","d":"a tall, fast-growing grass with hard, hollow stems","s":"Pandas eat bamboo almost all day long.","o":"Malay, through Dutch"},
 {"w":"always","l":1,"p":"adverb","d":"at all times; every time","s":"I always brush my teeth before bed.","o":"Old English"},
 {"w":"morning","l":1,"p":"noun","d":"the early part of the day, from sunrise until noon","s":"I eat breakfast every morning.","o":"English"},
-{"w":"lovely","l":1,"p":"adjective","d":"beautiful or very pleasant","s":"What a lovely garden you have!","o":"Old English"},
+{"w":"lovely","l":1,"p":"adjective","d":"beautiful or very pleasant","s":"What a lovely, sunny day for a picnic!","o":"Old English"},
 {"w":"grandfather","l":1,"p":"noun","d":"the father of your mother or father","s":"My grandfather taught me how to fish.","o":"French and Old English"},
 {"w":"peer","l":1,"p":"verb","d":"to look closely or carefully, as if trying to see something clearly","s":"We had to peer through the fog to find the trail.","o":"English","n":"\"Peer\" can also be a noun meaning a person who is the same age as you."},
 {"w":"peach","l":1,"p":"noun","d":"a soft, juicy fruit with fuzzy skin and a large pit","s":"The peach was so ripe that juice ran down my chin.","o":"Latin, through French, from words meaning \"Persian apple\""},
@@ -570,7 +631,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"ginger","l":1,"p":"noun","d":"a plant root with a spicy flavor, used in cooking","s":"Mom added ginger to the cookies.","o":"Sanskrit, through Greek and Latin"},
 {"w":"hiking","l":1,"p":"noun","d":"taking long walks in nature, such as on trails or in the mountains","s":"Our family goes hiking every fall.","o":"English"},
 {"w":"result","l":1,"p":"noun","d":"something that happens because of something else","s":"The result of all her practice was a perfect score.","o":"Latin"},
-{"w":"tangy","l":1,"p":"adjective","d":"having a sharp, strong taste, like lemon","s":"The lemonade was sweet and tangy.","o":"English, from Old Norse"},
+{"w":"tangy","l":1,"p":"adjective","d":"having a sharp, strong taste, like lemon","s":"The pickle was salty and tangy, just how Nora likes it.","o":"English, from Old Norse"},
 {"w":"grumpily","l":1,"p":"adverb","d":"in a cranky, bad-tempered way","s":"My brother grumpily got out of bed.","o":"English"},
 {"w":"seventy","l":1,"p":"noun","d":"the number 70; seven times ten","s":"My grandmother turned seventy last week.","o":"Old English"},
 {"w":"soared","l":1,"p":"past tense verb","d":"flew high in the air","s":"The eagle soared high above the canyon.","o":"Latin, through French"},
@@ -582,7 +643,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"lunar","l":2,"p":"adjective","d":"having to do with the moon","s":"Tonight there will be a lunar eclipse.","o":"Latin"},
 {"w":"woven","l":2,"p":"adjective","d":"made by lacing threads or strips over and under each other","s":"She carried a woven basket to the market.","o":"Old English"},
 {"w":"granola","l":2,"p":"noun","d":"a crunchy mix of oats, nuts, and dried fruit, often eaten for breakfast","s":"I sprinkle granola on my yogurt.","o":"English, from a trademark"},
-{"w":"laughter","l":2,"p":"noun","d":"the sound of laughing","s":"The room filled with laughter at the funny movie.","o":"Old English"},
+{"w":"laughter","l":2,"p":"noun","d":"the sound of laughing","s":"The room filled with laughter at Nora's silly joke.","o":"Old English"},
 {"w":"lounge","l":2,"p":"verb","d":"to sit or lie in a relaxed, lazy way","s":"We like to lounge by the pool on hot days.","o":"English"},
 {"w":"duration","l":2,"p":"noun","d":"the length of time that something lasts","s":"We stayed inside for the duration of the storm.","o":"Latin"},
 {"w":"examine","l":2,"p":"verb","d":"to look at something very carefully","s":"The doctor will examine your sore throat.","o":"Latin, through French"},
@@ -593,7 +654,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"atmosphere","l":2,"p":"noun","d":"the layer of air that surrounds the earth","s":"The rocket zoomed up through the atmosphere.","o":"Greek"},
 {"w":"helium","l":2,"p":"noun","d":"a very light gas used to make balloons float","s":"The balloons were filled with helium.","o":"Greek, from the word for \"sun\""},
 {"w":"annoyance","l":2,"p":"noun","d":"a feeling of being bothered or irritated","s":"The buzzing fly was a big annoyance during dinner.","o":"French"},
-{"w":"cuddle","l":2,"p":"verb","d":"to hold someone close in your arms to show love","s":"I like to cuddle with my puppy on the couch.","o":"English"},
+{"w":"cuddle","l":2,"p":"verb","d":"to hold someone close in your arms to show love","s":"Nora likes to cuddle her stuffed panda at bedtime.","o":"English"},
 {"w":"basement","l":2,"p":"noun","d":"the part of a building that is below the ground","s":"We keep our holiday decorations in the basement.","o":"English"},
 {"w":"butterflies","l":2,"p":"plural noun","d":"insects with large, colorful wings","s":"Butterflies fluttered around the flower garden.","o":"Old English"},
 {"w":"sniffling","l":2,"p":"verb","d":"sniffing again and again, as when you have a cold or are crying","s":"Leo was sniffling all day because of his cold.","o":"English"},
@@ -650,7 +711,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"pamphlet","l":2,"p":"noun","d":"a small, thin booklet with paper covers that gives information","s":"The nurse handed us a pamphlet about healthy eating.","o":"English, from Latin"},
 {"w":"desperate","l":2,"p":"adjective","d":"feeling hopeless and willing to try anything; also, wanting something very much","s":"The lost hikers were desperate for water.","o":"Latin"},
 {"w":"piñata","l":2,"p":"noun","d":"a decorated container filled with candy and toys that is broken open with a stick at a party","s":"Everyone cheered when the piñata finally broke.","o":"Spanish","say":"pin-yah-tuh"},
-{"w":"territory","l":2,"p":"noun","d":"an area of land that belongs to or is controlled by a person, an animal, or a government","s":"Wolves will defend their territory from other packs.","o":"Latin"},
+{"w":"territory","l":2,"p":"noun","d":"an area of land that belongs to or is controlled by a person, an animal, or a government","s":"A giant panda marks its territory in the bamboo forest.","o":"Latin"},
 {"w":"monorail","l":2,"p":"noun","d":"a train that runs on a single rail","s":"We rode the monorail around the theme park.","o":"Greek and English"},
 {"w":"alphabetical","l":2,"p":"adjective","d":"arranged in the order of the letters of the alphabet","s":"Put the spelling words in alphabetical order.","o":"Greek, through Latin"},
 {"w":"prejudice","l":2,"p":"noun","d":"an unfair opinion about a person or group, formed without knowing the facts","s":"Judging someone by the way they look is a kind of prejudice.","o":"Latin, through French"},
@@ -730,7 +791,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"mewling","l":3,"p":"verb","d":"crying weakly, like a baby or a kitten","s":"We heard the kittens mewling in the barn.","o":"English, imitating the sound"},
 {"w":"panoramic","l":3,"p":"adjective","d":"showing a wide, sweeping view of an area","s":"The mountaintop gave us a panoramic view of the valley.","o":"Greek"},
 {"w":"gauntlets","l":3,"p":"plural noun","d":"heavy gloves with long cuffs, like the ones knights wore with armor","s":"The knight pulled on his metal gauntlets before the joust.","o":"French"},
-{"w":"appetizing","l":3,"p":"adjective","d":"looking or smelling good enough to eat","s":"The bakery window was full of appetizing cakes.","o":"Latin, through French"},
+{"w":"appetizing","l":3,"p":"adjective","d":"looking or smelling good enough to eat","s":"The ham and pickle sandwich looked very appetizing.","o":"Latin, through French"},
 {"w":"prospective","l":3,"p":"adjective","d":"likely to happen or become something in the future","s":"The coach met with prospective players for next year's team.","o":"Latin"},
 {"w":"preconception","l":3,"p":"noun","d":"an opinion formed before you have enough information","s":"My preconception that I would hate sushi turned out to be wrong.","o":"Latin"},
 {"w":"hemisphere","l":3,"p":"noun","d":"one half of the earth or of a sphere","s":"The United States is in the Northern Hemisphere.","o":"Greek, through Latin"},
@@ -746,7 +807,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"imperial","l":3,"p":"adjective","d":"having to do with an empire or an emperor","s":"The imperial palace had hundreds of rooms.","o":"Latin"},
 {"w":"generator","l":3,"p":"noun","d":"a machine that makes electricity","s":"When the power went out, we turned on the generator.","o":"Latin"},
 {"w":"Doberman","l":3,"p":"noun","d":"a large dog with a short, smooth, dark coat, often used as a guard dog","s":"The Doberman stood guard by the gate.","o":"German, after Louis Dobermann, a German dog breeder"},
-{"w":"inanimate","l":3,"p":"adjective","d":"not alive","s":"A rock is an inanimate object.","o":"Latin"},
+{"w":"inanimate","l":3,"p":"adjective","d":"not alive","s":"Nora's stuffed panda is an inanimate object, but she talks to it anyway.","o":"Latin"},
 {"w":"sentinels","l":3,"p":"plural noun","d":"guards who keep watch","s":"Two sentinels stood at the castle gate all night.","o":"French, from Italian"},
 {"w":"subscription","l":3,"p":"noun","d":"an arrangement to receive something regularly, like a magazine, by paying ahead of time","s":"I got a subscription to a science magazine for my birthday.","o":"Latin"},
 {"w":"procession","l":3,"p":"noun","d":"a group of people moving forward in an orderly line, like a parade","s":"The wedding procession walked slowly down the aisle.","o":"Latin, through French"},
@@ -808,7 +869,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 {"w":"a cappella","l":3,"p":"adverb","d":"sung without musical instruments","s":"The choir sang the song a cappella.","o":"Italian, meaning \"in the style of the chapel\""},
 {"w":"Amharic","l":3,"p":"proper noun","d":"the official language of Ethiopia","s":"Our friend from Ethiopia taught us to say hello in Amharic.","o":"English, from Amhara, a region of Ethiopia"},
 {"w":"Gloucester","l":3,"p":"proper noun","d":"a city in England; also, a fishing town in Massachusetts","s":"Fishing boats sail out of the harbor in Gloucester, Massachusetts.","o":"Old English","say":"gloss-ter"},
-{"w":"prosciutto","l":3,"p":"noun","d":"a thinly sliced Italian ham that is cured and dried, not cooked","s":"The sandwich had prosciutto, cheese, and tomatoes.","o":"Italian"},
+{"w":"prosciutto","l":3,"p":"noun","d":"a thinly sliced Italian ham that is cured and dried, not cooked","s":"Prosciutto is a fancy Italian ham that Nora loves.","o":"Italian"},
 {"w":"chitinous","l":3,"p":"adjective","d":"made of chitin, the tough material that forms the shells of insects and crabs","s":"Beetles are protected by their hard, chitinous shells.","o":"French, from a Greek word meaning \"tunic\"","say":"kite-in-us"},
 {"w":"Krio","l":3,"p":"proper noun","d":"a language based on English that is spoken in Sierra Leone","s":"Many people in Sierra Leone speak Krio.","o":"probably from the English word \"creole\"","say":"kree-oh"},
 {"w":"Addis Ababa","l":3,"p":"proper noun","d":"the capital city of Ethiopia","s":"Addis Ababa sits high in the mountains of Ethiopia.","o":"Amharic, meaning \"new flower\""},
@@ -890,16 +951,18 @@ const ICON={check:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/
 let WORDS=[];
 try{WORDS=JSON.parse($('#words-data').textContent)}catch(e){WORDS=[]}
 WORDS.forEach((w,i)=>{w.id=i});
+$$('.panda-slot').forEach(el=>el.replaceWith(document.getElementById('pandaTpl').content.cloneNode(true)));
 const LV={1:'One Bee',2:'Two Bee',3:'Three Bee'};
 const LVsub={1:'Starter words',2:'Middle words',3:'Hardest words'};
 
 /* saved data (this browser only) */
 const KEY='beeReady.v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
-const S={settings:Object.assign({name:'',voice:'',rate:0.9,echo:true,captions:true,strict:false,layout:'qwerty',mic:true,readback:false},saved.settings||{}),
- stats:saved.stats||{},best:saved.best||0,
+const S={settings:Object.assign({name:'',voice:'',rate:0.9,echo:true,captions:true,strict:false,layout:'qwerty',mic:true,readback:false,num:'1',beeDate:'2026-12-11'},saved.settings||{}),
+ stats:saved.stats||{},best:saved.best||0,nightBest:saved.nightBest||0,
  setup:Object.assign({levels:[1],which:'all',count:'20',sudden:'0',timer:'0'},saved.setup||{})};
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({settings:S.settings,stats:S.stats,best:S.best,setup:S.setup}))}catch(e){}}
+if(!S.settings.name)S.settings.name='Nora';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({settings:S.settings,stats:S.stats,best:S.best,nightBest:S.nightBest,setup:S.setup}))}catch(e){}}
 function status(w){const s=S.stats[w.w];if(!s||!s.a)return'new';return(s.l==='r'&&(s.w===0||s.s>=2))?'got':'tricky'}
 function record(w,ok){const s=S.stats[w.w]||(S.stats[w.w]={a:0,r:0,w:0,s:0,l:''});s.a++;if(ok){s.r++;s.s++;s.l='r'}else{s.w++;s.s=0;s.l='w'}persist()}
 
@@ -925,13 +988,16 @@ const Sfx={ctx:null,
  init(){try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)this.ctx=new AC()}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()}catch(e){}},
  tone(f,t,d,type,g){const c=this.ctx,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0.0001,t);v.gain.exponentialRampToValueAtTime(g,t+0.012);v.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+0.05)},
  good(){if(!this.ctx)return;try{const t=this.ctx.currentTime+0.03;[523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,t+i*0.09,0.55,'triangle',0.2))}catch(e){}},
+ applause(sec=2){if(!this.ctx)return;try{const c=this.ctx,t0=c.currentTime+0.02,len=Math.floor(c.sampleRate*0.05),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  for(let i=0;i<Math.round(45*sec);i++){const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),at=t0+Math.random()*sec;src.buffer=buf;f.type='bandpass';f.frequency.value=900+Math.random()*1900;f.Q.value=0.9;g.gain.value=(0.35+Math.random()*0.45)*Math.max(0.15,1-(at-t0)/(sec*1.1));src.connect(f);f.connect(g);g.connect(c.destination);src.start(at)}}catch(e){}},
  bell(){if(!this.ctx)return;try{const t=this.ctx.currentTime+0.03;[[1318,0.28,1.8],[1326,0.12,1.5],[2637,0.07,1.0],[3951,0.04,0.6]].forEach(([f,g,d])=>this.tone(f,t,d,'sine',g))}catch(e){}}};
 
 /* speech */
 const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Pipe Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Junior|Ralph|Fred|Kathy|Princess)\b/i;
 const GOODV=/(Samantha|Ava|Allison|Susan|Zoe|Nicky|Evan|Joelle|Noelle|Tom|Alex|Aaron|Google US English|Aria|Jenny)/i;
 function bestVoice(vs){let b=null,bs=-1;for(const v of vs){let s=0;if(/en[-_]US/i.test(v.lang))s+=10;if(/premium/i.test(v.voiceURI+v.name))s+=7;if(/enhanced/i.test(v.voiceURI+v.name))s+=6;if(GOODV.test(v.name))s+=3;if(v.localService)s+=1;if(v.default)s+=1;if(s>bs){bs=s;b=v}}return b}
-function setTalking(on){$$('.micsvg').forEach(m=>m.classList.toggle('talking',on))}
+function setTalking(on){$$('.talker').forEach(m=>m.classList.toggle('talking',on))}
 const Speech={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,voices:[],voice:null,token:0,busy:false,keep:[],
  load(){if(!this.ok)return;let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}vs=vs.filter(v=>/^en([-_]|$)/i.test(v.lang||'')&&!NOVELTY.test(v.name||''));if(vs.length)this.voices=vs;this.pick();renderVoices()},
  pick(){const want=S.settings.voice;this.voice=want==='system'?null:(want&&this.voices.find(v=>v.voiceURI===want))||bestVoice(this.voices)||null},
@@ -1017,7 +1083,7 @@ const Mic={rec:null,on:false,text:'',err:null,done:true,
   if(er&&er!=='no-speech'&&er!=='aborted'){micHelp(er);return}
   if(!R.typed){cap(((this.chunks&&this.chunks.length)||this.live)?"I heard the word but couldn't pick out the letters. Tap the microphone and spell again with a little pause between letters.":"I didn't hear anything. Tap the microphone and try again.");return}
   cap('Check the letters. Fix anything the iPad misheard, then tap Done spelling.');
-  if(S.settings.readback)Speech.seq(['I heard:',...spellItems(R.typed.replace(/ /g,' '))],i=>$$('#tiles .tile:not(.caret)').forEach((t,j)=>t.classList.toggle('say',j===i)))}};
+  if(eff('readback'))Speech.seq(['I heard:',...spellItems(R.typed.replace(/ /g,' '))],i=>$$('#tiles .tile:not(.caret)').forEach((t,j)=>t.classList.toggle('say',j===i)))}};
 function renderMic(){const b=$('#micBtn');if(!b)return;b.classList.toggle('on',Mic.on);$('#micLbl').textContent=Mic.on?'Listening... tap when done':'Spell it out loud';b.setAttribute('aria-pressed',String(Mic.on))}
 function showMicRow(on){$('#micRow').hidden=!(on&&micOn());if(on&&micOn()&&standalone)$('#heard').textContent='Tip: the microphone works best when this page is opened in Safari, not from a Home Screen icon.'}
 
@@ -1031,10 +1097,22 @@ function micHelp(er){const m={
 function showSoundHelp(){const h=$('#soundHelp');if(h)h.hidden=false}
 function hideSoundHelp(){const h=$('#soundHelp');if(h)h.hidden=true}
 
+function confetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+ const box=document.createElement('div'),cols=['#FFC93C','#FF7A90','#6CC04A','#5BB5F0','#FF9F43','#B78CF2'];box.className='confetti';
+ for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*0.6+'s';p.style.animationDuration=1.7+Math.random()*1.3+'s';box.appendChild(p)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),3800)}
+function daysToBee(){const d=S.settings.beeDate;if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return null;const [y,m,dd]=d.split('-').map(Number),t=new Date(y,m-1,dd),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
+const SUN='<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#E8890C" stroke-width="3" stroke-linecap="round"><path d="M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4 4M29 29l4 4M7 33l4-4M29 11l4-4"/></g><circle cx="20" cy="20" r="9" fill="#FFC93C" stroke="#E8890C" stroke-width="3"/></svg>';
+function renderCountdown(){const el=$('#countdown'),n=daysToBee(),nm=S.settings.name.trim()||'Nora';if(n===null||n<-10){el.hidden=true;return}el.hidden=false;
+ let d='';try{const [y,m,dd]=S.settings.beeDate.split('-').map(Number);d=new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}catch(e){}
+ el.innerHTML=SUN+'<span>'+(n>1?`<b>${n}</b> days until the Panda Bee! <span style="white-space:nowrap">${esc(d)}</span>`:n===1?'<b>1</b> day to go! Tomorrow is the big day.':n===0?`Today is bee day! You've got this, ${esc(nm)}!`:`So proud of you, ${esc(nm)}!`)+'</span>'}
+const NIGHT={strict:true,captions:false,readback:false};
+const eff=k=>(R.night&&k in NIGHT)?NIGHT[k]:S.settings[k];
+
 /* views */
 const VIEWS=['practice','study','progress','options','bee','results'];
 let view='practice';
-function show(v){view=v;for(const x of VIEWS)$('#v-'+x).hidden=x!==v;document.body.classList.toggle('inbee',v==='bee');
+function show(v){view=v;for(const x of VIEWS)$('#v-'+x).hidden=x!==v;document.body.classList.toggle('inbee',v==='bee');document.body.classList.toggle('night',v==='bee'&&!!R.night);
  $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
  if(v!=='bee'){stopTimer();}
  if(v==='practice')renderSetup();if(v==='study')renderStudy();if(v==='progress')renderProgress();if(v==='options')renderOptions();
@@ -1047,7 +1125,8 @@ function buildPool(){let p=WORDS.filter(w=>S.setup.levels.includes(w.l));
  if(S.setup.which==='notyet')p=p.filter(w=>status(w)!=='got');
  if(S.setup.which==='tricky')p=p.filter(w=>status(w)==='tricky');return p}
 function renderSetup(){const nm=S.settings.name.trim();
- $('#hello').textContent=nm?`Ready for the bee, ${nm}?`:'Ready for the bee?';$('#placardName').textContent=nm||'Speller';
+ $('#hello').textContent=nm?`Ready for the Panda Bee, ${nm}?`:'Ready for the Panda Bee?';$('#placardName').textContent=nm||'Speller';$('#placardNum').textContent='No. '+(S.settings.num||'1');renderCountdown();
+ $('#nightBest').textContent=S.nightBest?`Bee Night record: ${S.nightBest} word${S.nightBest===1?'':'s'} in a row`:'';
  $('#levels').innerHTML=[1,2,3].map(l=>{const ws=WORDS.filter(w=>w.l===l),g=ws.filter(w=>status(w)==='got').length,t=ws.filter(w=>status(w)==='tricky').length,on=S.setup.levels.includes(l);
   return`<button class="lv${on?' on':''}" data-lv="${l}" aria-pressed="${on}"><span class="lvtop"><b>${LV[l]}</b><span class="check"></span></span><span class="lvsub">${LVsub[l]}, ${ws.length} words</span>${bar(g,t,ws.length)}<span class="lvnum">${g} learned${t?`, ${t} tricky`:''}</span></button>`}).join('');
  for(const k of['which','count','sudden','timer'])setSeg($(`#v-practice [data-set="${k}"]`),S.setup[k]);
@@ -1060,14 +1139,15 @@ function renderSetup(){const nm=S.settings.name.trim();
 const R={list:[],i:0,ok:0,no:0,run:0,results:[],typed:'',state:'idle',retry:false,over:false,tid:null};
 const cur=()=>R.list[R.i];
 function cap(t){$('#caption').textContent=t}
-function startRound(list){if(!list.length)return;Object.assign(R,{list,i:0,ok:0,no:0,run:0,results:[],over:false});R.sudden=S.setup.sudden==='1';
+function startRound(list,night){if(!list.length)return;Object.assign(R,{list,i:0,ok:0,no:0,run:0,results:[],over:false});R.night=!!night;R.sudden=R.night||S.setup.sudden==='1';$('#who').textContent=R.night?'BEE NIGHT':'THE JUDGE SAYS';
  $('#confirmEnd').hidden=true;$('#wTot').textContent=list.length;show('bee');renderKbd();nextWord()}
 function nextWord(){const w=cur();R.liveFrom=-1;Mic.abort();$('#heard').textContent='';showMicRow(true);R.typed='';R.state='spelling';R.retry=false;R.timedOut=false;
  $('#verdict').hidden=true;$('#kbd').hidden=false;$('#wNum').textContent=R.i+1;$('#sOk').textContent=R.ok;$('#sNo').textContent=R.no;
  $$('#asks .ask').forEach(b=>b.disabled=false);renderTiles();
  const nm=S.settings.name.trim(),lead=nm?`${nm}, your word is`:'Your word is';
  cap(`${lead} ...`);const idx=R.i;
- Speech.seq([`${lead}: ${sayW(w)}.`,650,sayW(w)+'.']).then(()=>{if(R.state==='spelling'&&R.i===idx&&!R.retry&&!R.tid)startTimer()})}
+ const night0=R.night&&R.i===0;if(night0){Sfx.applause(2.4)}
+ Speech.seq([...(night0?['Good evening, and welcome to Bee Night!',350,`Our next speller is number ${S.settings.num||'1'}, ${nm||'our speller'}.`,700]:[]),`${lead}: ${sayW(w)}.`,650,sayW(w)+'.']).then(()=>{if(R.state==='spelling'&&R.i===idx&&!R.retry&&!R.tid)startTimer()})}
 function ask(kind){const w=cur();if(!w)return;Mic.abort();let say,txt;
  switch(kind){
   case'repeat':say=[sayW(w)+'.'];txt='(says the word again)';break;
@@ -1085,10 +1165,10 @@ function fitTiles(el,n){const W=el.clientWidth||600;const tw=Math.max(24,Math.mi
 function renderKbd(){const rows=S.settings.layout==='abc'?['abcdefghi','jklmnopqr','stuvwxyz']:['qwertyuiop','asdfghjkl','zxcvbnm'];
  let h=rows.map((r,ri)=>`<div class="krow">${[...r].map(c=>`<button class="key" data-k="${c}" aria-label="${c.toUpperCase()}">${c}</button>`).join('')}${ri===2?`<button class="key wide back" data-k="back" aria-label="Erase last letter">${ICON.back}</button>`:''}</div>`).join('');
  h+='<div class="krow"><button class="key" data-k="-" aria-label="Hyphen">-</button><button class="key space" data-k=" " aria-label="Space">space</button><button class="key done" data-k="done">Done spelling</button></div>';
- $('#kbd').innerHTML=h;$('#beegrid').classList.toggle('strict',!!S.settings.strict);$('#beegrid').classList.toggle('captions-off',!S.settings.captions)}
+ $('#kbd').innerHTML=h;$('#beegrid').classList.toggle('strict',!!eff('strict'));$('#beegrid').classList.toggle('captions-off',!eff('captions'))}
 function typeKey(k){if(R.state!=='spelling')return;if(Mic.on){if(k==='done')Mic.stop();return}
  if(k==='done')return finishSpelling();
- if(k==='back'){if(S.settings.strict)return;R.typed=R.typed.slice(0,-1);return renderTiles()}
+ if(k==='back'){if(eff('strict'))return;R.typed=R.typed.slice(0,-1);return renderTiles()}
  if(R.typed.length>=32)return;if(k===' '&&(!R.typed||R.typed.endsWith(' ')))return;
  R.typed+=k;renderTiles();if(S.settings.echo)Speech.letter(k)}
 function finishSpelling(){if(R.state!=='spelling')return;if(!R.typed.trim()){cap('Tap the letters to spell your word, then tap Done spelling.');return}judge()}
@@ -1096,7 +1176,7 @@ function judge(){Mic.abort();const w=cur(),typed=R.typed.trim(),ok=isRight(w,typ
  if(!R.retry){record(w,ok);R.results.push({w,typed,ok});if(ok){R.ok++;R.run++;if(R.run>S.best){S.best=R.run;persist()}}else{R.no++;R.run=0;if(R.sudden)R.over=true}}
  $('#sOk').textContent=R.ok;$('#sNo').textContent=R.no;$$('#asks .ask').forEach(b=>b.disabled=true);
  renderTiles();showVerdict(w,typed,ok);
- if(ok){Sfx.good();const line=R.retry?'Yes! That is correct.':pick(['That is correct!','Correct! Nice work.','That is right!','Correct. Well done!']);cap(line);Speech.seq([450,line])}
+ if(ok){const nm=S.settings.name.trim()||'Nora';let line;if(R.night&&!R.retry){Sfx.applause(1.8);confetti();line='That is correct.'}else{Sfx.good();line=R.retry?'Yes! That is correct.':pick(['That is correct!','Correct! Nice work.','That is right!','Correct. Well done!','Pickle perfect!',`Sunny spelling, ${nm}!`,'Panda power! That is correct!'])}cap(line);Speech.seq([450,line])}
  else{Sfx.bell();const intro=R.timedOut&&!typed?'Time is up. The correct spelling is:':"I'm sorry, that is incorrect. The correct spelling is:";
   cap(intro.replace(':','.'));Speech.seq([900,intro,250,...spellItems(w.w),350,sayW(w)+'.'],i=>{$$('#vCorrect .tile').forEach((t,j)=>t.classList.toggle('say',j===i))})}}
 function diff(a,b){const n=a.length,m=b.length,T=Array.from({length:n+1},()=>new Array(m+1).fill(0));
@@ -1125,13 +1205,15 @@ function stopTimer(){if(R.tid)clearInterval(R.tid);R.tid=null;const el=$('#timer
 /* results */
 function renderResults(){const n=R.results.length,ok=R.results.filter(r=>r.ok).length,pct=ok/n;
  $('#resScore').textContent=`${ok} of ${n}`;
- const msg=R.sudden?(ok?`${ok} in a row!`:'Out on the first word. Try again!'):pct===1?'Perfect round!':pct>=0.8?'Great spelling!':pct>=0.5?'Nice work. Keep at it!':'Good practice. Champions practice the tricky ones.';
- $('#resMsg').textContent=msg;$('#resSub').textContent=`Longest streak ever: ${S.best} words in a row.`;
+ const nm=S.settings.name.trim()||'Nora';let rec=false;if(R.night&&ok>S.nightBest){S.nightBest=ok;rec=true;persist()}
+ const msg=R.night?(ok?`${ok} in a row on Bee Night!`:'Out on the first word. Shake it off and try again!'):R.sudden?(ok?`${ok} in a row!`:'Out on the first word. Try again!'):pct===1?'Pickle-perfect round!':pct>=0.8?'Great spelling!':pct>=0.5?'Nice work. Keep at it!':'Good practice. Champions practice the tricky ones.';
+ $('#resMsg').textContent=msg;$('#resSub').textContent=R.night?(rec?`New Bee Night record, ${nm}!`:`Bee Night record: ${S.nightBest} in a row.`):`Longest streak ever: ${S.best} words in a row.`;
+ if((R.night&&ok)||(!R.sudden&&pct===1)){confetti();if(R.night)Sfx.applause(2.5)}
  const missed=R.results.filter(r=>!r.ok).map(r=>r.w);
  $('#resActions').innerHTML=(missed.length?`<button class="btn primary" data-act="redoMissed">Practice the ${missed.length} missed word${missed.length===1?'':'s'}</button><button class="btn" data-act="studyMissed">Study the missed words</button>`:'')+`<button class="btn${missed.length?'':' primary'}" data-act="again">New round</button>`;
  $('#resList').innerHTML=R.results.map(r=>`<div class="ritem ${r.ok?'ok':'no'}"><span class="dot">${r.ok?ICON.check:ICON.x}</span><div><b>${esc(r.w.w)}</b>${r.ok?'':`<s>${r.typed?esc(r.typed):'(no answer)'}</s>`}</div></div>`).join('');
- R.missed=missed;if(pct>=0.8&&!R.sudden)Sfx.good();
- Speech.seq([600,R.sudden?`You spelled ${ok} word${ok===1?'':'s'} in a row.`:`You spelled ${ok} out of ${n} words correctly. ${msg}`])}
+ R.missed=missed;if(pct>=0.8&&!R.sudden&&pct<1)Sfx.good();if(pct===1&&!R.sudden)Sfx.good();
+ Speech.seq([600,R.night?(rec&&ok?`What a night! ${nm} spelled ${ok} word${ok===1?'':'s'} in a row. That's a new record!`:`${nm} spelled ${ok} word${ok===1?'':'s'} in a row on Bee Night.`):R.sudden?`You spelled ${ok} word${ok===1?'':'s'} in a row.`:`You spelled ${ok} out of ${n} words correctly. ${msg}`])}
 
 /* study */
 const St={level:1,filter:'all',q:'',idx:0};
@@ -1157,8 +1239,18 @@ function studyAct(k){const l=studyList(),w=l[St.idx];if(!w)return;
  if(k==='quiz')startRound([w])}
 
 /* progress */
+function stalkSvg(g,total){const segs=15,per=total/segs,full=g/per,sh=16,gap=2,H=300;let s='<ellipse cx="55" cy="290" rx="50" ry="9" fill="#CFE9B8"/>';
+ for(let i=0;i<segs;i++){const y=H-16-(i+1)*(sh+gap),f=Math.max(0,Math.min(1,full-i));
+  s+=`<rect x="44" y="${y}" width="22" height="${sh}" rx="5" fill="${f>=1?'#6CC04A':'#F1F8EA'}" stroke="${f>=1?'#3F8F2E':'#D6E8C6'}" stroke-width="2"/>`;
+  if(f>0&&f<1)s+=`<rect x="46" y="${(y+sh*(1-f)).toFixed(1)}" width="18" height="${(sh*f).toFixed(1)}" rx="4" fill="#A9DB8A"/>`;
+  if(f>=1&&i%2===0)s+=i%4===0?`<path d="M44 ${y+7}q-22-12-34 1q16 9 34-1z" fill="#7BC96F"/>`:`<path d="M66 ${y+7}q22-12 34 1q-16 9-34-1z" fill="#7BC96F"/>`}
+ if(g>=total)s+='<circle cx="55" cy="14" r="10" fill="#FFC93C" stroke="#E8890C" stroke-width="3"/>';
+ return`<svg viewBox="0 0 110 300" role="img" aria-label="${g} of ${total} words learned">${s}</svg>`}
+function renderGarden(){$('#garden').innerHTML=[1,2,3].map(l=>{const ws=WORDS.filter(w=>w.l===l),g=ws.filter(w=>status(w)==='got').length;return`<div class="stalk">${stalkSvg(g,ws.length)}<b>${LV[l]}</b><span>${g} of ${ws.length} learned</span></div>`}).join('')+'<div class="gardenpanda" aria-hidden="true"></div>';
+ const gp=$('#garden .gardenpanda');if(gp)gp.appendChild(document.getElementById('pandaTpl').content.cloneNode(true))}
 function renderProgress(){let a=0,r=0,tried=0;for(const w of WORDS){const s=S.stats[w.w];if(s&&s.a){tried++;a+=s.a;r+=s.r}}
- $('#kpis').innerHTML=`<div class="kpi"><b>${tried}</b><span>of 450 words tried</span></div><div class="kpi"><b>${a?Math.round(r/a*100)+'%':'-'}</b><span>spelled right overall</span></div><div class="kpi"><b>${S.best}</b><span>longest streak in a row</span></div>`;
+ $('#kpis').innerHTML=`<div class="kpi"><b>${tried}</b><span>of 450 words tried</span></div><div class="kpi"><b>${a?Math.round(r/a*100)+'%':'-'}</b><span>spelled right overall</span></div><div class="kpi"><b>${S.best}</b><span>longest streak in a row</span></div><div class="kpi"><b>${S.nightBest}</b><span>Bee Night record</span></div>`;
+ renderGarden();
  $('#prows').innerHTML=[1,2,3].map(l=>{const ws=WORDS.filter(w=>w.l===l),g=ws.filter(w=>status(w)==='got').length,t=ws.filter(w=>status(w)==='tricky').length;return`<div class="prow"><b>${LV[l]}</b>${bar(g,t,ws.length)}<span class="nums">${g} learned, ${t} tricky, ${ws.length-g-t} not tried</span></div>`}).join('');
  const tr=WORDS.filter(w=>status(w)==='tricky');
  $('#trickyChips').innerHTML=tr.length?tr.map(w=>`<button class="chip tricky" data-tw="${w.id}">${esc(w.w)}</button>`).join(''):'<p class="muted">No tricky words right now.</p>';
@@ -1169,7 +1261,7 @@ function renderVoices(){const sel=$('#optVoice');if(!sel)return;sel.disabled=!Sp
  const tag=v=>/premium/i.test(v.voiceURI+v.name)?' Premium':/enhanced/i.test(v.voiceURI+v.name)?' Enhanced':'';
  const auto=bestVoice(Speech.voices);
  sel.innerHTML=`<option value=""${want===''?' selected':''}>Automatic${auto?': '+esc(auto.name):''} (recommended)</option><option value="system"${want==='system'?' selected':''}>iPad's voice setting</option>`+Speech.voices.slice().sort((a,b)=>(/en[-_]US/i.test(b.lang)-/en[-_]US/i.test(a.lang))||a.name.localeCompare(b.name)).map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===want?' selected':''}>${esc(v.name)}${tag(v)} (${esc(v.lang)})</option>`).join('')}
-function renderOptions(){$$('.micopt').forEach(r=>r.hidden=!micOK);$('#micNote').hidden=micOK;$('#optName').value=S.settings.name;$('#optRate').value=S.settings.rate;rateLabel();renderVoices();
+function renderOptions(){$('#optNum').value=S.settings.num||'1';$('#optDate').value=S.settings.beeDate||'';$$('.micopt').forEach(r=>r.hidden=!micOK);$('#micNote').hidden=micOK;$('#optName').value=S.settings.name;$('#optRate').value=S.settings.rate;rateLabel();renderVoices();
  $$('.sw').forEach(b=>b.setAttribute('aria-checked',String(!!S.settings[b.dataset.opt])));setSeg($('#v-options [data-set="layout"]'),S.settings.layout)}
 function rateLabel(){const r=+S.settings.rate;$('#rateLbl').textContent=r<0.8?'Slow':r<0.95?'Normal':r<1.1?'A bit faster':'Fast'}
 
@@ -1193,16 +1285,20 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(act==='again'){show('practice');return}
  if(act==='redoMissed'){startRound(shuffle(R.missed||[]));return}
  if(act==='studyMissed'){const m=R.missed||[];if(m.length){St.q='';St.filter='tricky';St.level=m[0].l;$('#search').value='';St.idx=0}show('study');return}
- if(t.id==='startBtn'){const p=buildPool();const n=S.setup.count==='all'?p.length:Math.min(+S.setup.count,p.length);startRound(shuffle(p).slice(0,n));return}
+ if(t.id==='startBtn'){R.night=false;const p=buildPool();const n=S.setup.count==='all'?p.length:Math.min(+S.setup.count,p.length);startRound(shuffle(p).slice(0,n));return}
  if(t.id==='endBtn'){$('#confirmEnd').hidden=!$('#confirmEnd').hidden;return}
  if(t.id==='micBtn'){if(Mic.on)Mic.stop();else Mic.start();return}
- if(t.id==='clearBtn'){if(R.state==='spelling'&&!S.settings.strict){R.typed='';renderTiles()}return}
+ if(t.id==='clearBtn'){if(R.state==='spelling'&&!eff('strict')){R.typed='';renderTiles()}return}
  if(t.id==='practiceTricky'){const tr=WORDS.filter(w=>status(w)==='tricky');startRound(shuffle(tr));return}
  if(t.id==='resetBtn'){if(t.dataset.armed){S.stats={};S.best=0;persist();renderProgress()}else{t.dataset.armed='1';t.textContent='Tap again to erase everything';setTimeout(()=>{if(t.dataset.armed){t.dataset.armed='';t.textContent='Erase all progress'}},4000)}return}
- if(t.id==='soundBtn'){Sfx.good();Speech.seq([300,'Hello! If you can hear me, the sound is working.']);return}
+ if(t.id==='soundBtn'){Sfx.good();Speech.seq([`Hello ${S.settings.name.trim()||'Nora'}! If you can hear me, the sound is working.`]);return}
+ if(t.id==='nightBtn'){const p=WORDS.filter(w=>S.setup.levels.includes(w.l));startRound(shuffle(p),true);return}
+ if(t.id==='pandaBtn'){const nm=S.settings.name.trim()||'Nora',n=daysToBee();Speech.seq([pick([`Hi ${nm}! Ready to spell some words?`,`You are my favorite speller in the whole bamboo forest, ${nm}!`,'I love bamboo. But I really, really love pickles!','Sunshine power! Let us spell!',...(n>1?[`Only ${n} days until the bee. We've got this!`]:[])])]);return}
  if(t.id==='testVoice'){const nm=S.settings.name.trim();Speech.seq([`${nm?nm+', y':'Y'}our word is: cabin.`,400,...spellItems('cabin')]);return}
 });
 $('#optName').addEventListener('input',e=>{S.settings.name=e.target.value.slice(0,24);persist()});
+$('#optNum').addEventListener('input',e=>{S.settings.num=e.target.value.replace(/[^0-9]/g,'').slice(0,4);persist()});
+$('#optDate').addEventListener('change',e=>{S.settings.beeDate=e.target.value;persist()});
 $('#optRate').addEventListener('input',e=>{S.settings.rate=+e.target.value;persist();rateLabel()});
 $('#optVoice').addEventListener('change',e=>{S.settings.voice=e.target.value;persist();Speech.pick();renderVoices();Speech.seq(['Hello! I will be your judge today.'])});
 $('#search').addEventListener('input',e=>{St.q=e.target.value.trim();St.idx=0;renderStudy()});
