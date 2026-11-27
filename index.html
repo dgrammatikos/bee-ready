@@ -166,6 +166,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(214,58,42,.18)}}
 @media (prefers-reduced-motion:reduce){.micbtn.on{animation:none}}
 .heard{margin:8px 0 0;min-height:1.3em;text-align:center;font-size:15px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}
+.soundtip{margin:-6px 0 0;font-size:15px;color:var(--muted)}
 .nospeech{background:var(--badbg);border-radius:14px;padding:10px 14px;font-weight:700}
 
 /* results */
@@ -299,7 +300,8 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
     <div><h2 class="lbl">4. Bee rules</h2><div class="seg" data-set="sudden"><button data-v="0">Keep going</button><button data-v="1">Out on first miss</button></div></div>
    </div>
    <div><h2 class="lbl">Time limit per word</h2><div class="seg" data-set="timer"><button data-v="0">No timer</button><button data-v="60">1 minute</button><button data-v="90">1.5 minutes</button></div></div>
-   <div class="startrow"><button class="btn primary" id="startBtn">Start the bee</button><span id="poolInfo"></span></div>
+   <div class="startrow"><button class="btn primary" id="startBtn">Start the bee</button><button class="btn" id="soundBtn">Test sound</button><span id="poolInfo"></span></div>
+   <p class="soundtip">No sound on the iPad? Turn off Silent Mode (the bell in Control Center), turn the volume up, and check that no Bluetooth headphones are connected.</p>
   </div>
   <details class="how panel">
    <summary>How the real spelling bee works</summary>
@@ -330,6 +332,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
     <svg class="micsvg" viewBox="0 0 160 200" aria-hidden="true"><use href="#micbody" xlink:href="#micbody"/><g class="waves" fill="none" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"><path d="M98 30a20 20 0 0 1 0 30"/><path d="M110 20a34 34 0 0 1 0 50"/><path d="M122 10a48 48 0 0 1 0 70"/></g></svg>
     <div class="bubble"><div class="who">THE JUDGE SAYS</div><p id="caption" aria-live="polite">Listen for your word.</p></div>
    </div>
+   <p class="nospeech" id="soundHelp" hidden>Can't hear the judge? Turn off Silent Mode (swipe down from the top-right corner and tap the bell), turn the volume up, and check for Bluetooth headphones. Then tap Say it again.</p>
    <p class="nospeech" id="noSpeech" hidden>This browser can't speak out loud, so the judge's words will only show on screen.</p>
    <div class="asks" id="asks">
     <button class="ask" data-ask="repeat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span><b>Say it again</b><small>"Can you repeat the word?"</small></span></button>
@@ -405,7 +408,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
   <div class="panel form">
    <h1 style="font-size:clamp(30px,4vw,42px);margin-bottom:10px">Options</h1>
    <div class="field"><div><label for="optName">Speller's name</label><p>The judge will use it when giving each word.</p></div><input type="text" id="optName" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="First name"></div>
-   <div class="field"><div><label for="optVoice">Judge's voice</label><p>Leave this on "iPad's voice setting" so the judge uses the voice picked in the iPad's Settings (Accessibility, Read &amp; Speak, Voices, English). If an Enhanced or Premium voice shows up in this list, you can pick it here instead.</p></div><div style="display:grid;gap:8px;justify-items:end"><select id="optVoice"></select><button class="btn" id="testVoice">Test the voice</button></div></div>
+   <div class="field"><div><label for="optVoice">Judge's voice</label><p>Automatic picks the clearest English voice Safari offers. If you downloaded an Enhanced or Premium voice in the iPad's Settings and it shows in this list, pick it here, or try "iPad's voice setting." If the judge goes quiet after a change, switch back to Automatic.</p></div><div style="display:grid;gap:8px;justify-items:end"><select id="optVoice"></select><button class="btn" id="testVoice">Test the voice</button></div></div>
    <div class="field"><div><label for="optRate">Speaking speed</label><p id="rateLbl">Normal</p></div><input type="range" id="optRate" min="0.6" max="1.2" step="0.05"></div>
    <div class="field"><div><span class="fl" id="l-echo">Say each letter as it's tapped</span><p>Like spelling out loud on stage.</p></div><button class="sw" role="switch" data-opt="echo" aria-labelledby="l-echo"></button></div>
    <div class="field"><div><span class="fl" id="l-cap">Show the judge's words on screen</span><p>The word itself is always hidden with blanks.</p></div><button class="sw" role="switch" data-opt="captions" aria-labelledby="l-cap"></button></div>
@@ -925,16 +928,22 @@ const Sfx={ctx:null,
 
 /* speech */
 const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Pipe Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Junior|Ralph|Fred|Kathy|Princess)\b/i;
+const GOODV=/(Samantha|Ava|Allison|Susan|Zoe|Nicky|Evan|Joelle|Noelle|Tom|Alex|Aaron|Google US English|Aria|Jenny)/i;
+function bestVoice(vs){let b=null,bs=-1;for(const v of vs){let s=0;if(/en[-_]US/i.test(v.lang))s+=10;if(/premium/i.test(v.voiceURI+v.name))s+=7;if(/enhanced/i.test(v.voiceURI+v.name))s+=6;if(GOODV.test(v.name))s+=3;if(v.localService)s+=1;if(v.default)s+=1;if(s>bs){bs=s;b=v}}return b}
 function setTalking(on){$$('.micsvg').forEach(m=>m.classList.toggle('talking',on))}
 const Speech={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,voices:[],voice:null,token:0,busy:false,keep:[],
  load(){if(!this.ok)return;let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}vs=vs.filter(v=>/^en([-_]|$)/i.test(v.lang||'')&&!NOVELTY.test(v.name||''));if(vs.length)this.voices=vs;this.pick();renderVoices()},
- pick(){const want=S.settings.voice;this.voice=want?(this.voices.find(v=>v.voiceURI===want)||null):null},
+ pick(){const want=S.settings.voice;this.voice=want==='system'?null:(want&&this.voices.find(v=>v.voiceURI===want))||bestVoice(this.voices)||null},
  utter(text,rate){return new Promise(res=>{if(!this.ok){res();return}
   const u=new SpeechSynthesisUtterance(text);if(this.voice){u.voice=this.voice;u.lang=this.voice.lang}else u.lang='en-US';
   u.rate=Math.max(0.4,Math.min(1.4,rate||S.settings.rate));u.pitch=1;u.volume=1;let fin=false;
   const end=()=>{if(fin)return;fin=true;clearTimeout(tm);this.keep=this.keep.filter(x=>x!==u);res()};
+  let started=false;u.onstart=()=>{started=true;Speech.started=true;hideSoundHelp()};
   u.onend=end;u.onerror=end;const tm=setTimeout(end,2500+text.length*150/u.rate);this.keep.push(u);
-  try{speechSynthesis.speak(u)}catch(e){end()}})},
+  try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+  try{speechSynthesis.speak(u)}catch(e){end()}
+  setTimeout(()=>{if(!started&&!fin){try{speechSynthesis.resume()}catch(e){}}},700);
+  setTimeout(()=>{if(!started&&!fin&&!Speech.started)showSoundHelp()},2600)})},
  async seq(items,onStep){const my=++this.token;if(!this.ok)return true;
   try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();await sleep(90)}}catch(e){}
   if(my!==this.token)return false;this.busy=true;setTalking(true);
@@ -950,7 +959,9 @@ const spellItems=(word)=>[...word].map((c,i)=>({L:c,i}));
 
 /* unlock audio + speech on the first tap (iPad needs this) */
 let unlocked=false;
-function unlock(){Sfx.init();if(unlocked)return;unlocked=true;if(Speech.ok){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}Speech.load()}}
+function setAudioSession(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+setAudioSession('playback');
+function unlock(){Sfx.init();if(unlocked)return;unlocked=true;setAudioSession('playback');if(Speech.ok)Speech.load()}
 ['click','touchend','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
 if(Speech.ok){Speech.load();try{speechSynthesis.addEventListener('voiceschanged',()=>Speech.load())}catch(e){speechSynthesis.onvoiceschanged=()=>Speech.load()}setTimeout(()=>Speech.load(),700);setTimeout(()=>Speech.load(),2000)}
 
@@ -983,23 +994,32 @@ const Mic={rec:null,on:false,text:'',err:null,done:true,
   r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=' '+e.results[i][0].transcript;this.text=t.trim();this.apply();this.bump(4500)};
   r.onerror=e=>{this.err=e.error||'error'};
   r.onend=()=>this.finish();
-  try{r.start()}catch(e){this.on=false;this.rec=null;renderMic();cap('The microphone could not start. Tap it to try again.');return}
+  setAudioSession('play-and-record');
+  try{r.start()}catch(e){setAudioSession('playback');this.on=false;this.rec=null;renderMic();cap('The microphone could not start. Tap it to try again.');return}
   R.typed='';renderTiles();$('#heard').textContent='';renderMic();
   cap('Listening... say the word, spell it, then say the word again. Tap the red button when you finish.');this.bump(8000)},
  bump(ms){clearTimeout(this.idle);this.idle=setTimeout(()=>this.stop(),ms)},
  stop(){clearTimeout(this.idle);if(!this.on)return;try{this.rec&&this.rec.stop()}catch(e){}setTimeout(()=>{if(this.on){try{this.rec&&this.rec.abort()}catch(e){}this.finish()}},1500)},
- abort(){clearTimeout(this.idle);if(!this.on)return;this.done=true;try{this.rec&&this.rec.abort()}catch(e){}this.on=false;this.rec=null;renderMic()},
+ abort(){clearTimeout(this.idle);if(!this.on)return;setAudioSession('playback');this.done=true;try{this.rec&&this.rec.abort()}catch(e){}this.on=false;this.rec=null;renderMic()},
  apply(){if(R.state!=='spelling')return;R.typed=parseSpelling(this.text,cur()).slice(0,32);renderTiles();$('#heard').textContent=this.text?'The iPad heard: "'+this.text+'"':''},
- finish(){if(this.done)return;this.done=true;clearTimeout(this.idle);this.on=false;this.rec=null;this.apply();renderMic();
+ finish(){if(this.done)return;setAudioSession('playback');this.done=true;clearTimeout(this.idle);this.on=false;this.rec=null;this.apply();renderMic();
   if(R.state!=='spelling')return;const er=this.err;
-  if(er==='not-allowed'||er==='service-not-allowed'){cap('The microphone is blocked. On the iPad, turn on Dictation (Settings, General, Keyboard) and allow the microphone for Safari (Settings, Apps, Safari, Microphone). You can still tap the letters.');return}
-  if(er==='audio-capture'){cap('No microphone was found on this device. You can still tap the letters.');return}
-  if(er==='network'){cap("The iPad's listening service needs the internet. Check the Wi-Fi and try again.");return}
+  if(er&&er!=='no-speech'&&er!=='aborted'){micHelp(er);return}
   if(!R.typed){cap(this.text?"I heard the word but couldn't pick out the letters. Tap the microphone and spell again with a little pause between letters.":"I didn't hear anything. Tap the microphone and try again.");return}
   cap('Check the letters. Fix anything the iPad misheard, then tap Done spelling.');
   if(S.settings.readback)Speech.seq(['I heard:',...spellItems(R.typed.replace(/ /g,' '))],i=>$$('#tiles .tile:not(.caret)').forEach((t,j)=>t.classList.toggle('say',j===i)))}};
 function renderMic(){const b=$('#micBtn');if(!b)return;b.classList.toggle('on',Mic.on);$('#micLbl').textContent=Mic.on?'Listening... tap when done':'Spell it out loud';b.setAttribute('aria-pressed',String(Mic.on))}
-function showMicRow(on){$('#micRow').hidden=!(on&&micOn())}
+function showMicRow(on){$('#micRow').hidden=!(on&&micOn());if(on&&micOn()&&standalone)$('#heard').textContent='Tip: the microphone works best when this page is opened in Safari, not from a Home Screen icon.'}
+
+const standalone=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}})();
+function micHelp(er){const m={
+ 'not-allowed':'Safari is blocking the microphone for this website. In Safari, tap the page menu icon at the left of the address bar, then Website Settings, then Microphone, and choose Allow. Then tap the microphone again.',
+ 'service-not-allowed':standalone?'The microphone does not work when the app is opened from a Home Screen icon. Open this page in Safari instead.':"The iPad's speech recognition is turned off. Turn on Dictation (Settings, General, Keyboard, Enable Dictation). If her iPad has Screen Time, also allow Siri & Dictation (Screen Time, Content & Privacy Restrictions, Allowed Apps & Features).",
+ 'audio-capture':'No microphone was found. Close other apps that might be using the microphone, then try again.',
+ 'network':"The iPad's listening service needs the internet. Check the Wi-Fi and try again."}[er]||'The microphone could not start. Close the tab, open the link again in Safari, and try once more.';
+ cap(m+' You can still tap the letters.');const h=$('#heard');if(h)h.textContent='(microphone error: '+er+')'}
+function showSoundHelp(){const h=$('#soundHelp');if(h)h.hidden=false}
+function hideSoundHelp(){const h=$('#soundHelp');if(h)h.hidden=true}
 
 /* views */
 const VIEWS=['practice','study','progress','options','bee','results'];
@@ -1032,7 +1052,7 @@ const cur=()=>R.list[R.i];
 function cap(t){$('#caption').textContent=t}
 function startRound(list){if(!list.length)return;Object.assign(R,{list,i:0,ok:0,no:0,run:0,results:[],over:false});R.sudden=S.setup.sudden==='1';
  $('#confirmEnd').hidden=true;$('#wTot').textContent=list.length;show('bee');renderKbd();nextWord()}
-function nextWord(){const w=cur();Mic.abort();showMicRow(true);$('#heard').textContent='';R.typed='';R.state='spelling';R.retry=false;R.timedOut=false;
+function nextWord(){const w=cur();Mic.abort();$('#heard').textContent='';showMicRow(true);R.typed='';R.state='spelling';R.retry=false;R.timedOut=false;
  $('#verdict').hidden=true;$('#kbd').hidden=false;$('#wNum').textContent=R.i+1;$('#sOk').textContent=R.ok;$('#sNo').textContent=R.no;
  $$('#asks .ask').forEach(b=>b.disabled=false);renderTiles();
  const nm=S.settings.name.trim(),lead=nm?`${nm}, your word is`:'Your word is';
@@ -1084,7 +1104,7 @@ function showVerdict(w,typed,ok){Mic.abort();showMicRow(false);const v=$('#verdi
   v.className='verdict no';v.innerHTML=`<div class="vhead"><span class="badge">${ICON.bell}</span><div><b>Not quite.</b><span>${R.timedOut&&!typed?'Time ran out.':'Here is how it is spelled.'}</span></div></div><div class="vrow"><span class="vl">You spelled</span><div class="mini">${mine}</div></div><div class="vrow"><span class="vl">Correct spelling</span><div class="mini" id="vCorrect">${right}</div></div>${facts}${w.n?`<p class="vdef"><b>Tip:</b> ${esc(w.n)}</p>`:''}<div class="vbtns"><button class="btn" data-act="retry">Try it again</button><button class="btn primary" data-act="next">${nextLbl}</button></div>`}
  $('#kbd').hidden=true;v.hidden=false;const btn=$('[data-act="next"]',v);if(btn)btn.focus({preventScroll:true})}
 function goNext(){if(R.over||R.i>=R.list.length-1)return endRound();R.i++;nextWord()}
-function retry(){const w=cur();showMicRow(true);$('#heard').textContent='';R.retry=true;R.typed='';R.state='spelling';R.timedOut=false;$('#verdict').hidden=true;$('#kbd').hidden=false;$$('#asks .ask').forEach(b=>b.disabled=false);renderTiles();
+function retry(){const w=cur();$('#heard').textContent='';showMicRow(true);R.retry=true;R.typed='';R.state='spelling';R.timedOut=false;$('#verdict').hidden=true;$('#kbd').hidden=false;$$('#asks .ask').forEach(b=>b.disabled=false);renderTiles();
  cap('Try it once more, just for practice.');Speech.seq(['Try it once more, just for practice. Your word is: '+sayW(w)+'.'])}
 function endRound(){stopTimer();Speech.stop();Mic.abort();R.state='idle';if(!R.results.length){show('practice');return}show('results');renderResults()}
 /* timer */
@@ -1135,9 +1155,10 @@ function renderProgress(){let a=0,r=0,tried=0;for(const w of WORDS){const s=S.st
  $('#practiceTricky').disabled=!tr.length;const rb=$('#resetBtn');rb.textContent='Erase all progress';rb.dataset.armed=''}
 
 /* options */
-function renderVoices(){const sel=$('#optVoice');if(!sel)return;sel.disabled=!Speech.ok;const cur=Speech.voice?Speech.voice.voiceURI:'';
+function renderVoices(){const sel=$('#optVoice');if(!sel)return;sel.disabled=!Speech.ok;const want=S.settings.voice||'';
  const tag=v=>/premium/i.test(v.voiceURI+v.name)?' Premium':/enhanced/i.test(v.voiceURI+v.name)?' Enhanced':'';
- sel.innerHTML=`<option value=""${cur?'':' selected'}>iPad's voice setting (recommended)</option>`+Speech.voices.slice().sort((a,b)=>(/en[-_]US/i.test(b.lang)-/en[-_]US/i.test(a.lang))||a.name.localeCompare(b.name)).map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===cur?' selected':''}>${esc(v.name)}${tag(v)} (${esc(v.lang)})</option>`).join('')}
+ const auto=bestVoice(Speech.voices);
+ sel.innerHTML=`<option value=""${want===''?' selected':''}>Automatic${auto?': '+esc(auto.name):''} (recommended)</option><option value="system"${want==='system'?' selected':''}>iPad's voice setting</option>`+Speech.voices.slice().sort((a,b)=>(/en[-_]US/i.test(b.lang)-/en[-_]US/i.test(a.lang))||a.name.localeCompare(b.name)).map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===want?' selected':''}>${esc(v.name)}${tag(v)} (${esc(v.lang)})</option>`).join('')}
 function renderOptions(){$$('.micopt').forEach(r=>r.hidden=!micOK);$('#micNote').hidden=micOK;$('#optName').value=S.settings.name;$('#optRate').value=S.settings.rate;rateLabel();renderVoices();
  $$('.sw').forEach(b=>b.setAttribute('aria-checked',String(!!S.settings[b.dataset.opt])));setSeg($('#v-options [data-set="layout"]'),S.settings.layout)}
 function rateLabel(){const r=+S.settings.rate;$('#rateLbl').textContent=r<0.8?'Slow':r<0.95?'Normal':r<1.1?'A bit faster':'Fast'}
@@ -1168,11 +1189,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='clearBtn'){if(R.state==='spelling'&&!S.settings.strict){R.typed='';renderTiles()}return}
  if(t.id==='practiceTricky'){const tr=WORDS.filter(w=>status(w)==='tricky');startRound(shuffle(tr));return}
  if(t.id==='resetBtn'){if(t.dataset.armed){S.stats={};S.best=0;persist();renderProgress()}else{t.dataset.armed='1';t.textContent='Tap again to erase everything';setTimeout(()=>{if(t.dataset.armed){t.dataset.armed='';t.textContent='Erase all progress'}},4000)}return}
+ if(t.id==='soundBtn'){Sfx.good();Speech.seq([300,'Hello! If you can hear me, the sound is working.']);return}
  if(t.id==='testVoice'){const nm=S.settings.name.trim();Speech.seq([`${nm?nm+', y':'Y'}our word is: cabin.`,400,...spellItems('cabin')]);return}
 });
 $('#optName').addEventListener('input',e=>{S.settings.name=e.target.value.slice(0,24);persist()});
 $('#optRate').addEventListener('input',e=>{S.settings.rate=+e.target.value;persist();rateLabel()});
-$('#optVoice').addEventListener('change',e=>{S.settings.voice=e.target.value;persist();Speech.pick();Speech.seq(['Hello! I will be your judge today.'])});
+$('#optVoice').addEventListener('change',e=>{S.settings.voice=e.target.value;persist();Speech.pick();renderVoices();Speech.seq(['Hello! I will be your judge today.'])});
 $('#search').addEventListener('input',e=>{St.q=e.target.value.trim();St.idx=0;renderStudy()});
 document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea'||e.metaKey||e.ctrlKey||e.altKey)return;
  if(view==='bee'){if(Mic.on&&e.key==='Enter'){e.preventDefault();Mic.stop();return}if(R.state==='spelling'){if(/^[a-z]$/i.test(e.key)){e.preventDefault();typeKey(e.key.toLowerCase());flash(e.key.toLowerCase())}else if(e.key==='Backspace'){e.preventDefault();typeKey('back')}else if(e.key==='Enter'){e.preventDefault();typeKey('done')}else if(e.key==='-'){typeKey('-')}else if(e.key===' '){e.preventDefault();typeKey(' ')}}
