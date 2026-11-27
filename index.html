@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Ready Spelling Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, patient bee coach for a 4th grader; encouraging, never noisy
+   IDEA: the school spelling bee stage: the microphone, the judge's voice, the speller's placard, the bell
+   PICTURE: a drawn stage microphone beside the judge's speech bubble; letter tiles on a dark board below
+   COLOUR and TYPE: honey yellow fields, dark honey-brown ink, tomato-red bell; Fredoka for letters, Nunito for text
+   LAYOUT: iPad first; landscape splits judge | answer, portrait stacks judge, questions, tiles, keyboard */
+:root{color-scheme:light dark;
+ --bg:#FFF8E7;--paper:#FFFFFF;--paper2:#FFF1CC;--ink:#2B1D0E;--muted:#6D5A41;--line:#EBDDB8;
+ --honey:#FFC93C;--honey2:#F2A900;--onhoney:#2B1D0E;--bell:#D63A2A;--good:#12804A;--goodbg:#E2F5E9;--badbg:#FDE6E1;
+ --key:#FFFFFF;--keyedge:#D9C38D;--board:#2B1D0E;--tile:#FFF8E7;
+ --fd:'Fredoka',ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;--fb:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --bg:#17110A;--paper:#241B11;--paper2:#2E2316;--ink:#FFF3D6;--muted:#CDB892;--line:#3D2F1F;
+ --honey:#F4B526;--honey2:#D99600;--bell:#FF6E5C;--good:#4ACF87;--goodbg:#15301F;--badbg:#3A1913;
+ --key:#33281B;--keyedge:#0C0804;--board:#0E0905;--tile:#FFF3D6}}
+:root[data-theme=dark]{color-scheme:dark;
+ --bg:#17110A;--paper:#241B11;--paper2:#2E2316;--ink:#FFF3D6;--muted:#CDB892;--line:#3D2F1F;
+ --honey:#F4B526;--honey2:#D99600;--bell:#FF6E5C;--good:#4ACF87;--goodbg:#15301F;--badbg:#3A1913;
+ --key:#33281B;--keyedge:#0C0804;--board:#0E0905;--tile:#FFF3D6}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--fb);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--honey2);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+.comb{background-color:var(--honey);color:var(--onhoney);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48'%3E%3Cpath d='M0 0V8L13.856 16L27.713 8V0M13.856 16V32M0 48V40L13.856 32L27.713 40V48' fill='none' stroke='%232B1D0E' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E");background-size:41.57px 72px}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,14px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px/1 var(--fd);margin-right:auto}
+.brand svg{width:34px;height:34px}
+.tabs{display:flex;gap:4px;background:var(--paper2);padding:4px;border-radius:999px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:9px 16px;border-radius:999px;font-weight:800;font-size:16px;min-height:44px}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+body.inbee .tabs{display:none}
+
+/* shared */
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,14px)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);font-weight:800;font-size:17px}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.honey{background:var(--honey);color:var(--onhoney);border-color:var(--onhoney)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:16px}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bar{display:flex;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%}.bar i.g{background:var(--good)}.bar i.t{background:var(--honey2)}
+.muted{color:var(--muted)}
+.lbl{font:700 15px/1.2 var(--fb);color:var(--muted);margin:0 0 8px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:20px;padding:clamp(20px,3.5vw,44px) max(4vw,16px);border-bottom:3px solid var(--onhoney)}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.hero p{margin:12px 0 0;max-width:34em;font-size:18px}
+.art{display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:190px}
+.art .micsvg{width:120px;height:170px}
+.placard{background:#FFFDF6;color:#2B1D0E;border:3px solid #2B1D0E;border-radius:14px;padding:14px 18px 12px;transform:rotate(-4deg);box-shadow:6px 6px 0 rgba(43,29,14,.25);text-align:center;margin-bottom:36px;min-width:150px}
+.placard small{display:block;font:800 13px/1 var(--fb);letter-spacing:.02em;color:#8A6A2E}
+.placard b{display:block;font:700 30px/1.1 var(--fd);margin-top:6px;overflow-wrap:anywhere}
+.placard .num{display:inline-block;margin-top:6px;background:#FFC93C;border-radius:8px;padding:2px 10px;font:700 15px/1.4 var(--fd)}
+
+/* setup */
+.steps{display:grid;gap:22px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lv{text-align:left;border:3px solid var(--line);border-radius:18px;background:var(--paper);padding:14px 16px;display:grid;gap:8px}
+.lv.on{border-color:var(--ink);background:var(--paper2)}
+.lvtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lvtop b{font:600 24px/1 var(--fd)}
+.check{width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);flex:none;display:grid;place-items:center}
+.lv.on .check{background:var(--ink);border-color:var(--ink)}
+.lv.on .check::after{content:"";width:12px;height:7px;border:3px solid var(--bg);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+.lvsub,.lvnum{font-size:15px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.startrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:4px}
+.startrow .btn{min-height:60px;font-size:21px;padding:12px 30px;font-family:var(--fd);font-weight:600}
+#poolInfo{font-weight:700}
+details.how{margin-top:18px}
+details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.how ol{padding-left:1.3em;margin:10px 0}.how li{margin:6px 0}
+.how .tip{background:var(--paper2);border-radius:14px;padding:12px 14px;font-size:16px}
+
+/* bee */
+.beebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,14px);max-width:1240px;margin:0 auto}
+.count{font:600 20px/1 var(--fd)}
+.score{display:flex;gap:8px;margin-right:auto}
+.score span{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;font-weight:800}
+.score .ok{background:var(--goodbg);color:var(--good)}.score .no{background:var(--badbg);color:var(--bell)}
+.timer{display:flex;align-items:center;gap:8px;font-weight:800;width:170px}
+.timer .bar{flex:1;height:12px}.timer .bar i{background:var(--honey2);transition:width .2s linear}
+.timer.low .bar i{background:var(--bell)}.timer.low{color:var(--bell)}
+.confirm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--paper2);border-radius:14px;padding:6px 10px;font-weight:700}
+.confirm .btn{min-height:40px;padding:6px 14px;font-size:15px}
+.beegrid{display:grid;gap:14px;padding:0 max(3vw,14px) 24px;max-width:1240px;margin:0 auto}
+.col{display:grid;gap:14px;align-content:start}
+@media (min-width:960px) and (orientation:landscape),(min-width:1160px){.beegrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.stage{display:flex;align-items:center;gap:8px;border-radius:22px;padding:14px 16px 10px;border:3px solid var(--onhoney);min-height:170px}
+.stage .micsvg{width:92px;height:140px;flex:none}
+.bubble{position:relative;flex:1;background:#FFFDF6;color:#2B1D0E;border:3px solid #2B1D0E;border-radius:18px;padding:12px 16px;min-height:96px;margin-bottom:10px}
+.bubble::before{content:"";position:absolute;left:-14px;top:30px;border:12px solid transparent;border-right-color:#2B1D0E;border-left:0}
+.bubble::after{content:"";position:absolute;left:-9px;top:33px;border:9px solid transparent;border-right-color:#FFFDF6;border-left:0}
+.who{font:800 13px/1 var(--fb);color:#8A6A2E;margin-bottom:6px}
+#caption{margin:0;font:600 clamp(19px,2.3vw,24px)/1.3 var(--fd)}
+.captions-off #caption{visibility:hidden}
+.asks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:960px) and (orientation:landscape),(min-width:1160px){.asks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.asks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ask{display:flex;align-items:center;gap:10px;text-align:left;min-height:62px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--paper)}
+.ask b{display:block;font:600 17px/1.15 var(--fd)}
+.ask small{display:block;font-size:13px;line-height:1.25;color:var(--muted)}
+.ask:active{transform:translateY(1px);border-color:var(--ink)}
+.ask:disabled{opacity:.45}
+.ask:last-child{grid-column:span 2}
+.answer{background:var(--board);border-radius:22px;padding:14px;display:flex;align-items:center;gap:10px;min-height:96px}
+.tiles{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;--tw:52px}
+.tile{width:var(--tw);height:calc(var(--tw)*1.18);border-radius:10px;background:var(--tile);color:#2B1D0E;display:grid;place-items:center;font:700 calc(var(--tw)*.6)/1 var(--fd);text-transform:uppercase;box-shadow:inset 0 -4px 0 rgba(43,29,14,.18)}
+.tile.sp{background:transparent;box-shadow:none;width:calc(var(--tw)*.45)}
+.tile.caret{background:transparent;box-shadow:none;border:3px dashed rgba(255,248,231,.35)}
+.tile.caret::after{content:"";width:3px;height:55%;background:var(--honey);animation:blink 1s steps(1) infinite}
+.tile.hint{background:transparent;box-shadow:none;border:0;width:auto;color:#CDB892;font:600 18px/1.3 var(--fb);text-transform:none;padding:0 8px}
+.answer .clear{border:2px solid rgba(255,248,231,.4);background:none;color:#FFF3D6;border-radius:12px;min-height:44px;padding:6px 12px;font-weight:800;font-size:14px}
+.strict .answer .clear{display:none}
+.pad{position:relative;background:var(--paper2);border-radius:22px;padding:12px}
+.krow{display:flex;justify-content:center;gap:6px;margin-bottom:6px}.krow:last-child{margin-bottom:0}
+.key{flex:1 1 0;max-width:76px;height:clamp(50px,7.2vh,64px);border-radius:12px;border:0;background:var(--key);box-shadow:0 4px 0 var(--keyedge);font:600 clamp(20px,2.6vw,28px)/1 var(--fd);text-transform:uppercase;display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.key:active,.key.hit{transform:translateY(3px);box-shadow:0 1px 0 var(--keyedge);background:var(--honey);color:var(--onhoney)}
+.key.wide{flex:1.6 1 0;max-width:120px}
+.key.space{flex:4 1 0;max-width:none;text-transform:none;font-size:18px}
+.key.done{flex:3.2 1 0;max-width:none;background:var(--ink);color:var(--bg);box-shadow:0 4px 0 #000;text-transform:none;font-size:clamp(17px,2vw,21px)}
+.strict .key.back{opacity:.3;pointer-events:none}
+.verdict{border-radius:18px;padding:16px;display:grid;gap:12px;align-content:start;min-height:100%}
+.verdict.ok{background:var(--goodbg)}.verdict.no{background:var(--badbg)}
+.vhead{display:flex;align-items:center;gap:12px}
+.vhead .badge{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.vhead .badge .ic{width:30px;height:30px;stroke-width:3}
+.ok .badge{background:var(--good)}.no .badge{background:var(--bell)}
+.vhead b{display:block;font:700 28px/1.1 var(--fd)}
+.vhead span{color:var(--muted);font-weight:700}
+.vrow{display:grid;gap:6px}
+.vl{font-weight:800;font-size:14px;color:var(--muted)}
+.mini{display:flex;flex-wrap:wrap;gap:4px;--tw:34px}
+.mini .tile{box-shadow:inset 0 -3px 0 rgba(43,29,14,.15);border:2px solid transparent}
+.mini .tile.bad{background:var(--bell);color:#fff}
+.mini .tile.miss{border-color:var(--good);background:#C9F0D8}
+.mini .tile.say{background:var(--honey);transform:translateY(-3px)}
+.vword{font:700 clamp(30px,4vw,42px)/1.1 var(--fd);overflow-wrap:anywhere}
+.vdef{margin:0;font-size:17px}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap}
+.vbtns .btn{min-height:56px;font-size:19px;flex:1}
+.microw{margin-bottom:10px}
+.micbtn{width:100%;min-height:66px;border-radius:16px;border:3px solid var(--onhoney);background:var(--honey);color:var(--onhoney);font:600 clamp(20px,2.4vw,24px)/1.1 var(--fd);display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 4px 0 var(--keyedge)}
+.micbtn .ic{width:30px;height:30px;stroke-width:2.4}
+.micbtn.on{background:var(--bell);border-color:var(--bell);color:#fff;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(214,58,42,.18)}}
+@media (prefers-reduced-motion:reduce){.micbtn.on{animation:none}}
+.heard{margin:8px 0 0;min-height:1.3em;text-align:center;font-size:15px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}
+.nospeech{background:var(--badbg);border-radius:14px;padding:10px 14px;font-weight:700}
+
+/* results */
+.reshero{padding:clamp(22px,4vw,48px) max(4vw,16px);border-bottom:3px solid var(--onhoney);display:flex;align-items:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap}
+.bigscore{font:700 clamp(56px,10vw,96px)/1 var(--fd)}
+.reshero h1{font-size:clamp(28px,4vw,44px)}
+.reslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:16px 0 22px}
+.ritem{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ritem .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.ritem .dot .ic{width:16px;height:16px;stroke-width:3}
+.ritem.ok .dot{background:var(--good)}.ritem.no .dot{background:var(--bell)}
+.ritem b{font:600 19px/1.1 var(--fd)}
+.ritem s{color:var(--bell);font-size:15px;display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* study */
+.studytop{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{flex:1 1 220px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--paper);padding:8px 14px;font:inherit;font-size:16px;color:var(--ink)}
+.studygrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.studygrid{grid-template-columns:1fr}}
+.card{display:grid;gap:14px}
+.cmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:800}
+.pill.got{background:var(--goodbg);color:var(--good)}.pill.tricky{background:#FFE9B0;color:#7A4E00}.pill.new{background:var(--paper2);color:var(--muted)}
+.bigword{font:700 clamp(40px,7vw,72px)/1.05 var(--fd);overflow-wrap:anywhere;padding:8px 0}
+.bigword span{transition:background .15s,color .15s;border-radius:8px}
+.bigword span.say{background:var(--honey);color:var(--onhoney)}
+.cbtns{display:flex;gap:8px;flex-wrap:wrap}
+.cbtns .btn{flex:1 1 140px}
+.facts{margin:0;display:grid;gap:10px}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.facts dt{font-weight:800;color:var(--muted);font-size:15px}.facts dd{margin:0}
+.facts .note dd{font-weight:700}
+@media (max-width:600px){.facts div{grid-template-columns:1fr;gap:2px}}
+.cnav{display:flex;gap:10px}.cnav .btn{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:70vh;overflow:auto;padding:2px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 12px;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line)}
+.chip.got::before{background:var(--good)}.chip.tricky::before{background:var(--honey2)}
+.chip.cur{border-color:var(--ink);background:var(--paper2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--muted);margin:0 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+
+/* progress */
+.prow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.prow b{font:600 22px/1 var(--fd)}
+.prow .bar{height:16px}
+.prow .nums{font-weight:700;color:var(--muted);font-size:15px;white-space:nowrap}
+@media (max-width:640px){.prow{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--paper2);border-radius:18px;padding:14px 16px}
+.kpi b{display:block;font:700 clamp(30px,4vw,40px)/1 var(--fd)}
+.kpi span{font-weight:700;color:var(--muted);font-size:15px}
+
+/* options */
+.form{display:grid;gap:4px;max-width:760px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.field label,.field .fl{font-weight:800}
+.field p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.field input[type=text],.field select{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;font:inherit;font-size:16px;max-width:300px;width:100%}
+.field input[type=range]{width:220px;accent-color:var(--honey2)}
+.sw{position:relative;width:64px;height:38px;border-radius:99px;border:0;background:var(--line);flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.sw[aria-checked=true]{background:var(--good)}.sw[aria-checked=true]::after{left:30px}
+.stackfield{grid-template-columns:1fr}
+
+/* mic */
+.micsvg .waves path{opacity:.18}
+.talking .waves path{animation:wave 1.2s ease-in-out infinite}
+.talking .waves path:nth-child(2){animation-delay:.15s}.talking .waves path:nth-child(3){animation-delay:.3s}
+@keyframes wave{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.talking .waves path{animation:none;opacity:1}.tile.caret::after{animation:none}}
+
+@media (max-width:760px){
+ .hero{grid-template-columns:1fr}.art{min-height:150px}.art .micsvg{width:90px;height:130px}
+ .levels,.opts,.kpis{grid-template-columns:1fr}
+ .stage .micsvg{width:64px;height:100px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <clipPath id="micclip"><rect x="36" y="10" width="48" height="70" rx="24"/></clipPath>
+  <symbol id="micbody" viewBox="0 0 160 200">
+   <ellipse cx="60" cy="191" rx="46" ry="7" fill="#2B1D0E" opacity=".2"/>
+   <ellipse cx="60" cy="184" rx="34" ry="8" fill="#2B1D0E"/>
+   <rect x="56" y="112" width="8" height="72" rx="3" fill="#5A4430"/>
+   <path d="M44 84h32l-7 32H51z" fill="#3A2A19"/>
+   <rect x="38" y="74" width="44" height="12" rx="4" fill="#F2A900" stroke="#2B1D0E" stroke-width="2"/>
+   <rect x="36" y="10" width="48" height="70" rx="24" fill="#2B1D0E"/>
+   <g clip-path="url(#micclip)" stroke="#9C8263" stroke-width="2.2" opacity=".75"><path d="M30 22h60M30 30h60M30 38h60M30 46h60M30 54h60M30 62h60M30 70h60M48 0v90M60 0v90M72 0v90"/></g>
+   <path d="M44 24c-3 9-3 30 0 42" stroke="#fff" stroke-opacity=".4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="14" cy="11" rx="7" ry="5" fill="#fff" stroke="#2B1D0E" stroke-width="2" transform="rotate(-28 14 11)"/><ellipse cx="25" cy="10" rx="6" ry="4.5" fill="#fff" stroke="#2B1D0E" stroke-width="2" transform="rotate(24 25 10)"/><ellipse cx="20" cy="24" rx="13" ry="10" fill="#FFC93C" stroke="#2B1D0E" stroke-width="2.4"/><path d="M16 14.6c-2 5.8-2 12.4 0 18.8M24 14.6c2 5.8 2 12.4 0 18.8" stroke="#2B1D0E" stroke-width="3.4" fill="none"/><circle cx="29" cy="22" r="1.6" fill="#2B1D0E"/></svg><span>Bee Ready</span></div>
+ <nav class="tabs" aria-label="Sections">
+  <button data-view="practice" class="on">Practice</button>
+  <button data-view="study">Study</button>
+  <button data-view="progress">Progress</button>
+  <button data-view="options">Options</button>
+ </nav>
+</header>
+
+<main>
+<!-- PRACTICE SETUP -->
+<section id="v-practice">
+ <div class="hero comb">
+  <div>
+   <h1 id="hello">Ready for the bee?</h1>
+   <p>All 450 words from the 2026-2027 School Spelling Bee Study List. The judge says the word out loud, you ask your questions, then you spell it.</p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg class="micsvg" viewBox="0 0 160 200"><use href="#micbody" xlink:href="#micbody"/><g class="waves" fill="none" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"><path d="M98 30a20 20 0 0 1 0 30"/><path d="M110 20a34 34 0 0 1 0 50"/><path d="M122 10a48 48 0 0 1 0 70"/></g></svg>
+   <div class="placard"><small>SPELLER</small><b id="placardName">Speller</b><span class="num">No. 1</span></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="panel steps">
+   <div>
+    <h2 class="lbl">1. Pick your word lists (tap one or more)</h2>
+    <div class="levels" id="levels"></div>
+   </div>
+   <div class="opts">
+    <div><h2 class="lbl">2. Which words?</h2><div class="seg" data-set="which"><button data-v="all">All</button><button data-v="notyet">Not learned yet</button><button data-v="tricky">Tricky ones</button></div></div>
+    <div><h2 class="lbl">3. How many?</h2><div class="seg" data-set="count"><button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="all">All</button></div></div>
+    <div><h2 class="lbl">4. Bee rules</h2><div class="seg" data-set="sudden"><button data-v="0">Keep going</button><button data-v="1">Out on first miss</button></div></div>
+   </div>
+   <div><h2 class="lbl">Time limit per word</h2><div class="seg" data-set="timer"><button data-v="0">No timer</button><button data-v="60">1 minute</button><button data-v="90">1.5 minutes</button></div></div>
+   <div class="startrow"><button class="btn primary" id="startBtn">Start the bee</button><span id="poolInfo"></span></div>
+  </div>
+  <details class="how panel">
+   <summary>How the real spelling bee works</summary>
+   <ol>
+    <li>The pronouncer (the judge) says your word. Listen carefully.</li>
+    <li>Before you spell, you may ask: to hear the word again, the definition, the part of speech, to use it in a sentence, the language of origin, and other pronunciations. The buttons in the bee teach you the words to use.</li>
+    <li>Say the word, spell it letter by letter, then say the word again. On the app's own website, tap <b>Spell it out loud</b> and do exactly that.</li>
+    <li>You may stop and start over, but you cannot change letters you already said or their order. Turn on Strict mode in Options to practice this.</li>
+    <li>If a word is missed, the judge rings the bell and gives the correct spelling.</li>
+   </ol>
+   <p class="tip"><b>For grown-ups:</b> turn the iPad volume up and make sure it is not muted. Say each letter out loud while tapping it. Progress is saved in this browser on this device.</p>
+  </details>
+ </div>
+</section>
+
+<!-- BEE -->
+<section id="v-bee" hidden>
+ <div class="beebar">
+  <button class="btn" id="endBtn">End round</button>
+  <div class="count">Word <span id="wNum">1</span> of <span id="wTot">1</span></div>
+  <div class="score"><span class="ok" aria-label="Correct"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg><span id="sOk">0</span></span><span class="no" aria-label="Missed"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px;stroke-width:3"><path d="M6 6l12 12M18 6L6 18"/></svg><span id="sNo">0</span></span></div>
+  <div class="timer" id="timer" hidden><span>60s</span><div class="bar"><i style="width:100%"></i></div></div>
+  <div class="confirm" id="confirmEnd" hidden>End this round? <button class="btn" data-act="keep">Keep going</button><button class="btn primary" data-act="end">End round</button></div>
+ </div>
+ <div class="beegrid" id="beegrid">
+  <div class="col">
+   <div class="stage comb" id="stage">
+    <svg class="micsvg" viewBox="0 0 160 200" aria-hidden="true"><use href="#micbody" xlink:href="#micbody"/><g class="waves" fill="none" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"><path d="M98 30a20 20 0 0 1 0 30"/><path d="M110 20a34 34 0 0 1 0 50"/><path d="M122 10a48 48 0 0 1 0 70"/></g></svg>
+    <div class="bubble"><div class="who">THE JUDGE SAYS</div><p id="caption" aria-live="polite">Listen for your word.</p></div>
+   </div>
+   <p class="nospeech" id="noSpeech" hidden>This browser can't speak out loud, so the judge's words will only show on screen.</p>
+   <div class="asks" id="asks">
+    <button class="ask" data-ask="repeat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span><b>Say it again</b><small>"Can you repeat the word?"</small></span></button>
+    <button class="ask" data-ask="slow"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 4 4 5 4 9s-4 5-4 9M16 3c0 4-4 5-4 9s4 5 4 9"/></svg><span><b>Say it slowly</b><small>"Can you say it slowly?"</small></span></button>
+    <button class="ask" data-ask="def"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg><span><b>Definition</b><small>"May I have the definition?"</small></span></button>
+    <button class="ask" data-ask="pos"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span><b>Part of speech</b><small>"What part of speech is it?"</small></span></button>
+    <button class="ask" data-ask="sent"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span><b>Sentence</b><small>"Can you use it in a sentence?"</small></span></button>
+    <button class="ask" data-ask="origin"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Origin</b><small>"What is the language of origin?"</small></span></button>
+    <button class="ask" data-ask="alt"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span><b>Other ways to say it</b><small>"Are there other pronunciations?"</small></span></button>
+   </div>
+  </div>
+  <div class="col" id="answerCol">
+   <div class="answer"><div class="tiles" id="tiles"></div><button class="clear" id="clearBtn">Start over</button></div>
+   <div class="pad">
+    <div class="microw" id="micRow" hidden><button class="micbtn" id="micBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span id="micLbl">Spell it out loud</span></button><p class="heard" id="heard"></p></div>
+    <div id="kbd"></div>
+    <div class="verdict" id="verdict" hidden></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section id="v-results" hidden>
+ <div class="reshero comb">
+  <div class="bigscore" id="resScore">0 of 0</div>
+  <div><h1 id="resMsg">Nice work!</h1><p id="resSub" style="margin:8px 0 0;font-size:18px"></p></div>
+ </div>
+ <div class="wrap">
+  <div class="actions" id="resActions"></div>
+  <div class="reslist" id="resList"></div>
+ </div>
+</section>
+
+<!-- STUDY -->
+<section id="v-study" hidden>
+ <div class="wrap">
+  <div class="studytop">
+   <div class="seg" data-study="level"><button data-v="1">One Bee</button><button data-v="2">Two Bee</button><button data-v="3">Three Bee</button></div>
+   <div class="seg" data-study="filter"><button data-v="all">All</button><button data-v="tricky">Tricky</button><button data-v="new">Not tried</button><button data-v="got">Learned</button></div>
+   <input class="search" id="search" type="search" placeholder="Find a word" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Find a word">
+  </div>
+  <div class="studygrid">
+   <div class="panel card" id="card"></div>
+   <div class="panel">
+    <p class="legend"><span><i style="background:var(--good)"></i>Learned</span><span><i style="background:var(--honey2)"></i>Tricky</span><span><i style="background:var(--line)"></i>Not tried yet</span></p>
+    <div class="chips" id="chips"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="v-progress" hidden>
+ <div class="wrap">
+  <div class="panel">
+   <h1 style="font-size:clamp(30px,4vw,42px)">How the practice is going</h1>
+   <div class="kpis" id="kpis"></div>
+   <div id="prows"></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+   <h2 style="font-size:26px">Tricky words</h2>
+   <p class="muted" style="margin:6px 0 12px">Words that were missed. Spell one right twice in a row to clear it.</p>
+   <div class="chips" id="trickyChips" style="max-height:none"></div>
+   <div class="actions" style="margin-top:14px"><button class="btn primary" id="practiceTricky">Practice tricky words</button><button class="btn" id="resetBtn">Erase all progress</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- OPTIONS -->
+<section id="v-options" hidden>
+ <div class="wrap">
+  <div class="panel form">
+   <h1 style="font-size:clamp(30px,4vw,42px);margin-bottom:10px">Options</h1>
+   <div class="field"><div><label for="optName">Speller's name</label><p>The judge will use it when giving each word.</p></div><input type="text" id="optName" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="First name"></div>
+   <div class="field"><div><label for="optVoice">Judge's voice</label><p>Leave this on "iPad's voice setting" so the judge uses the voice picked in the iPad's Settings (Accessibility, Read &amp; Speak, Voices, English). If an Enhanced or Premium voice shows up in this list, you can pick it here instead.</p></div><div style="display:grid;gap:8px;justify-items:end"><select id="optVoice"></select><button class="btn" id="testVoice">Test the voice</button></div></div>
+   <div class="field"><div><label for="optRate">Speaking speed</label><p id="rateLbl">Normal</p></div><input type="range" id="optRate" min="0.6" max="1.2" step="0.05"></div>
+   <div class="field"><div><span class="fl" id="l-echo">Say each letter as it's tapped</span><p>Like spelling out loud on stage.</p></div><button class="sw" role="switch" data-opt="echo" aria-labelledby="l-echo"></button></div>
+   <div class="field"><div><span class="fl" id="l-cap">Show the judge's words on screen</span><p>The word itself is always hidden with blanks.</p></div><button class="sw" role="switch" data-opt="captions" aria-labelledby="l-cap"></button></div>
+   <div class="field micopt"><div><span class="fl" id="l-mic">Spell out loud with the microphone</span><p>She says the word, spells it, and says it again. The letters show up on the tiles so she can fix anything the iPad misheard before tapping Done.</p></div><button class="sw" role="switch" data-opt="mic" aria-labelledby="l-mic"></button></div>
+   <div class="field micopt"><div><span class="fl" id="l-rb">Read back what the microphone heard</span><p>The judge repeats the letters it picked up. Easier than a real bee, but handy while getting used to the mic.</p></div><button class="sw" role="switch" data-opt="readback" aria-labelledby="l-rb"></button></div>
+   <div class="field" id="micNote" hidden><div><span class="fl">Spell out loud with the microphone</span><p>Not available here. It works when the app is opened in Safari from its own website link, with Dictation turned on in the iPad's Settings.</p></div></div>
+   <div class="field"><div><span class="fl" id="l-strict">Strict mode</span><p>Letters can't be erased once tapped, just like letters said out loud in a real bee.</p></div><button class="sw" role="switch" data-opt="strict" aria-labelledby="l-strict"></button></div>
+   <div class="field"><div><span class="fl">Keyboard</span><p>QWERTY matches the iPad keyboard. ABC puts the letters in order.</p></div><div class="seg" data-set="layout"><button data-v="qwerty">QWERTY</button><button data-v="abc">ABC</button></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<script type="application/json" id="words-data">[
+{"w":"ran","l":1,"p":"past tense verb","d":"moved quickly on foot; the past tense of run","s":"Tess ran all the way to the bus stop.","o":"Old English"},
+{"w":"rod","l":1,"p":"noun","d":"a thin, straight stick or bar made of wood or metal","s":"Grandpa gave me a fishing rod for my birthday.","o":"Old English"},
+{"w":"shy","l":1,"p":"adjective","d":"quiet and a little nervous around people you don't know well","s":"The shy puppy hid behind the couch when guests arrived.","o":"Old English"},
+{"w":"drink","l":1,"p":"verb","d":"to swallow a liquid, like water or milk","s":"Remember to drink plenty of water after soccer practice.","o":"Old English"},
+{"w":"mist","l":1,"p":"noun","d":"a cloud of tiny water drops floating in the air near the ground","s":"A cool mist covered the lake in the early morning.","o":"Old English"},
+{"w":"still","l":1,"p":"adjective","d":"not moving at all","s":"The pond was so still that it looked like a mirror.","o":"Old English"},
+{"w":"pump","l":1,"p":"noun","d":"a machine that pushes air or liquid into or out of something","s":"We used a pump to put air in my bike tires.","o":"Dutch, through English"},
+{"w":"sharp","l":1,"p":"adjective","d":"having a thin edge or a fine point that can cut or poke","s":"Be careful, the scissors are sharp.","o":"Old English"},
+{"w":"rich","l":1,"p":"adjective","d":"having a lot of money or valuable things","s":"The rich king lived in a castle full of gold.","o":"Old English"},
+{"w":"shoot","l":1,"p":"verb","d":"to send something flying through the air toward a target","s":"Maya likes to shoot baskets in the driveway after school.","o":"Old English"},
+{"w":"claws","l":1,"p":"plural noun","d":"the sharp, curved nails on the feet of an animal or bird","s":"The kitten used its claws to climb the tree.","o":"Old English"},
+{"w":"winter","l":1,"p":"noun","d":"the coldest season of the year, between fall and spring","s":"We go sledding every winter when it snows.","o":"Old English"},
+{"w":"yellow","l":1,"p":"adjective","d":"having the color of a lemon or a ripe banana","s":"She wore a yellow raincoat on the stormy day.","o":"Old English"},
+{"w":"mouth","l":1,"p":"noun","d":"the opening in your face that you use to eat and speak","s":"Please don't talk with food in your mouth.","o":"Old English"},
+{"w":"paper","l":1,"p":"noun","d":"a thin material made from wood pulp, used for writing, printing, and wrapping","s":"Write your name at the top of the paper.","o":"Greek, through Latin and French"},
+{"w":"inside","l":1,"p":"adverb","d":"in or into a building, room, or other space","s":"When it started to rain, we went inside.","o":"English"},
+{"w":"whale","l":1,"p":"noun","d":"a very large sea animal that breathes air through a blowhole","s":"A huge whale leaped out of the ocean near our boat.","o":"Old English"},
+{"w":"lizard","l":1,"p":"noun","d":"a reptile with scaly skin, four short legs, and a long tail","s":"A small green lizard sunned itself on the warm rock.","o":"Latin, through French"},
+{"w":"nurse","l":1,"p":"noun","d":"a person trained to care for people who are sick or hurt","s":"The school nurse put a bandage on my knee.","o":"Latin, through French"},
+{"w":"wind","l":1,"p":"noun","d":"moving air, especially a strong breeze","s":"The wind blew my hat right off my head.","o":"Old English","n":"This is the \"wind\" that rhymes with \"pinned.\""},
+{"w":"good","l":1,"p":"adjective","d":"pleasing, helpful, or of high quality","s":"That was a really good book.","o":"Old English"},
+{"w":"bunny","l":1,"p":"noun","d":"a rabbit, especially a young or small one","s":"The bunny wiggled its nose and hopped away.","o":"English"},
+{"w":"silly","l":1,"p":"adjective","d":"playful and a little foolish, in a funny way","s":"My little brother made silly faces at dinner.","o":"Old English"},
+{"w":"stars","l":1,"p":"plural noun","d":"the bright points of light you see in the night sky","s":"We counted the stars from our tent.","o":"Old English"},
+{"w":"hello","l":1,"p":"interjection","d":"a word used to greet someone","s":"Say hello to your new classmate.","o":"English"},
+{"w":"shell","l":1,"p":"noun","d":"the hard outer covering of an animal like a snail, turtle, or clam, or of an egg or nut","s":"I found a pink shell on the beach.","o":"Old English"},
+{"w":"easy","l":1,"p":"adjective","d":"not hard to do","s":"The first math problem was easy.","o":"French"},
+{"w":"shift","l":1,"p":"verb","d":"to move or change from one place or position to another","s":"Please shift your chair so I can get by.","o":"Old English"},
+{"w":"seal","l":1,"p":"noun","d":"a sea animal with flippers and a sleek body that lives in cold waters","s":"The seal balanced a ball on its nose at the aquarium.","o":"Old English"},
+{"w":"crack","l":1,"p":"noun","d":"a thin line where something has split but not broken all the way apart","s":"There is a crack in the sidewalk in front of our house.","o":"Old English"},
+{"w":"apple","l":1,"p":"noun","d":"a round fruit with red, green, or yellow skin","s":"I packed an apple in my lunch box.","o":"Old English"},
+{"w":"shine","l":1,"p":"verb","d":"to give off or reflect bright light","s":"The stars shine brightly on a clear night.","o":"Old English"},
+{"w":"spray","l":1,"p":"noun","d":"a mist of tiny drops of liquid","s":"The spray from the waterfall cooled us off.","o":"Dutch"},
+{"w":"rabbit","l":1,"p":"noun","d":"a small furry animal with long ears and a short, fluffy tail","s":"A rabbit nibbled the lettuce in our garden.","o":"English, probably from French"},
+{"w":"frozen","l":1,"p":"adjective","d":"turned to ice, or made very cold","s":"We went skating on the frozen pond.","o":"Old English"},
+{"w":"market","l":1,"p":"noun","d":"a place where people buy and sell food and other goods","s":"We bought fresh peaches at the farmers market.","o":"Latin"},
+{"w":"beware","l":1,"p":"verb","d":"to be careful of something dangerous","s":"The sign on the gate said, \"Beware of the dog.\"","o":"English"},
+{"w":"wrong","l":1,"p":"adjective","d":"not correct","s":"I got one answer wrong on my spelling test.","o":"Old Norse, through Old English"},
+{"w":"leg","l":1,"p":"noun","d":"one of the body parts that people and animals use to stand and walk","s":"The table has one wobbly leg.","o":"Old Norse"},
+{"w":"most","l":1,"p":"adjective","d":"the greatest amount or number","s":"Who ate the most pancakes at breakfast?","o":"Old English"},
+{"w":"down","l":1,"p":"adverb","d":"from a higher place to a lower place","s":"The leaves floated down from the tree.","o":"Old English"},
+{"w":"sick","l":1,"p":"adjective","d":"not well; having an illness","s":"I stayed home from school because I was sick.","o":"Old English"},
+{"w":"truck","l":1,"p":"noun","d":"a large vehicle used to carry heavy loads","s":"The garbage truck comes every Tuesday.","o":"English, probably from Greek through Latin"},
+{"w":"bush","l":1,"p":"noun","d":"a plant with many woody branches that is smaller than a tree","s":"A bird built a nest in the bush by our door.","o":"Old English"},
+{"w":"yarn","l":1,"p":"noun","d":"long, twisted threads used for knitting or weaving","s":"Grandma used blue yarn to knit my scarf.","o":"Old English"},
+{"w":"body","l":1,"p":"noun","d":"all the parts of a person or animal, from head to toe","s":"Exercise helps keep your body strong.","o":"Old English"},
+{"w":"heart","l":1,"p":"noun","d":"the organ in your chest that pumps blood through your body","s":"Your heart beats faster when you run.","o":"Old English"},
+{"w":"even","l":1,"p":"adjective","d":"flat and smooth; also, able to be split into two equal groups, like 2, 4, and 6","s":"Four is an even number.","o":"Old English"},
+{"w":"come","l":1,"p":"verb","d":"to move toward someone or something","s":"Please come to my birthday party on Saturday.","o":"Old English"},
+{"w":"sound","l":1,"p":"noun","d":"anything that you can hear","s":"I heard the sound of thunder far away.","o":"Latin, through French"},
+{"w":"chips","l":1,"p":"plural noun","d":"thin, crispy slices of potato or other food","s":"We shared a bag of chips at the picnic.","o":"Old English"},
+{"w":"year","l":1,"p":"noun","d":"a period of twelve months, or 365 days","s":"My sister will start kindergarten next year.","o":"Old English"},
+{"w":"feed","l":1,"p":"verb","d":"to give food to a person or animal","s":"It is my job to feed the goldfish.","o":"Old English"},
+{"w":"speak","l":1,"p":"verb","d":"to say words out loud; to talk","s":"Please speak clearly so everyone can hear you.","o":"Old English"},
+{"w":"flock","l":1,"p":"noun","d":"a group of birds or sheep that stay together","s":"A flock of geese flew over the school.","o":"Old English"},
+{"w":"sparkle","l":1,"p":"verb","d":"to shine with many small flashes of light","s":"The snow seemed to sparkle in the sunshine.","o":"English"},
+{"w":"hopped","l":1,"p":"past tense verb","d":"moved by making small, quick jumps","s":"The frog hopped onto a lily pad.","o":"Old English"},
+{"w":"dirt","l":1,"p":"noun","d":"loose earth or soil; also, anything that makes something unclean","s":"The puppy dug a hole in the dirt.","o":"Old Norse"},
+{"w":"hurt","l":1,"p":"verb","d":"to cause pain or injury","s":"I hurt my elbow when I fell off my scooter.","o":"French"},
+{"w":"steps","l":1,"p":"plural noun","d":"a set of stairs; also, the movements you make when you walk","s":"We sat on the front steps and ate popsicles.","o":"Old English"},
+{"w":"path","l":1,"p":"noun","d":"a narrow trail for walking","s":"We followed the path through the woods.","o":"Old English"},
+{"w":"fire","l":1,"p":"noun","d":"the heat, light, and flames made when something burns","s":"We roasted marshmallows over the fire.","o":"Old English"},
+{"w":"late","l":1,"p":"adjective","d":"arriving after the expected time","s":"Hurry, or we will be late for school!","o":"Old English"},
+{"w":"wings","l":1,"p":"plural noun","d":"the body parts that birds, bats, and insects use to fly","s":"The butterfly opened its colorful wings.","o":"Old Norse"},
+{"w":"house","l":1,"p":"noun","d":"a building where people live","s":"Our house has a red front door.","o":"Old English"},
+{"w":"tusk","l":1,"p":"noun","d":"a very long, pointed tooth that sticks out of the mouth of some animals, like elephants","s":"The elephant used its tusk to dig for water.","o":"Old English"},
+{"w":"dive","l":1,"p":"verb","d":"to jump into water headfirst","s":"Kate learned to dive off the diving board this summer.","o":"Old English"},
+{"w":"fine","l":1,"p":"adjective","d":"good or okay; also, very thin or small","s":"I feel fine now, thank you.","o":"Latin, through French"},
+{"w":"mossy","l":1,"p":"adjective","d":"covered with moss, a soft green plant","s":"We sat on a mossy log in the forest.","o":"Old English"},
+{"w":"beans","l":1,"p":"plural noun","d":"seeds or pods of certain plants that are eaten as food","s":"We had rice and beans for dinner.","o":"Old English"},
+{"w":"truth","l":1,"p":"noun","d":"what is real or what actually happened","s":"Always tell the truth, even when it is hard.","o":"Old English"},
+{"w":"tallest","l":1,"p":"adjective","d":"the most tall; taller than all the others","s":"Jamal is the tallest kid in our class.","o":"English"},
+{"w":"cliffs","l":1,"p":"plural noun","d":"high, steep walls of rock","s":"Seabirds build nests on the cliffs by the ocean.","o":"Old English"},
+{"w":"crunch","l":1,"p":"verb","d":"to chew or crush something with a loud, cracking noise","s":"I love to crunch on fresh carrots.","o":"English, imitating the sound"},
+{"w":"sweater","l":1,"p":"noun","d":"a warm knitted shirt, often with long sleeves","s":"Wear a sweater, because it's chilly outside.","o":"English"},
+{"w":"money","l":1,"p":"noun","d":"coins and paper bills used to buy things","s":"I saved my money to buy a new book.","o":"Latin, through French"},
+{"w":"cabin","l":1,"p":"noun","d":"a small, simple house, often made of logs","s":"We stayed in a cabin in the mountains.","o":"Latin, through French"},
+{"w":"carve","l":1,"p":"verb","d":"to cut wood, stone, or food carefully into a shape or into slices","s":"Dad will carve the turkey at Thanksgiving.","o":"Old English"},
+{"w":"earth","l":1,"p":"noun","d":"the planet we live on; also, soil or dirt","s":"The earth travels around the sun once a year.","o":"Old English"},
+{"w":"half","l":1,"p":"noun","d":"one of two equal parts of something","s":"I gave my friend half of my sandwich.","o":"Old English"},
+{"w":"fear","l":1,"p":"noun","d":"the feeling of being scared","s":"My fear of the dark went away when I got a night-light.","o":"Old English"},
+{"w":"riddle","l":1,"p":"noun","d":"a puzzling question that is fun to try to answer","s":"Can you solve this riddle?","o":"Old English"},
+{"w":"illness","l":1,"p":"noun","d":"a sickness or disease","s":"Grandpa stayed in bed during his illness.","o":"Old Norse and Old English"},
+{"w":"knit","l":1,"p":"verb","d":"to make cloth by looping yarn together with long needles","s":"My aunt can knit a hat in one afternoon.","o":"Old English"},
+{"w":"total","l":1,"p":"noun","d":"the whole amount, after adding everything together","s":"The total for our groceries was forty dollars.","o":"Latin, through French"},
+{"w":"finish","l":1,"p":"verb","d":"to come to the end of something; to complete it","s":"I need to finish my homework before dinner.","o":"Latin, through French"},
+{"w":"spiders","l":1,"p":"plural noun","d":"small animals with eight legs that often spin webs","s":"Spiders catch insects in their sticky webs.","o":"Old English"},
+{"w":"hospital","l":1,"p":"noun","d":"a place where sick or injured people get medical care","s":"My baby cousin was born at the hospital.","o":"Latin, through French"},
+{"w":"narrow","l":1,"p":"adjective","d":"not wide; having only a little space from side to side","s":"The path was so narrow that we walked in a single line.","o":"Old English"},
+{"w":"foolish","l":1,"p":"adjective","d":"not wise or sensible; silly","s":"It was foolish to leave my bike out in the rain.","o":"French and English"},
+{"w":"charming","l":1,"p":"adjective","d":"very pleasant, attractive, or delightful","s":"The charming little cottage had flowers in every window.","o":"Latin, through French"},
+{"w":"beasts","l":1,"p":"plural noun","d":"animals, especially large or wild ones","s":"The story was about beasts that lived deep in the jungle.","o":"Latin, through French"},
+{"w":"smoothly","l":1,"p":"adverb","d":"in an even way, without bumps or problems","s":"The plane landed smoothly on the runway.","o":"Old English"},
+{"w":"dangle","l":1,"p":"verb","d":"to hang loosely and swing back and forth","s":"Monkeys dangle from the branches by their tails.","o":"probably a Scandinavian language"},
+{"w":"frazzled","l":1,"p":"adjective","d":"very tired, worn out, or upset","s":"After the busy day, Mom felt frazzled.","o":"English"},
+{"w":"darkness","l":1,"p":"noun","d":"the state of having little or no light","s":"The owl hunted in the darkness.","o":"Old English"},
+{"w":"shadows","l":1,"p":"plural noun","d":"dark shapes made when something blocks the light","s":"Our shadows grew long as the sun went down.","o":"Old English"},
+{"w":"friend","l":1,"p":"noun","d":"a person you like and enjoy spending time with","s":"My best friend lives next door.","o":"Old English"},
+{"w":"swift","l":1,"p":"adjective","d":"very fast","s":"The swift rabbit escaped from the fox.","o":"Old English"},
+{"w":"thirsty","l":1,"p":"adjective","d":"needing or wanting something to drink","s":"After the long hike, we were very thirsty.","o":"Old English"},
+{"w":"voice","l":1,"p":"noun","d":"the sound you make when you talk or sing","s":"She has a beautiful singing voice.","o":"Latin, through French"},
+{"w":"lead","l":1,"p":"verb","d":"to show the way by going in front","s":"The tour guide will lead us through the museum.","o":"Old English","say":"leed","n":"This is the \"lead\" that rhymes with \"need.\""},
+{"w":"cloak","l":1,"p":"noun","d":"a loose coat without sleeves that hangs from the shoulders","s":"The wizard wrapped his cloak around himself.","o":"Latin, through French, from a word meaning \"bell,\" because of its shape"},
+{"w":"indoors","l":1,"p":"adverb","d":"inside a building","s":"We played board games indoors because of the storm.","o":"English"},
+{"w":"holiday","l":1,"p":"noun","d":"a special day of celebration when many people do not work or go to school","s":"Thanksgiving is my favorite holiday.","o":"Old English, from words meaning \"holy day\""},
+{"w":"entire","l":1,"p":"adjective","d":"whole; complete","s":"We ate the entire pizza.","o":"Latin, through French"},
+{"w":"mustard","l":1,"p":"noun","d":"a yellow, tangy sauce often put on hot dogs and sandwiches","s":"I like mustard on my pretzel.","o":"Latin, through French"},
+{"w":"medium","l":1,"p":"adjective","d":"in the middle in size or amount; not big and not small","s":"I would like a medium bowl of popcorn, please.","o":"Latin"},
+{"w":"afraid","l":1,"p":"adjective","d":"feeling fear; scared","s":"My dog is afraid of thunder.","o":"French, through English"},
+{"w":"source","l":1,"p":"noun","d":"the place or thing that something comes from","s":"The sun is our main source of light.","o":"Latin, through French"},
+{"w":"shivering","l":1,"p":"verb","d":"shaking because you are cold or scared","s":"We were shivering at the bus stop on the icy morning.","o":"English"},
+{"w":"cottage","l":1,"p":"noun","d":"a small house, usually in the country","s":"We rented a cottage near the beach.","o":"English, through French"},
+{"w":"distance","l":1,"p":"noun","d":"how far it is from one place to another","s":"The distance from our house to school is two miles.","o":"Latin, through French"},
+{"w":"bamboo","l":1,"p":"noun","d":"a tall, fast-growing grass with hard, hollow stems","s":"Pandas eat bamboo almost all day long.","o":"Malay, through Dutch"},
+{"w":"always","l":1,"p":"adverb","d":"at all times; every time","s":"I always brush my teeth before bed.","o":"Old English"},
+{"w":"morning","l":1,"p":"noun","d":"the early part of the day, from sunrise until noon","s":"I eat breakfast every morning.","o":"English"},
+{"w":"lovely","l":1,"p":"adjective","d":"beautiful or very pleasant","s":"What a lovely garden you have!","o":"Old English"},
+{"w":"grandfather","l":1,"p":"noun","d":"the father of your mother or father","s":"My grandfather taught me how to fish.","o":"French and Old English"},
+{"w":"peer","l":1,"p":"verb","d":"to look closely or carefully, as if trying to see something clearly","s":"We had to peer through the fog to find the trail.","o":"English","n":"\"Peer\" can also be a noun meaning a person who is the same age as you."},
+{"w":"peach","l":1,"p":"noun","d":"a soft, juicy fruit with fuzzy skin and a large pit","s":"The peach was so ripe that juice ran down my chin.","o":"Latin, through French, from words meaning \"Persian apple\""},
+{"w":"groan","l":1,"p":"verb","d":"to make a long, low sound because of pain, sadness, or annoyance","s":"The class began to groan when the teacher gave extra homework.","o":"Old English"},
+{"w":"parade","l":1,"p":"noun","d":"a group of people marching or riding in a line to celebrate something","s":"We watched the floats in the holiday parade.","o":"French, from Spanish"},
+{"w":"trouble","l":1,"p":"noun","d":"a problem, difficulty, or worry","s":"We had trouble finding our seats in the dark theater.","o":"Latin, through French"},
+{"w":"safety","l":1,"p":"noun","d":"being safe from harm or danger","s":"Always wear a helmet for safety.","o":"Latin, through French"},
+{"w":"library","l":1,"p":"noun","d":"a place where books are kept for people to read or borrow","s":"I check out three books from the library every week.","o":"Latin, through French"},
+{"w":"company","l":1,"p":"noun","d":"a business; also, guests who visit your home","s":"My mom works for a company that builds bridges.","o":"Latin, through French"},
+{"w":"pennies","l":1,"p":"plural noun","d":"coins that are each worth one cent","s":"I found five pennies under the couch cushions.","o":"Old English"},
+{"w":"remember","l":1,"p":"verb","d":"to bring back a thought or memory; to not forget","s":"Remember to feed the cat before you leave.","o":"Latin, through French"},
+{"w":"pearls","l":1,"p":"plural noun","d":"small, smooth, shiny balls that form inside oysters and are used in jewelry","s":"Grandma wears a necklace of pearls.","o":"Latin, through French"},
+{"w":"barge","l":1,"p":"noun","d":"a large boat with a flat bottom, used to carry heavy loads on rivers","s":"The barge carried coal down the river.","o":"Latin, through French"},
+{"w":"humble","l":1,"p":"adjective","d":"not proud; not thinking you are better than others","s":"Even after winning, the champion stayed humble.","o":"Latin, through French"},
+{"w":"breeze","l":1,"p":"noun","d":"a light, gentle wind","s":"A cool breeze came through the window.","o":"Spanish"},
+{"w":"sprout","l":1,"p":"verb","d":"to begin to grow, like a seed putting out a shoot","s":"The bean seeds began to sprout after three days.","o":"Old English"},
+{"w":"alive","l":1,"p":"adjective","d":"living; not dead","s":"The plant is still alive even though I forgot to water it.","o":"Old English"},
+{"w":"return","l":1,"p":"verb","d":"to go or come back; also, to give back","s":"Please return your library books by Friday.","o":"Latin, through French"},
+{"w":"footprints","l":1,"p":"plural noun","d":"marks left by feet on the ground","s":"We followed the deer footprints in the snow.","o":"English"},
+{"w":"gentle","l":1,"p":"adjective","d":"soft, kind, and careful; not rough","s":"Be gentle when you pet the baby bunny.","o":"Latin, through French"},
+{"w":"pancakes","l":1,"p":"plural noun","d":"thin, flat cakes cooked in a pan and often served with syrup","s":"Dad makes pancakes every Saturday morning.","o":"English"},
+{"w":"sloth","l":1,"p":"noun","d":"a slow-moving animal that hangs upside down in rain forest trees","s":"The sloth hung from the branch and slept all day.","o":"Old English, from the word \"slow\""},
+{"w":"whistle","l":1,"p":"verb","d":"to make a high, clear sound by blowing air through your lips","s":"Can you whistle a song?","o":"Old English"},
+{"w":"relax","l":1,"p":"verb","d":"to rest and become calm","s":"After the test, we got to relax and read.","o":"Latin"},
+{"w":"stout","l":1,"p":"adjective","d":"thick, strong, and sturdy","s":"The old bridge rested on stout wooden posts.","o":"French"},
+{"w":"guide","l":1,"p":"noun","d":"a person who shows others the way","s":"Our guide pointed out bears along the trail.","o":"French"},
+{"w":"ginger","l":1,"p":"noun","d":"a plant root with a spicy flavor, used in cooking","s":"Mom added ginger to the cookies.","o":"Sanskrit, through Greek and Latin"},
+{"w":"hiking","l":1,"p":"noun","d":"taking long walks in nature, such as on trails or in the mountains","s":"Our family goes hiking every fall.","o":"English"},
+{"w":"result","l":1,"p":"noun","d":"something that happens because of something else","s":"The result of all her practice was a perfect score.","o":"Latin"},
+{"w":"tangy","l":1,"p":"adjective","d":"having a sharp, strong taste, like lemon","s":"The lemonade was sweet and tangy.","o":"English, from Old Norse"},
+{"w":"grumpily","l":1,"p":"adverb","d":"in a cranky, bad-tempered way","s":"My brother grumpily got out of bed.","o":"English"},
+{"w":"seventy","l":1,"p":"noun","d":"the number 70; seven times ten","s":"My grandmother turned seventy last week.","o":"Old English"},
+{"w":"soared","l":1,"p":"past tense verb","d":"flew high in the air","s":"The eagle soared high above the canyon.","o":"Latin, through French"},
+{"w":"buttons","l":2,"p":"plural noun","d":"small round objects sewn onto clothes to fasten them","s":"My coat has four big buttons.","o":"French"},
+{"w":"clever","l":2,"p":"adjective","d":"smart and quick to learn or figure things out","s":"The clever fox found a way to open the gate.","o":"English"},
+{"w":"invite","l":2,"p":"verb","d":"to ask someone to come to an event or place","s":"I want to invite my whole class to my party.","o":"Latin, through French"},
+{"w":"carefully","l":2,"p":"adverb","d":"with close attention, to avoid mistakes or harm","s":"Carry the eggs carefully so they don't break.","o":"Old English"},
+{"w":"permit","l":2,"p":"noun","d":"an official paper that gives permission to do something","s":"You need a permit to fish in this lake.","o":"Latin","n":"As a verb, said per-MIT, it means \"to allow.\""},
+{"w":"lunar","l":2,"p":"adjective","d":"having to do with the moon","s":"Tonight there will be a lunar eclipse.","o":"Latin"},
+{"w":"woven","l":2,"p":"adjective","d":"made by lacing threads or strips over and under each other","s":"She carried a woven basket to the market.","o":"Old English"},
+{"w":"granola","l":2,"p":"noun","d":"a crunchy mix of oats, nuts, and dried fruit, often eaten for breakfast","s":"I sprinkle granola on my yogurt.","o":"English, from a trademark"},
+{"w":"laughter","l":2,"p":"noun","d":"the sound of laughing","s":"The room filled with laughter at the funny movie.","o":"Old English"},
+{"w":"lounge","l":2,"p":"verb","d":"to sit or lie in a relaxed, lazy way","s":"We like to lounge by the pool on hot days.","o":"English"},
+{"w":"duration","l":2,"p":"noun","d":"the length of time that something lasts","s":"We stayed inside for the duration of the storm.","o":"Latin"},
+{"w":"examine","l":2,"p":"verb","d":"to look at something very carefully","s":"The doctor will examine your sore throat.","o":"Latin, through French"},
+{"w":"tissues","l":2,"p":"plural noun","d":"soft, thin papers used for blowing your nose","s":"Please hand me the box of tissues.","o":"French","alt":"tiss-yooz"},
+{"w":"compromise","l":2,"p":"noun","d":"an agreement where each side gives up part of what it wants","s":"We reached a compromise: I picked the movie and my sister picked the snack.","o":"Latin, through French"},
+{"w":"bifocals","l":2,"p":"plural noun","d":"eyeglasses with lenses that help you see both close up and far away","s":"Grandpa wears bifocals to read the newspaper.","o":"Latin"},
+{"w":"geologist","l":2,"p":"noun","d":"a scientist who studies rocks and the history of the earth","s":"The geologist found a fossil in the canyon wall.","o":"Greek"},
+{"w":"atmosphere","l":2,"p":"noun","d":"the layer of air that surrounds the earth","s":"The rocket zoomed up through the atmosphere.","o":"Greek"},
+{"w":"helium","l":2,"p":"noun","d":"a very light gas used to make balloons float","s":"The balloons were filled with helium.","o":"Greek, from the word for \"sun\""},
+{"w":"annoyance","l":2,"p":"noun","d":"a feeling of being bothered or irritated","s":"The buzzing fly was a big annoyance during dinner.","o":"French"},
+{"w":"cuddle","l":2,"p":"verb","d":"to hold someone close in your arms to show love","s":"I like to cuddle with my puppy on the couch.","o":"English"},
+{"w":"basement","l":2,"p":"noun","d":"the part of a building that is below the ground","s":"We keep our holiday decorations in the basement.","o":"English"},
+{"w":"butterflies","l":2,"p":"plural noun","d":"insects with large, colorful wings","s":"Butterflies fluttered around the flower garden.","o":"Old English"},
+{"w":"sniffling","l":2,"p":"verb","d":"sniffing again and again, as when you have a cold or are crying","s":"Leo was sniffling all day because of his cold.","o":"English"},
+{"w":"awning","l":2,"p":"noun","d":"a sheet of cloth stretched over a frame above a window or door to give shade","s":"We waited under the awning until the rain stopped.","o":"English"},
+{"w":"boycotting","l":2,"p":"verb","d":"refusing to buy, use, or take part in something as a way to protest","s":"The town was boycotting the store until it lowered its prices.","o":"English, from the name of Charles Boycott, an Irish land agent"},
+{"w":"proclaim","l":2,"p":"verb","d":"to announce something officially and publicly","s":"The king will proclaim a holiday for the whole kingdom.","o":"Latin"},
+{"w":"warrior","l":2,"p":"noun","d":"a brave fighter or soldier","s":"The warrior protected the village.","o":"French"},
+{"w":"salary","l":2,"p":"noun","d":"money a person is paid regularly for doing a job","s":"Her new job pays a good salary.","o":"Latin, from the word for \"salt\""},
+{"w":"jovial","l":2,"p":"adjective","d":"cheerful and friendly","s":"Our jovial neighbor always waves and tells jokes.","o":"Latin, from Jove, another name for the Roman god Jupiter"},
+{"w":"dictionary","l":2,"p":"noun","d":"a book or website that lists words in alphabetical order and explains what they mean","s":"Look up the word in the dictionary.","o":"Latin"},
+{"w":"versus","l":2,"p":"preposition","d":"against; used to show who is playing or competing against whom","s":"Tonight's game is the Tigers versus the Bears.","o":"Latin"},
+{"w":"marlin","l":2,"p":"noun","d":"a large ocean fish with a long, pointed snout like a spear","s":"The fisherman caught a marlin off the coast of Florida.","o":"English, from the word \"marlinespike\""},
+{"w":"incident","l":2,"p":"noun","d":"an event or happening, often an unusual or unpleasant one","s":"The principal asked about the incident on the playground.","o":"Latin, through French"},
+{"w":"cutlery","l":2,"p":"noun","d":"knives, forks, and spoons used for eating","s":"Please set the cutlery next to each plate.","o":"Latin, through French"},
+{"w":"bellowed","l":2,"p":"past tense verb","d":"shouted in a deep, loud voice","s":"The coach bellowed, \"Run faster!\"","o":"Old English"},
+{"w":"disappointment","l":2,"p":"noun","d":"the sad feeling you get when something you hoped for does not happen","s":"Rain on the day of the picnic was a big disappointment.","o":"French"},
+{"w":"suggested","l":2,"p":"past tense verb","d":"offered an idea for someone to think about","s":"My teacher suggested that I read a mystery book.","o":"Latin"},
+{"w":"interruption","l":2,"p":"noun","d":"something that stops an activity for a short time","s":"The fire drill was an interruption during our math test.","o":"Latin"},
+{"w":"puffy","l":2,"p":"adjective","d":"swollen, soft, and rounded","s":"Puffy white clouds floated across the sky.","o":"English"},
+{"w":"burlap","l":2,"p":"noun","d":"a rough, heavy cloth used to make sacks and bags","s":"We hopped in burlap sacks at the field day race.","o":"English"},
+{"w":"kelp","l":2,"p":"noun","d":"a large brown seaweed that grows in the ocean","s":"Sea otters wrap themselves in kelp so they don't float away.","o":"English"},
+{"w":"beneath","l":2,"p":"preposition","d":"under or below","s":"The cat is sleeping beneath the porch.","o":"Old English"},
+{"w":"fickle","l":2,"p":"adjective","d":"changing your mind or feelings often","s":"The weather in spring can be fickle.","o":"Old English"},
+{"w":"molten","l":2,"p":"adjective","d":"melted into a liquid by great heat","s":"Molten lava flowed down the side of the volcano.","o":"Old English"},
+{"w":"thimble","l":2,"p":"noun","d":"a small metal or plastic cap worn on the finger to push a needle when sewing","s":"Grandma wears a thimble when she sews quilts.","o":"Old English, from the word \"thumb\""},
+{"w":"rigid","l":2,"p":"adjective","d":"stiff and hard to bend","s":"The rigid cardboard box held its shape.","o":"Latin"},
+{"w":"disappear","l":2,"p":"verb","d":"to go out of sight; to vanish","s":"The magician made the coin disappear.","o":"Latin, through French"},
+{"w":"inferior","l":2,"p":"adjective","d":"lower in quality, value, or rank","s":"The cheap umbrella was inferior and broke in the wind.","o":"Latin"},
+{"w":"business","l":2,"p":"noun","d":"a company that sells goods or services; also, work or trade","s":"My aunt runs a baking business from her home.","o":"Old English"},
+{"w":"lullaby","l":2,"p":"noun","d":"a soft, gentle song sung to help a baby fall asleep","s":"Mom sang a lullaby to my baby brother.","o":"English"},
+{"w":"Halloween","l":2,"p":"proper noun","d":"the holiday on October 31 when people wear costumes and go trick-or-treating","s":"I'm dressing up as an astronaut for Halloween.","o":"Scottish English, from \"All Hallows' Eve\""},
+{"w":"Japanese","l":2,"p":"adjective","d":"from or having to do with Japan, its people, or its language","s":"We ate at a Japanese restaurant and tried sushi.","o":"English"},
+{"w":"chisel","l":2,"p":"noun","d":"a metal tool with a sharp, flat edge used to cut or shape wood or stone","s":"The sculptor used a chisel to carve the statue.","o":"French"},
+{"w":"organism","l":2,"p":"noun","d":"a living thing, such as a plant, an animal, or a germ","s":"A tiny organism can be seen with a microscope.","o":"Greek, through French"},
+{"w":"truant","l":2,"p":"noun","d":"a student who stays away from school without permission","s":"The truant was spotted at the mall during school hours.","o":"French, probably from a Celtic language"},
+{"w":"chimpanzees","l":2,"p":"plural noun","d":"smart African apes that are closely related to humans","s":"The chimpanzees used sticks to dig termites out of the log.","o":"a Bantu language of Africa"},
+{"w":"concentrate","l":2,"p":"verb","d":"to focus all your attention on something","s":"It is hard to concentrate when the TV is on.","o":"Latin"},
+{"w":"tiptoed","l":2,"p":"past tense verb","d":"walked quietly on the tips of your toes","s":"I tiptoed past my sleeping baby sister.","o":"English"},
+{"w":"wetlands","l":2,"p":"plural noun","d":"land that is soaked with water, such as a swamp or marsh","s":"Frogs and herons live in the wetlands.","o":"English"},
+{"w":"property","l":2,"p":"noun","d":"something that someone owns, such as land or a house","s":"The fence marks the edge of our property.","o":"Latin, through French"},
+{"w":"tractor","l":2,"p":"noun","d":"a powerful vehicle used on farms to pull heavy equipment","s":"The farmer drove the tractor across the field.","o":"Latin, from a word meaning \"to pull\""},
+{"w":"relief","l":2,"p":"noun","d":"the good feeling you get when worry or pain goes away","s":"It was a relief to find my lost dog.","o":"Latin, through French"},
+{"w":"elite","l":2,"p":"noun","d":"the best or most skilled people in a group","s":"Only the elite of the swim team went to the state meet.","o":"French, from Latin","alt":"ay-leet"},
+{"w":"custody","l":2,"p":"noun","d":"the job of caring for and protecting someone or something","s":"The zookeeper took custody of the baby panda.","o":"Latin"},
+{"w":"fierce","l":2,"p":"adjective","d":"wild, strong, and ready to attack","s":"The fierce tiger roared loudly.","o":"Latin, through French"},
+{"w":"hurdler","l":2,"p":"noun","d":"a runner who races and jumps over hurdles, or low fences","s":"The hurdler leaped over every barrier without slowing down.","o":"Old English"},
+{"w":"December","l":2,"p":"proper noun","d":"the twelfth and last month of the year","s":"It snowed on the first day of December.","o":"Latin, from the word for \"ten,\" because it was once the tenth month"},
+{"w":"reinstate","l":2,"p":"verb","d":"to put someone or something back in an old position or condition","s":"The coach decided to reinstate Sam as team captain.","o":"English, from Latin"},
+{"w":"opposite","l":2,"p":"adjective","d":"completely different; also, across from","s":"We sat on opposite sides of the table.","o":"Latin, through French"},
+{"w":"compliment","l":2,"p":"noun","d":"something nice you say to praise someone","s":"Ava gave me a compliment on my drawing.","o":"Latin, through Italian and French","n":"Not \"complement,\" which means something that completes or goes well with something else."},
+{"w":"investment","l":2,"p":"noun","d":"money or time put into something in hopes of getting more back later","s":"Buying a good bike was a smart investment.","o":"Latin"},
+{"w":"fundraiser","l":2,"p":"noun","d":"an event held to collect money for a cause","s":"Our school held a bake sale fundraiser for new library books.","o":"English"},
+{"w":"quail","l":2,"p":"noun","d":"a small, plump bird with a short tail that lives on the ground","s":"A family of quail ran across the trail.","o":"French"},
+{"w":"pamphlet","l":2,"p":"noun","d":"a small, thin booklet with paper covers that gives information","s":"The nurse handed us a pamphlet about healthy eating.","o":"English, from Latin"},
+{"w":"desperate","l":2,"p":"adjective","d":"feeling hopeless and willing to try anything; also, wanting something very much","s":"The lost hikers were desperate for water.","o":"Latin"},
+{"w":"piñata","l":2,"p":"noun","d":"a decorated container filled with candy and toys that is broken open with a stick at a party","s":"Everyone cheered when the piñata finally broke.","o":"Spanish","say":"pin-yah-tuh"},
+{"w":"territory","l":2,"p":"noun","d":"an area of land that belongs to or is controlled by a person, an animal, or a government","s":"Wolves will defend their territory from other packs.","o":"Latin"},
+{"w":"monorail","l":2,"p":"noun","d":"a train that runs on a single rail","s":"We rode the monorail around the theme park.","o":"Greek and English"},
+{"w":"alphabetical","l":2,"p":"adjective","d":"arranged in the order of the letters of the alphabet","s":"Put the spelling words in alphabetical order.","o":"Greek, through Latin"},
+{"w":"prejudice","l":2,"p":"noun","d":"an unfair opinion about a person or group, formed without knowing the facts","s":"Judging someone by the way they look is a kind of prejudice.","o":"Latin, through French"},
+{"w":"cartridge","l":2,"p":"noun","d":"a small container that holds something, like ink for a printer","s":"The printer needs a new ink cartridge.","o":"French, from Italian"},
+{"w":"fertilizer","l":2,"p":"noun","d":"a substance added to soil to help plants grow","s":"We spread fertilizer on the garden in the spring.","o":"Latin, through French","x":["fertiliser"]},
+{"w":"sorceress","l":2,"p":"noun","d":"a woman who uses magic powers; a witch","s":"In the story, the sorceress turned the prince into a frog.","o":"French"},
+{"w":"singularity","l":2,"p":"noun","d":"the quality of being unusual or one of a kind; in science, the tiny point at the center of a black hole","s":"Scientists study the singularity at the center of a black hole.","o":"Latin"},
+{"w":"battalion","l":2,"p":"noun","d":"a large group of soldiers that is part of an army","s":"The battalion marched across the bridge.","o":"French, from Italian"},
+{"w":"perimeter","l":2,"p":"noun","d":"the distance around the outside edge of a shape or area","s":"Find the perimeter of the rectangle by adding up all four sides.","o":"Greek, through Latin"},
+{"w":"meticulous","l":2,"p":"adjective","d":"very careful about every small detail","s":"Lily is meticulous about keeping her desk neat.","o":"Latin, from a word meaning \"fearful\""},
+{"w":"megahertz","l":2,"p":"noun","d":"a unit used to measure frequency, equal to one million waves or cycles per second","s":"The radio station broadcasts at 98.1 megahertz.","o":"Greek, plus the name of the German scientist Heinrich Hertz"},
+{"w":"insurrection","l":2,"p":"noun","d":"a violent uprising against a government or ruler","s":"The rebels led an insurrection against the cruel king.","o":"Latin"},
+{"w":"fascism","l":2,"p":"noun","d":"a type of government in which a dictator has total power and people have very few freedoms","s":"Many nations fought against fascism during World War II.","o":"Italian, from Latin"},
+{"w":"reservoir","l":2,"p":"noun","d":"a lake, often man-made, where water is stored for a town or city to use","s":"Our town gets its drinking water from a large reservoir.","o":"French","alt":"rez-uh-vor"},
+{"w":"carrion","l":2,"p":"noun","d":"the rotting meat of a dead animal","s":"Vultures circled above, searching for carrion.","o":"Latin, through French"},
+{"w":"elliptical","l":2,"p":"adjective","d":"shaped like an oval","s":"The planets travel around the sun in elliptical paths.","o":"Greek"},
+{"w":"cemetery","l":2,"p":"noun","d":"a place where people who have died are buried; a graveyard","s":"Flowers were placed on the graves in the cemetery.","o":"Greek, through Latin, from a word meaning \"sleeping place\""},
+{"w":"stragglers","l":2,"p":"plural noun","d":"people or animals that fall behind the rest of the group","s":"The teacher waited for the stragglers to catch up.","o":"English"},
+{"w":"exploratory","l":2,"p":"adjective","d":"done to discover or learn more about something","s":"The scientists went on an exploratory trip into the cave.","o":"Latin"},
+{"w":"integrity","l":2,"p":"noun","d":"the quality of being honest and doing what is right","s":"A person with integrity tells the truth even when no one is watching.","o":"Latin"},
+{"w":"solidarity","l":2,"p":"noun","d":"unity and support among people who share the same goals","s":"The team wore matching bracelets to show solidarity with their injured teammate.","o":"French"},
+{"w":"segregation","l":2,"p":"noun","d":"the unfair practice of keeping groups of people apart, especially because of their race","s":"Martin Luther King Jr. worked to end segregation in America.","o":"Latin, from words meaning \"apart from the flock\""},
+{"w":"apprentice","l":2,"p":"noun","d":"a person who learns a trade by working for a skilled expert","s":"The young apprentice learned to make horseshoes from the blacksmith.","o":"French"},
+{"w":"glamorous","l":2,"p":"adjective","d":"exciting, fancy, and attractive","s":"The movie stars arrived in glamorous gowns.","o":"Scottish English, from a word meaning \"magic spell\""},
+{"w":"fictitious","l":2,"p":"adjective","d":"not real; made up","s":"The author used a fictitious name for the town in her story.","o":"Latin"},
+{"w":"collateral","l":2,"p":"noun","d":"something valuable promised to a lender to make sure a loan will be paid back","s":"The family used their house as collateral for the loan.","o":"Latin"},
+{"w":"precedent","l":2,"p":"noun","d":"an earlier action or decision that is used as an example for later ones","s":"Letting one student skip the test would set a precedent for everyone.","o":"Latin, through French"},
+{"w":"haddock","l":2,"p":"noun","d":"a fish of the North Atlantic Ocean, related to the cod, often eaten as food","s":"We had fried haddock and chips at the seaside restaurant.","o":"English"},
+{"w":"cosmodrome","l":2,"p":"noun","d":"a place where spacecraft are launched, especially in Russia","s":"The rocket blasted off from the cosmodrome in Kazakhstan.","o":"Russian, from Greek words meaning \"universe\" and \"racecourse\""},
+{"w":"regolith","l":2,"p":"noun","d":"the layer of loose rock, dust, and soil that covers solid rock, like the dusty ground on the moon","s":"The astronauts' boots left prints in the moon's regolith.","o":"Greek, from words meaning \"blanket\" and \"stone\""},
+{"w":"pheasants","l":2,"p":"plural noun","d":"large birds with long tails; the males have brightly colored feathers","s":"Pheasants ran across the cornfield.","o":"Greek, through Latin and French"},
+{"w":"duende","l":2,"p":"noun","d":"a special magic or deep feeling of inspiration, especially in music and dance; the power to charm people","s":"The flamenco dancer performed with such duende that the crowd jumped to its feet.","o":"Spanish","say":"dwen-day"},
+{"w":"matrilineal","l":2,"p":"adjective","d":"tracing family history through the mother's side","s":"In a matrilineal family, property is passed down from mothers to daughters.","o":"Latin, from words meaning \"mother\" and \"line\""},
+{"w":"glaucoma","l":2,"p":"noun","d":"an eye disease in which pressure builds up inside the eye and can cause loss of sight","s":"The eye doctor tested Grandma for glaucoma.","o":"Greek","alt":"glow-koh-muh"},
+{"w":"staccato","l":2,"p":"adjective","d":"in music, played with short, sharp, separate notes","s":"The piano piece had a bouncy, staccato rhythm.","o":"Italian"},
+{"w":"dachshund","l":2,"p":"noun","d":"a small dog with a long body, short legs, and long ears","s":"Our dachshund waddles when it walks.","o":"German, from words meaning \"badger dog\"","alt":"dash-hund"},
+{"w":"albino","l":2,"p":"noun","d":"a person or animal born with no coloring in the skin, hair, or eyes","s":"The zoo has a rare albino alligator that is completely white.","o":"Portuguese, from a Latin word meaning \"white\"","alt":"al-bee-no"},
+{"w":"indigo","l":2,"p":"noun","d":"a deep purplish-blue color; also, a plant used to make that color of dye","s":"The night sky turned a deep indigo.","o":"Spanish, from a Greek word meaning \"from India\""},
+{"w":"Oregon","l":2,"p":"proper noun","d":"a state in the northwestern United States, on the Pacific Ocean","s":"Oregon is famous for its tall forests and rocky coastline.","o":"unknown"},
+{"w":"calico","l":2,"p":"noun","d":"a cotton cloth printed with a small, colorful pattern; also, a cat with patches of white, black, and orange fur","s":"Our calico cat has an orange spot on her nose.","o":"English, from Calicut, a city in India"},
+{"w":"tortillas","l":2,"p":"plural noun","d":"thin, round, flat breads made from corn or flour","s":"We wrapped the beans and cheese in warm tortillas.","o":"Spanish"},
+{"w":"synthetic","l":2,"p":"adjective","d":"made by people using chemicals; not found in nature","s":"My raincoat is made of synthetic fabric.","o":"Greek"},
+{"w":"salamanders","l":2,"p":"plural noun","d":"small animals that look like lizards but have smooth, moist skin and live near water","s":"We found salamanders under the wet logs by the creek.","o":"Greek, through Latin and French"},
+{"w":"convertible","l":2,"p":"noun","d":"a car with a roof that can be folded back or taken off","s":"We drove to the beach in a convertible with the top down.","o":"Latin"},
+{"w":"initiation","l":2,"p":"noun","d":"the act of officially welcoming someone into a group or club; also, a beginning","s":"The scouts held an initiation for the new members.","o":"Latin"},
+{"w":"materialize","l":2,"p":"verb","d":"to appear suddenly; also, to become real","s":"A deer seemed to materialize out of the fog.","o":"Latin","x":["materialise"]},
+{"w":"hypothermia","l":2,"p":"noun","d":"a dangerously low body temperature, caused by being in the cold too long","s":"Wet clothes in freezing weather can lead to hypothermia.","o":"Greek"},
+{"w":"arthritis","l":2,"p":"noun","d":"a disease that makes joints, like knees and fingers, swollen and painful","s":"Grandpa's arthritis makes his hands stiff in the morning.","o":"Greek, from the word for \"joint\""},
+{"w":"pentathletes","l":2,"p":"plural noun","d":"athletes who compete in five different events in one contest","s":"The pentathletes had to compete in five events in a single day.","o":"Greek, from words meaning \"five\" and \"contest\""},
+{"w":"predecessor","l":2,"p":"noun","d":"a person who had a job or position before someone else","s":"The new principal's predecessor retired after twenty years.","o":"Latin, through French"},
+{"w":"conscious","l":2,"p":"adjective","d":"awake and aware of what is happening around you","s":"The patient was conscious and talking right after the surgery.","o":"Latin"},
+{"w":"piteously","l":2,"p":"adverb","d":"in a sad way that makes people feel sorry","s":"The lost kitten meowed piteously in the rain.","o":"Latin, through French"},
+{"w":"iridium","l":2,"p":"noun","d":"a very hard, silvery-white metal that does not rust","s":"The tip of the fancy pen was made of iridium.","o":"Latin, from a Greek word meaning \"rainbow\""},
+{"w":"rendezvous","l":2,"p":"noun","d":"a planned meeting at a certain time and place","s":"The friends planned a rendezvous at the fountain at noon.","o":"French, meaning \"present yourselves\""},
+{"w":"ridiculous","l":2,"p":"adjective","d":"so silly that it makes people laugh","s":"The clown wore a ridiculous hat with a rubber chicken on top.","o":"Latin"},
+{"w":"bratwurst","l":2,"p":"noun","d":"a German pork sausage, often grilled","s":"Dad grilled bratwurst for the tailgate party.","o":"German","alt":"braht-vurst"},
+{"w":"rebuttal","l":2,"p":"noun","d":"a statement or argument that tries to prove that what someone else said is wrong","s":"In the debate, each team gave a rebuttal.","o":"French, through English"},
+{"w":"sputnik","l":2,"p":"noun","d":"a man-made satellite, especially one of the satellites launched by the Soviet Union","s":"The first sputnik was launched into space in 1957.","o":"Russian, meaning \"traveling companion\"","alt":"spoot-nik"},
+{"w":"civilian","l":2,"p":"noun","d":"a person who is not in the military or the police","s":"The soldier's brother is a civilian who works as a teacher.","o":"Latin, through French"},
+{"w":"Caesar","l":2,"p":"proper noun","d":"a title used by the emperors of ancient Rome, after the name of a famous Roman leader","s":"Julius Caesar was a famous leader of ancient Rome.","o":"Latin"},
+{"w":"suspension","l":2,"p":"noun","d":"a short time when something is stopped; also, the springs in a car that make the ride smooth","s":"Our car's suspension makes the bumpy road feel smooth.","o":"Latin"},
+{"w":"snarkiness","l":2,"p":"noun","d":"the quality of being rude in a sarcastic or mocking way","s":"Mom said there was no need for snarkiness when I answered her question.","o":"English"},
+{"w":"mascara","l":2,"p":"noun","d":"makeup used to darken and thicken eyelashes","s":"The actress put on mascara before the play.","o":"Spanish, from a word meaning \"mask\""},
+{"w":"magnesium","l":2,"p":"noun","d":"a light, silvery-white metal that burns with a very bright white light","s":"Fireworks use magnesium to make bright white sparks.","o":"Latin, from Magnesia, a region of ancient Greece","alt":"mag-nee-zhum"},
+{"w":"optometrist","l":2,"p":"noun","d":"a person trained to examine eyes and prescribe glasses or contact lenses","s":"The optometrist said I need glasses to see the board.","o":"Greek"},
+{"w":"schnauzer","l":2,"p":"noun","d":"a German dog breed with a wiry coat, bushy eyebrows, and a beard","s":"Our schnauzer has a gray beard that makes him look like a grandpa.","o":"German, from the word for \"snout\"","alt":"shnowt-ser"},
+{"w":"persnickety","l":2,"p":"adjective","d":"very fussy about small details","s":"My persnickety cat will only eat from her own blue bowl.","o":"Scottish English"},
+{"w":"Senegal","l":2,"p":"proper noun","d":"a country on the west coast of Africa","s":"The capital city of Senegal is Dakar.","o":"probably a West African language"},
+{"w":"Polaroid","l":2,"p":"proper noun","d":"a trademark for a camera that prints pictures instantly","s":"We took a Polaroid of the whole family at the reunion.","o":"English, a trademark made from \"polar\" and \"oid\""},
+{"w":"arnica","l":2,"p":"noun","d":"a plant with yellow flowers; also, a cream made from it that is used on bruises and sore muscles","s":"Mom rubbed arnica on my bruised knee.","o":"Latin"},
+{"w":"adrenaline","l":2,"p":"noun","d":"a chemical your body makes when you are excited or scared that makes your heart beat faster","s":"Riding the roller coaster gave me a rush of adrenaline.","o":"Latin, from words meaning \"near the kidneys\""},
+{"w":"romerillo","l":2,"p":"noun","d":"any of several plants of tropical America with a strong smell, used to make home remedies or dyes","s":"Some kinds of romerillo are used to make a yellow dye.","o":"Spanish, from a word meaning \"little rosemary\"","say":"roh-meh-ree-yo"},
+{"w":"Aeolus","l":2,"p":"proper noun","d":"in Greek myths, the keeper of the winds","s":"In the myth, Aeolus kept the winds trapped in a bag.","o":"Greek","say":"ee-uh-luss"},
+{"w":"newt","l":3,"p":"noun","d":"a small salamander that lives both in water and on land","s":"We spotted a bright orange newt by the pond.","o":"Old English, from \"an ewt,\" which people heard as \"a newt\""},
+{"w":"generosity","l":3,"p":"noun","d":"the quality of being kind and willing to give or share","s":"Thank you for your generosity in donating books to our school.","o":"Latin, through French"},
+{"w":"wallowing","l":3,"p":"verb","d":"rolling around in mud or water; also, letting yourself feel sad for a long time","s":"The pigs were wallowing happily in the mud.","o":"Old English"},
+{"w":"mewling","l":3,"p":"verb","d":"crying weakly, like a baby or a kitten","s":"We heard the kittens mewling in the barn.","o":"English, imitating the sound"},
+{"w":"panoramic","l":3,"p":"adjective","d":"showing a wide, sweeping view of an area","s":"The mountaintop gave us a panoramic view of the valley.","o":"Greek"},
+{"w":"gauntlets","l":3,"p":"plural noun","d":"heavy gloves with long cuffs, like the ones knights wore with armor","s":"The knight pulled on his metal gauntlets before the joust.","o":"French"},
+{"w":"appetizing","l":3,"p":"adjective","d":"looking or smelling good enough to eat","s":"The bakery window was full of appetizing cakes.","o":"Latin, through French"},
+{"w":"prospective","l":3,"p":"adjective","d":"likely to happen or become something in the future","s":"The coach met with prospective players for next year's team.","o":"Latin"},
+{"w":"preconception","l":3,"p":"noun","d":"an opinion formed before you have enough information","s":"My preconception that I would hate sushi turned out to be wrong.","o":"Latin"},
+{"w":"hemisphere","l":3,"p":"noun","d":"one half of the earth or of a sphere","s":"The United States is in the Northern Hemisphere.","o":"Greek, through Latin"},
+{"w":"reluctance","l":3,"p":"noun","d":"a feeling of not wanting to do something","s":"With great reluctance, I turned off the video game.","o":"Latin"},
+{"w":"propeller","l":3,"p":"noun","d":"a device with spinning blades that moves a boat or an airplane","s":"The propeller on the small plane began to spin.","o":"Latin"},
+{"w":"settee","l":3,"p":"noun","d":"a long seat with a back and arms for two or more people; a small sofa","s":"Grandma's settee is covered in soft green velvet.","o":"English"},
+{"w":"finesse","l":3,"p":"noun","d":"great skill and gracefulness in doing something","s":"The ice skater spun with finesse.","o":"French"},
+{"w":"curriculum","l":3,"p":"noun","d":"all the subjects and lessons taught in a school or a course","s":"Our school curriculum includes art and music.","o":"Latin, meaning \"running\" or \"racecourse\""},
+{"w":"enigmatic","l":3,"p":"adjective","d":"mysterious and hard to understand","s":"The Mona Lisa is famous for her enigmatic smile.","o":"Greek, through Latin"},
+{"w":"hypothesis","l":3,"p":"noun","d":"an idea that can be tested by an experiment; an educated guess","s":"My hypothesis is that plants grow faster with more sunlight.","o":"Greek"},
+{"w":"thrummed","l":3,"p":"past tense verb","d":"made a steady humming or drumming sound","s":"The rain thrummed on the tin roof all night.","o":"English, imitating the sound"},
+{"w":"burnished","l":3,"p":"adjective","d":"polished until shiny","s":"The burnished trophy gleamed in the sunlight.","o":"French"},
+{"w":"imperial","l":3,"p":"adjective","d":"having to do with an empire or an emperor","s":"The imperial palace had hundreds of rooms.","o":"Latin"},
+{"w":"generator","l":3,"p":"noun","d":"a machine that makes electricity","s":"When the power went out, we turned on the generator.","o":"Latin"},
+{"w":"Doberman","l":3,"p":"noun","d":"a large dog with a short, smooth, dark coat, often used as a guard dog","s":"The Doberman stood guard by the gate.","o":"German, after Louis Dobermann, a German dog breeder"},
+{"w":"inanimate","l":3,"p":"adjective","d":"not alive","s":"A rock is an inanimate object.","o":"Latin"},
+{"w":"sentinels","l":3,"p":"plural noun","d":"guards who keep watch","s":"Two sentinels stood at the castle gate all night.","o":"French, from Italian"},
+{"w":"subscription","l":3,"p":"noun","d":"an arrangement to receive something regularly, like a magazine, by paying ahead of time","s":"I got a subscription to a science magazine for my birthday.","o":"Latin"},
+{"w":"procession","l":3,"p":"noun","d":"a group of people moving forward in an orderly line, like a parade","s":"The wedding procession walked slowly down the aisle.","o":"Latin, through French"},
+{"w":"seminal","l":3,"p":"adjective","d":"very important and influential; having a strong effect on later ideas or events","s":"The Wright brothers' first flight was a seminal moment in history.","o":"Latin, from the word for \"seed\""},
+{"w":"consulate","l":3,"p":"noun","d":"the office where a country's official helps its citizens in a foreign city","s":"We went to the consulate to get a new passport while traveling.","o":"Latin"},
+{"w":"modish","l":3,"p":"adjective","d":"stylish and fashionable","s":"She wore a modish hat to the fancy party.","o":"English, from the French word \"mode,\" meaning \"fashion\"","say":"mode-ish"},
+{"w":"unconscious","l":3,"p":"adjective","d":"not awake and not aware of what is happening","s":"The doctor gave the patient medicine so she would be unconscious during the surgery.","o":"Latin"},
+{"w":"foliage","l":3,"p":"noun","d":"the leaves of plants and trees","s":"The fall foliage was bright red and orange.","o":"French","alt":"foe-lij"},
+{"w":"quizzically","l":3,"p":"adverb","d":"in a way that shows you are puzzled or curious","s":"The puppy tilted its head and looked at me quizzically.","o":"English"},
+{"w":"increments","l":3,"p":"plural noun","d":"small amounts by which something increases","s":"The ruler is marked in increments of one sixteenth of an inch.","o":"Latin"},
+{"w":"reassurance","l":3,"p":"noun","d":"something said or done to make someone less worried","s":"The teacher's smile gave me reassurance before my speech.","o":"Latin, through French"},
+{"w":"censers","l":3,"p":"plural noun","d":"containers in which incense is burned, often swung on chains during religious ceremonies","s":"The priests swung censers, filling the air with sweet smoke.","o":"Latin, through French","n":"Not \"sensors\" (devices that detect things) or \"censors\" (people who remove things)."},
+{"w":"embankment","l":3,"p":"noun","d":"a raised bank of earth or stones that holds back water or carries a road","s":"The train tracks ran along the top of the embankment.","o":"English"},
+{"w":"mortar","l":3,"p":"noun","d":"a mixture of cement, sand, and water used to hold bricks or stones together","s":"The bricklayer spread mortar between the bricks.","o":"Latin, through French"},
+{"w":"persistent","l":3,"p":"adjective","d":"continuing to try or to happen, even when it is difficult","s":"The persistent woodpecker kept tapping until it made a hole.","o":"Latin"},
+{"w":"dominion","l":3,"p":"noun","d":"the power to rule; also, the land that a ruler controls","s":"The queen had dominion over all the islands.","o":"Latin"},
+{"w":"lemmings","l":3,"p":"plural noun","d":"small, furry animals of the Arctic that look like mice","s":"Lemmings live in burrows under the snow.","o":"Norwegian"},
+{"w":"frequency","l":3,"p":"noun","d":"how often something happens","s":"The frequency of thunderstorms increases in the summer.","o":"Latin"},
+{"w":"blithely","l":3,"p":"adverb","d":"in a happy, carefree way, without worry","s":"The puppy trotted blithely through the puddles.","o":"Old English"},
+{"w":"tenuous","l":3,"p":"adjective","d":"very thin or weak; not strong or sure","s":"The spider hung from a tenuous thread.","o":"Latin"},
+{"w":"saxophone","l":3,"p":"noun","d":"a curved metal wind instrument played with a reed, often used in jazz","s":"My uncle plays the saxophone in a jazz band.","o":"French, from the name of its inventor, Adolphe Sax, plus a Greek word for \"sound\""},
+{"w":"canter","l":3,"p":"noun","d":"a horse's smooth, easy run, faster than a trot but slower than a gallop","s":"The horse moved across the meadow at a gentle canter.","o":"English, short for Canterbury, a city in England"},
+{"w":"cuisine","l":3,"p":"noun","d":"a style of cooking, often from a certain country or region","s":"My favorite cuisine is Mexican food.","o":"French"},
+{"w":"influenza","l":3,"p":"noun","d":"a contagious illness with fever, aches, and coughing; the flu","s":"Getting a shot each fall helps protect you from influenza.","o":"Italian"},
+{"w":"odorant","l":3,"p":"noun","d":"a substance that gives off a smell","s":"An odorant is added to natural gas so people can smell a leak.","o":"Latin","x":["odourant"]},
+{"w":"crocheted","l":3,"p":"past tense verb","d":"made something by looping yarn with a hooked needle","s":"My aunt crocheted a blanket for the new baby.","o":"French, from a word meaning \"small hook\"","say":"crow-shayed"},
+{"w":"apologetic","l":3,"p":"adjective","d":"showing that you are sorry for something","s":"The apologetic waiter brought us free dessert after the mix-up.","o":"Greek, through Latin"},
+{"w":"lapels","l":3,"p":"plural noun","d":"the folded-back flaps on the front of a jacket or coat, below the collar","s":"The lapels of Dad's suit jacket were wide and dark.","o":"English"},
+{"w":"unrelenting","l":3,"p":"adjective","d":"not stopping or getting weaker","s":"The unrelenting rain flooded the streets.","o":"English"},
+{"w":"arsonists","l":3,"p":"plural noun","d":"people who set fires on purpose to destroy property","s":"Police caught the arsonists who burned the old barn.","o":"Latin, through French"},
+{"w":"authority","l":3,"p":"noun","d":"the power or right to give orders and make decisions","s":"The principal has the authority to cancel school events.","o":"Latin, through French"},
+{"w":"decisively","l":3,"p":"adverb","d":"in a firm, clear way that settles something","s":"Our team won decisively, ten to one.","o":"Latin"},
+{"w":"auditory","l":3,"p":"adjective","d":"having to do with hearing","s":"The auditory nerve carries sounds from the ear to the brain.","o":"Latin"},
+{"w":"self-sufficient","l":3,"p":"adjective","d":"able to take care of yourself without help from others","s":"The pioneers were self-sufficient, growing all their own food.","o":"English"},
+{"w":"conspicuous","l":3,"p":"adjective","d":"easy to see or notice; standing out","s":"Her bright pink coat was conspicuous in the crowd.","o":"Latin"},
+{"w":"perpendicular","l":3,"p":"adjective","d":"meeting another line to form a right angle, like the corner of a square","s":"The two streets are perpendicular, forming a perfect corner.","o":"Latin, through French"},
+{"w":"torrential","l":3,"p":"adjective","d":"falling in large amounts very fast, like very heavy rain","s":"Torrential rain flooded the soccer field.","o":"Latin, through French"},
+{"w":"sauntered","l":3,"p":"past tense verb","d":"walked in a slow, relaxed way","s":"The cat sauntered across the yard as if it owned the place.","o":"English"},
+{"w":"juniper","l":3,"p":"noun","d":"an evergreen bush or tree with needles and blue, berry-like cones","s":"Birds love to eat the berries from the juniper tree.","o":"Latin"},
+{"w":"palazzo","l":3,"p":"noun","d":"a large, grand building, especially a palace in Italy","s":"The tourists visited a palazzo in Venice.","o":"Italian","say":"puh-lot-so"},
+{"w":"irrelevant","l":3,"p":"adjective","d":"not related to what is being talked about","s":"My question about lunch was irrelevant to the math lesson.","o":"Latin"},
+{"w":"diplomatically","l":3,"p":"adverb","d":"in a polite, careful way that avoids upsetting people","s":"Mia diplomatically said she liked both drawings.","o":"French, from Greek"},
+{"w":"calibrate","l":3,"p":"verb","d":"to adjust a measuring tool so it gives exact readings","s":"The scientist had to calibrate the scale before weighing the samples.","o":"English, from French, Italian, and Arabic"},
+{"w":"credenza","l":3,"p":"noun","d":"a long, low cabinet used for storage, often in a dining room or office","s":"The family photos sit on top of the credenza.","o":"Italian"},
+{"w":"comprehensible","l":3,"p":"adjective","d":"able to be understood","s":"The teacher made the hard lesson comprehensible with simple examples.","o":"Latin"},
+{"w":"trenchant","l":3,"p":"adjective","d":"sharp, clear, and forceful","s":"The critic wrote a trenchant review of the movie.","o":"French, from a word meaning \"cutting\""},
+{"w":"despondent","l":3,"p":"adjective","d":"very sad and without hope","s":"The team was despondent after losing the championship.","o":"Latin"},
+{"w":"echolocation","l":3,"p":"noun","d":"finding objects by sending out sounds and listening for the echoes","s":"Bats use echolocation to catch insects in the dark.","o":"Greek and Latin"},
+{"w":"conflagration","l":3,"p":"noun","d":"a large, destructive fire","s":"The conflagration destroyed much of the forest.","o":"Latin"},
+{"w":"thermotaxis","l":3,"p":"noun","d":"the movement of a living thing toward or away from heat","s":"Some worms use thermotaxis to find the warmest spot in the soil.","o":"Greek, from words meaning \"heat\" and \"arrangement\""},
+{"w":"inaugurate","l":3,"p":"verb","d":"to swear someone into an office in a formal ceremony; also, to begin something officially","s":"The town will inaugurate its new library with a ribbon-cutting ceremony.","o":"Latin"},
+{"w":"bioluminescence","l":3,"p":"noun","d":"light given off by living things, like fireflies and some sea creatures","s":"The waves glowed blue with bioluminescence at night.","o":"Greek and Latin"},
+{"w":"chickadee","l":3,"p":"noun","d":"a small gray bird with a black cap and throat","s":"A chickadee landed on our bird feeder.","o":"English, from the sound of its call"},
+{"w":"asymmetric","l":3,"p":"adjective","d":"not the same on both sides","s":"The artist painted an asymmetric design with more shapes on the left.","o":"Greek"},
+{"w":"sharpei","l":3,"p":"noun","d":"a Chinese dog breed with loose, wrinkly skin and a blue-black tongue","s":"The sharpei puppy was covered in wrinkles.","o":"Chinese, meaning \"sand skin\"","say":"shar-pay","x":["shar-pei","shar pei"]},
+{"w":"endothermy","l":3,"p":"noun","d":"the ability of an animal to make its own body heat; being warm-blooded","s":"Thanks to endothermy, birds and mammals can stay active in cold weather.","o":"Greek, from words meaning \"within\" and \"heat\""},
+{"w":"éclair","l":3,"p":"noun","d":"a long pastry filled with cream and topped with chocolate","s":"I chose a chocolate éclair from the bakery case.","o":"French, meaning \"lightning\""},
+{"w":"irascibility","l":3,"p":"noun","d":"the tendency to get angry easily","s":"The grouchy old troll was known for his irascibility.","o":"Latin, from a word meaning \"to be angry\""},
+{"w":"a cappella","l":3,"p":"adverb","d":"sung without musical instruments","s":"The choir sang the song a cappella.","o":"Italian, meaning \"in the style of the chapel\""},
+{"w":"Amharic","l":3,"p":"proper noun","d":"the official language of Ethiopia","s":"Our friend from Ethiopia taught us to say hello in Amharic.","o":"English, from Amhara, a region of Ethiopia"},
+{"w":"Gloucester","l":3,"p":"proper noun","d":"a city in England; also, a fishing town in Massachusetts","s":"Fishing boats sail out of the harbor in Gloucester, Massachusetts.","o":"Old English","say":"gloss-ter"},
+{"w":"prosciutto","l":3,"p":"noun","d":"a thinly sliced Italian ham that is cured and dried, not cooked","s":"The sandwich had prosciutto, cheese, and tomatoes.","o":"Italian"},
+{"w":"chitinous","l":3,"p":"adjective","d":"made of chitin, the tough material that forms the shells of insects and crabs","s":"Beetles are protected by their hard, chitinous shells.","o":"French, from a Greek word meaning \"tunic\"","say":"kite-in-us"},
+{"w":"Krio","l":3,"p":"proper noun","d":"a language based on English that is spoken in Sierra Leone","s":"Many people in Sierra Leone speak Krio.","o":"probably from the English word \"creole\"","say":"kree-oh"},
+{"w":"Addis Ababa","l":3,"p":"proper noun","d":"the capital city of Ethiopia","s":"Addis Ababa sits high in the mountains of Ethiopia.","o":"Amharic, meaning \"new flower\""},
+{"w":"protectorate","l":3,"p":"noun","d":"a country or region that is controlled and protected by a stronger country","s":"The island was once a protectorate of Great Britain.","o":"Latin"},
+{"w":"pulmonary","l":3,"p":"adjective","d":"having to do with the lungs","s":"Doctors who treat lung problems practice pulmonary medicine.","o":"Latin, from the word for \"lung\""},
+{"w":"approximation","l":3,"p":"noun","d":"a guess or estimate that is close to the exact amount","s":"Ten thousand people is an approximation of the crowd size.","o":"Latin"},
+{"w":"glycerin","l":3,"p":"noun","d":"a sweet, thick, clear liquid used in soap, lotion, and medicine","s":"The soap was made with glycerin to keep skin soft.","o":"French, from a Greek word meaning \"sweet\"","x":["glycerine"]},
+{"w":"alabaster","l":3,"p":"noun","d":"a smooth, white stone used for carving","s":"The statue was carved from alabaster.","o":"Greek, through Latin and French"},
+{"w":"arugula","l":3,"p":"noun","d":"a leafy green plant with a peppery taste, eaten in salads","s":"Mom tossed arugula and tomatoes in the salad.","o":"Italian"},
+{"w":"vibrometer","l":3,"p":"noun","d":"a tool that measures vibrations","s":"The engineer used a vibrometer to check the shaking bridge.","o":"Latin and Greek","say":"vye-brahm-ih-ter"},
+{"w":"mayonnaise","l":3,"p":"noun","d":"a thick, creamy sauce made from egg yolks, oil, and lemon juice or vinegar","s":"I like mayonnaise on my turkey sandwich.","o":"French","alt":"man-aze"},
+{"w":"sputum","l":3,"p":"noun","d":"spit and mucus coughed up from the lungs","s":"The doctor tested the patient's sputum to find out what was causing the cough.","o":"Latin"},
+{"w":"cerulean","l":3,"p":"adjective","d":"deep sky-blue in color","s":"The cerulean water of the bay sparkled in the sun.","o":"Latin"},
+{"w":"cul-de-sac","l":3,"p":"noun","d":"a street that is closed at one end, often with a circle for turning around","s":"We ride our bikes around the cul-de-sac.","o":"French, meaning \"bottom of the bag\""},
+{"w":"electrolytes","l":3,"p":"plural noun","d":"minerals, like salt, in your body that help your muscles and nerves work","s":"Sports drinks help replace electrolytes lost in sweat.","o":"Greek"},
+{"w":"ototoxic","l":3,"p":"adjective","d":"harmful to the ears or to hearing","s":"Some strong medicines can be ototoxic.","o":"Greek, from words meaning \"ear\" and \"poison\""},
+{"w":"Aphrodite","l":3,"p":"proper noun","d":"the ancient Greek goddess of love and beauty","s":"In Greek myths, Aphrodite rose from the foam of the sea.","o":"Greek"},
+{"w":"bogong moth","l":3,"p":"noun","d":"a large brown moth of Australia that flies to cool mountain caves every summer","s":"A bogong moth can travel hundreds of miles to reach the mountains.","o":"Dhudhuroa, an Aboriginal language of Australia, plus English"},
+{"w":"yakuza","l":3,"p":"noun","d":"a member of a Japanese gang of criminals","s":"In the movie, the detective tracked down a yakuza in Tokyo.","o":"Japanese"},
+{"w":"sensilla","l":3,"p":"plural noun","d":"tiny sense organs, often shaped like hairs, on insects and other small animals","s":"Insects use sensilla on their antennae to smell and feel.","o":"Latin, meaning \"little senses\""},
+{"w":"eponymous","l":3,"p":"adjective","d":"named after a person, or giving your own name to something","s":"Matilda is the eponymous hero of the book \"Matilda.\"","o":"Greek"},
+{"w":"Presbyterian","l":3,"p":"adjective","d":"having to do with a Protestant Christian church led by elected leaders called elders","s":"We went to a wedding at the Presbyterian church.","o":"Greek, through Latin, from a word meaning \"elder\""},
+{"w":"lactobacillus","l":3,"p":"noun","d":"a kind of helpful bacteria that turns milk sugar into acid and is used to make yogurt","s":"Lactobacillus is the bacteria that helps turn milk into yogurt.","o":"Latin, from words meaning \"milk\" and \"little rod\""},
+{"w":"spes phthisica","l":3,"p":"noun","d":"a hopeful, cheerful feeling that was once common in people sick with tuberculosis, a lung disease","s":"Doctors long ago noticed spes phthisica, a surprising cheerfulness in some patients with tuberculosis.","o":"Latin and Greek, meaning \"tuberculosis hope\"","say":"spayss tizz-ih-kuh"},
+{"w":"Delaware","l":3,"p":"proper noun","d":"a small state on the east coast of the United States","s":"Delaware was the first state to approve the U.S. Constitution.","o":"English, from the name of Lord De La Warr, an English governor"},
+{"w":"undulating","l":3,"p":"adjective","d":"moving or shaped in smooth waves","s":"The undulating hills rolled on for miles.","o":"Latin, from the word for \"wave\""},
+{"w":"phantasmal","l":3,"p":"adjective","d":"ghostly; like something imagined or dreamed","s":"A phantasmal figure seemed to float across the foggy field.","o":"Greek, through Latin and French"},
+{"w":"brazier","l":3,"p":"noun","d":"a metal pan or stand that holds burning coals for heat or cooking","s":"We warmed our hands over the brazier at the outdoor market.","o":"French","x":["brasier"],"alt":"bray-zee-er"},
+{"w":"arachnid","l":3,"p":"noun","d":"an animal with eight legs, such as a spider, scorpion, or tick","s":"A scorpion is an arachnid, not an insect.","o":"Greek, from the word for \"spider\""},
+{"w":"pathologically","l":3,"p":"adverb","d":"in an extreme way that is not normal, as if caused by a disease","s":"Our cat is pathologically afraid of the vacuum cleaner.","o":"Greek"},
+{"w":"affinities","l":3,"p":"plural noun","d":"natural likings for or attractions to things or people","s":"Sam has affinities for science and music.","o":"Latin, through French"},
+{"w":"embodiment","l":3,"p":"noun","d":"a perfect example of a quality or an idea in human form","s":"Our coach is the embodiment of good sportsmanship.","o":"English"},
+{"w":"porpoises","l":3,"p":"plural noun","d":"small, toothed sea mammals related to dolphins, with blunt snouts","s":"We watched porpoises swimming alongside the ferry.","o":"Latin, through French, from words meaning \"pig fish\""},
+{"w":"psychological","l":3,"p":"adjective","d":"having to do with the mind and feelings","s":"Getting enough sleep is important for your psychological health.","o":"Greek"},
+{"w":"assemblage","l":3,"p":"noun","d":"a group of people or things gathered together","s":"An assemblage of birds gathered at the feeder.","o":"French"},
+{"w":"leprosy","l":3,"p":"noun","d":"a disease that damages the skin and nerves","s":"Today, leprosy can be cured with medicine.","o":"Greek, through Latin and French"},
+{"w":"eureka","l":3,"p":"interjection","d":"an exclamation used when you discover or figure out something","s":"\"Eureka!\" shouted Ben when he solved the puzzle.","o":"Greek, meaning \"I have found it\""},
+{"w":"annelids","l":3,"p":"plural noun","d":"worms with bodies made of ring-shaped segments, such as earthworms and leeches","s":"Earthworms are annelids that help keep soil healthy.","o":"Latin, through French, from a word meaning \"little ring\""},
+{"w":"kerosene","l":3,"p":"noun","d":"a thin, oily fuel used in lamps, heaters, and jet engines","s":"The cabin was lit by a kerosene lamp.","o":"Greek, from the word for \"wax\"","x":["kerosine"]},
+{"w":"Pennsylvania","l":3,"p":"proper noun","d":"a state in the northeastern United States","s":"The Liberty Bell is in Philadelphia, Pennsylvania.","o":"English and Latin, from William Penn's name plus a Latin word meaning \"woods\""},
+{"w":"ampulla","l":3,"p":"noun","d":"a small, round bottle with two handles, used in ancient times to hold oil or perfume","s":"The museum displayed a clay ampulla from ancient Rome.","o":"Latin"},
+{"w":"solenodon","l":3,"p":"noun","d":"a small, rare animal of Cuba and Hispaniola with a long snout and a venomous bite","s":"The solenodon hunts insects at night with its long, bendy snout.","o":"Greek, from words meaning \"pipe\" and \"tooth\"","say":"suh-len-uh-don"},
+{"w":"Sierra Leone","l":3,"p":"proper noun","d":"a country on the west coast of Africa","s":"Sierra Leone is known for its beautiful beaches.","o":"Portuguese, meaning \"lion mountains\""},
+{"w":"Bildungsroman","l":3,"p":"noun","d":"a novel about a young person growing up and learning about life","s":"The book is a Bildungsroman that follows a girl from age ten to twenty.","o":"German, meaning \"education novel\"","say":"bill-doongz-roh-mahn"},
+{"w":"vibrissae","l":3,"p":"plural noun","d":"long, stiff hairs, like whiskers, that help animals feel things around them","s":"A cat uses its vibrissae to tell whether it can fit through a gap.","o":"Latin","say":"vye-briss-ee","alt":"vuh-briss-ee"},
+{"w":"phenomenon","l":3,"p":"noun","d":"something that can be seen or observed, especially something unusual or amazing","s":"The northern lights are an amazing natural phenomenon.","o":"Greek, through Latin"},
+{"w":"alleviate","l":3,"p":"verb","d":"to make pain or a problem less severe","s":"Ice can help alleviate the swelling from a sprain.","o":"Latin"},
+{"w":"legation","l":3,"p":"noun","d":"a group of officials sent by one country to represent it in another country","s":"The legation met with the foreign leaders.","o":"Latin"},
+{"w":"diffidence","l":3,"p":"noun","d":"shyness caused by a lack of confidence","s":"Her diffidence kept her from raising her hand, even though she knew the answer.","o":"Latin"},
+{"w":"butane","l":3,"p":"noun","d":"a gas that burns easily and is used as fuel in lighters and camping stoves","s":"Our camping stove runs on butane.","o":"English, from Latin"},
+{"w":"cataract","l":3,"p":"noun","d":"a cloudy spot in the lens of the eye that makes it hard to see; also, a large waterfall","s":"Grandma had surgery to remove a cataract from her eye.","o":"Greek, through Latin"},
+{"w":"quiche","l":3,"p":"noun","d":"a baked pie with a filling of eggs, cheese, and vegetables or meat","s":"We had spinach quiche for brunch.","o":"French, from German"},
+{"w":"euphemism","l":3,"p":"noun","d":"a gentle or polite word used in place of one that might sound harsh","s":"\"Passed away\" is a euphemism for \"died.\"","o":"Greek, meaning \"speaking well\""},
+{"w":"acolyte","l":3,"p":"noun","d":"a helper in a church service; also, a loyal follower","s":"The acolyte lit the candles before the service.","o":"Greek, through Latin"},
+{"w":"innocuous","l":3,"p":"adjective","d":"harmless; not likely to hurt or upset anyone","s":"The garter snake looked scary, but it was innocuous.","o":"Latin"},
+{"w":"Tripoli","l":3,"p":"proper noun","d":"the capital city of Libya, a country in North Africa","s":"Tripoli lies on the coast of the Mediterranean Sea.","o":"Greek, meaning \"three cities\""},
+{"w":"neurological","l":3,"p":"adjective","d":"having to do with the brain and nerves","s":"A neurological exam tests how well your brain and nerves are working.","o":"Greek"},
+{"w":"mysticetes","l":3,"p":"plural noun","d":"whales that have baleen instead of teeth, such as blue whales and humpbacks","s":"Mysticetes use baleen to strain tiny animals from seawater.","o":"Greek, through Latin","say":"miss-tih-seets"},
+{"w":"Eritrea","l":3,"p":"proper noun","d":"a country in East Africa along the Red Sea","s":"Eritrea has a long coastline on the Red Sea.","o":"Italian, from a Greek word meaning \"red\"","alt":"air-ih-tray-uh"},
+{"w":"forsythia","l":3,"p":"noun","d":"a bush with bright yellow flowers that bloom in early spring","s":"The forsythia bloomed bright yellow in March.","o":"Latin, after William Forsyth, a Scottish gardener","alt":"for-sigh-thee-uh"},
+{"w":"salicylic acid","l":3,"p":"noun","d":"a chemical first found in willow bark, used in acne medicine and to make aspirin","s":"The face wash contains salicylic acid.","o":"French and Latin, from the Latin word for \"willow\""},
+{"w":"stomatopods","l":3,"p":"plural noun","d":"sea creatures called mantis shrimp that have powerful claws for striking prey","s":"Stomatopods can strike so hard they crack clam shells.","o":"Greek, from words meaning \"mouth\" and \"foot\""},
+{"w":"frankincense","l":3,"p":"noun","d":"a sweet-smelling tree sap that is burned as incense","s":"The wise men brought gifts of gold, frankincense, and myrrh.","o":"French, meaning \"pure incense\""},
+{"w":"trichobothria","l":3,"p":"plural noun","d":"long, thin, very sensitive hairs on spiders and scorpions that sense moving air","s":"A spider's trichobothria can feel a fly buzzing nearby.","o":"Greek, from words meaning \"hair\" and \"small pit\"","say":"trick-oh-bah-three-uh"},
+{"w":"Cappadocia","l":3,"p":"proper noun","d":"a region in central Turkey famous for its tall rock towers and hot-air balloon rides","s":"We watched hot-air balloons float over Cappadocia at sunrise.","o":"Greek, through Latin, from an older Persian name","say":"cap-uh-doe-shuh"}
+]</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const base=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const norm=s=>base(String(s)).replace(/\s+/g,' ').trim();
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ICON={check:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',bell:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 16h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v4z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>',back:'<svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></svg>'};
+
+let WORDS=[];
+try{WORDS=JSON.parse($('#words-data').textContent)}catch(e){WORDS=[]}
+WORDS.forEach((w,i)=>{w.id=i});
+const LV={1:'One Bee',2:'Two Bee',3:'Three Bee'};
+const LVsub={1:'Starter words',2:'Middle words',3:'Hardest words'};
+
+/* saved data (this browser only) */
+const KEY='beeReady.v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+const S={settings:Object.assign({name:'',voice:'',rate:0.9,echo:true,captions:true,strict:false,layout:'qwerty',mic:true,readback:false},saved.settings||{}),
+ stats:saved.stats||{},best:saved.best||0,
+ setup:Object.assign({levels:[1],which:'all',count:'20',sudden:'0',timer:'0'},saved.setup||{})};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({settings:S.settings,stats:S.stats,best:S.best,setup:S.setup}))}catch(e){}}
+function status(w){const s=S.stats[w.w];if(!s||!s.a)return'new';return(s.l==='r'&&(s.w===0||s.s>=2))?'got':'tricky'}
+function record(w,ok){const s=S.stats[w.w]||(S.stats[w.w]={a:0,r:0,w:0,s:0,l:''});s.a++;if(ok){s.r++;s.s++;s.l='r'}else{s.w++;s.s=0;s.l='w'}persist()}
+
+/* word helpers */
+const sayW=w=>w.say||w.w;
+const isRight=(w,t)=>[w.w,...(w.x||[])].some(f=>norm(f)===norm(t));
+const SUF=['ically','ally','ness','ing','ies','ed','es','ly','s','e'];
+function maskRe(w){
+ const parts=[...new Set([w.w,...(w.x||[])])].map(f=>{const n=f.toLowerCase();
+  if(n.includes(' ')||n.length<5)return'\\b'+reEsc(n)+'(?:s|es|ed|ing)?\\b';
+  let st=n;for(const x of SUF){if(n.endsWith(x)&&n.length-x.length>=4){st=n.slice(0,-x.length);break}}
+  return"[\\p{L}'-]*"+reEsc(st)+"[\\p{L}'-]*"});
+ try{return new RegExp(parts.join('|'),'giu')}catch(e){return new RegExp(parts.join('|').replace(/\\p\{L\}/g,'A-Za-z\\u00C0-\\u024F'),'gi')}
+}
+const mask=(w,t)=>String(t).replace(maskRe(w),'_____');
+const spokenSentence=w=>w.say?w.s.replace(new RegExp(reEsc(w.w),'gi'),w.say):w.s;
+const article=p=>/^[aeiou]/i.test(p)?'an':'a';
+const originLine=w=>w.o==='unknown'?'The language of origin is not known.':'Language of origin: '+w.o+'.';
+const letterName=c=>c===' '?'space':c==='-'?'hyphen':c==="'"?'apostrophe':base(c).toUpperCase();
+
+/* sound effects */
+const Sfx={ctx:null,
+ init(){try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)this.ctx=new AC()}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()}catch(e){}},
+ tone(f,t,d,type,g){const c=this.ctx,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0.0001,t);v.gain.exponentialRampToValueAtTime(g,t+0.012);v.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+0.05)},
+ good(){if(!this.ctx)return;try{const t=this.ctx.currentTime+0.03;[523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,t+i*0.09,0.55,'triangle',0.2))}catch(e){}},
+ bell(){if(!this.ctx)return;try{const t=this.ctx.currentTime+0.03;[[1318,0.28,1.8],[1326,0.12,1.5],[2637,0.07,1.0],[3951,0.04,0.6]].forEach(([f,g,d])=>this.tone(f,t,d,'sine',g))}catch(e){}}};
+
+/* speech */
+const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Pipe Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Junior|Ralph|Fred|Kathy|Princess)\b/i;
+function setTalking(on){$$('.micsvg').forEach(m=>m.classList.toggle('talking',on))}
+const Speech={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,voices:[],voice:null,token:0,busy:false,keep:[],
+ load(){if(!this.ok)return;let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}vs=vs.filter(v=>/^en([-_]|$)/i.test(v.lang||'')&&!NOVELTY.test(v.name||''));if(vs.length)this.voices=vs;this.pick();renderVoices()},
+ pick(){const want=S.settings.voice;this.voice=want?(this.voices.find(v=>v.voiceURI===want)||null):null},
+ utter(text,rate){return new Promise(res=>{if(!this.ok){res();return}
+  const u=new SpeechSynthesisUtterance(text);if(this.voice){u.voice=this.voice;u.lang=this.voice.lang}else u.lang='en-US';
+  u.rate=Math.max(0.4,Math.min(1.4,rate||S.settings.rate));u.pitch=1;u.volume=1;let fin=false;
+  const end=()=>{if(fin)return;fin=true;clearTimeout(tm);this.keep=this.keep.filter(x=>x!==u);res()};
+  u.onend=end;u.onerror=end;const tm=setTimeout(end,2500+text.length*150/u.rate);this.keep.push(u);
+  try{speechSynthesis.speak(u)}catch(e){end()}})},
+ async seq(items,onStep){const my=++this.token;if(!this.ok)return true;
+  try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();await sleep(90)}}catch(e){}
+  if(my!==this.token)return false;this.busy=true;setTalking(true);
+  for(const it of items){if(my!==this.token)return false;
+   if(typeof it==='number'){await sleep(it);continue}
+   if(typeof it==='string'){await this.utter(it);continue}
+   if(it.L!==undefined){onStep&&onStep(it.i);await this.utter(letterName(it.L),S.settings.rate*0.95);continue}
+   await this.utter(it.t,it.r)}
+  if(my===this.token){this.busy=false;setTalking(false);onStep&&onStep(-1);return true}return false},
+ stop(){this.token++;this.busy=false;setTalking(false);try{speechSynthesis.cancel()}catch(e){}},
+ letter(c){if(!this.ok||this.busy)return;this.utter(letterName(c),Math.min(1.25,S.settings.rate*1.1))}};
+const spellItems=(word)=>[...word].map((c,i)=>({L:c,i}));
+
+/* unlock audio + speech on the first tap (iPad needs this) */
+let unlocked=false;
+function unlock(){Sfx.init();if(unlocked)return;unlocked=true;if(Speech.ok){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}Speech.load()}}
+['click','touchend','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
+if(Speech.ok){Speech.load();try{speechSynthesis.addEventListener('voiceschanged',()=>Speech.load())}catch(e){speechSynthesis.onvoiceschanged=()=>Speech.load()}setTimeout(()=>Speech.load(),700);setTimeout(()=>Speech.load(),2000)}
+
+/* microphone spelling (works only on a normal website, not inside a framed preview) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const micOK=!!SR&&!framed;
+const micOn=()=>micOK&&S.settings.mic!==false;
+const NAMES={a:'a ay eh',b:'b be bee bea',c:'c see sea cee si',d:'d dee de',e:'e ee',f:'f ef eff',g:'g gee jee ji',h:'h aitch haitch etch ache',i:'i eye aye ai',j:'j jay jae',k:'k kay cay',l:'l el ell elle',m:'m em',n:'n en',o:'o oh owe',p:'p pee pea',q:'q queue cue kew',r:'r are ar our',s:'s es ess',t:'t tee tea ti',u:'u you yu',v:'v vee ve',x:'x ex ecks',y:'y why wye',z:'z zee zed'};
+const NAME2L={};for(const[l,ns]of Object.entries(NAMES))for(const n of ns.split(' '))NAME2L[n]=l;
+function parseSpelling(text,w){
+ const forms=[...new Set([w.w,...(w.x||[]),w.say||''].map(norm).filter(f=>f.length>1))].sort((a,b)=>b.length-a.length);
+ let s=' '+String(text).replace(/[,!?;:"“”]/g,' ').replace(/\.(?=\s|$)/g,' ')+' ';
+ for(const f of forms)s=s.replace(new RegExp('\\s'+reEsc(f)+'(?=\\s)','gi'),m=>/^[A-Z]{2,}$/.test(m.trim())?m:' ');
+ const toks=s.split(/\s+/).filter(Boolean);let out='';
+ for(let i=0;i<toks.length;i++){const t=toks[i],lo=base(t);
+  if(lo==='double'&&i+1<toks.length&&/^(u|you|yu)$/.test(base(toks[i+1]))){out+='w';i++;continue}
+  if(/^(hyphen|dash|minus)$/.test(lo)){out+='-';continue}
+  if(lo==='space'){out+=' ';continue}
+  if(/^([a-z][-.])+[a-z]\.?$/.test(lo)){out+=lo.replace(/[-.]/g,'');continue}
+  if(/^[a-z]$/.test(lo)){out+=lo;continue}
+  if(NAME2L[lo]){out+=NAME2L[lo];continue}
+  if(/^[A-Z]{2,}$/.test(t)){out+=lo;continue}}
+ return out.replace(/ +/g,' ').replace(/^ | $/g,'')}
+const Mic={rec:null,on:false,text:'',err:null,done:true,
+ start(){if(!micOn()||this.on||R.state!=='spelling')return;Speech.stop();let r;
+  try{r=new SR()}catch(e){cap('The microphone could not start on this device.');return}
+  r.lang='en-US';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+  this.rec=r;this.on=true;this.done=false;this.text='';this.err=null;
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=' '+e.results[i][0].transcript;this.text=t.trim();this.apply();this.bump(4500)};
+  r.onerror=e=>{this.err=e.error||'error'};
+  r.onend=()=>this.finish();
+  try{r.start()}catch(e){this.on=false;this.rec=null;renderMic();cap('The microphone could not start. Tap it to try again.');return}
+  R.typed='';renderTiles();$('#heard').textContent='';renderMic();
+  cap('Listening... say the word, spell it, then say the word again. Tap the red button when you finish.');this.bump(8000)},
+ bump(ms){clearTimeout(this.idle);this.idle=setTimeout(()=>this.stop(),ms)},
+ stop(){clearTimeout(this.idle);if(!this.on)return;try{this.rec&&this.rec.stop()}catch(e){}setTimeout(()=>{if(this.on){try{this.rec&&this.rec.abort()}catch(e){}this.finish()}},1500)},
+ abort(){clearTimeout(this.idle);if(!this.on)return;this.done=true;try{this.rec&&this.rec.abort()}catch(e){}this.on=false;this.rec=null;renderMic()},
+ apply(){if(R.state!=='spelling')return;R.typed=parseSpelling(this.text,cur()).slice(0,32);renderTiles();$('#heard').textContent=this.text?'The iPad heard: "'+this.text+'"':''},
+ finish(){if(this.done)return;this.done=true;clearTimeout(this.idle);this.on=false;this.rec=null;this.apply();renderMic();
+  if(R.state!=='spelling')return;const er=this.err;
+  if(er==='not-allowed'||er==='service-not-allowed'){cap('The microphone is blocked. On the iPad, turn on Dictation (Settings, General, Keyboard) and allow the microphone for Safari (Settings, Apps, Safari, Microphone). You can still tap the letters.');return}
+  if(er==='audio-capture'){cap('No microphone was found on this device. You can still tap the letters.');return}
+  if(er==='network'){cap("The iPad's listening service needs the internet. Check the Wi-Fi and try again.");return}
+  if(!R.typed){cap(this.text?"I heard the word but couldn't pick out the letters. Tap the microphone and spell again with a little pause between letters.":"I didn't hear anything. Tap the microphone and try again.");return}
+  cap('Check the letters. Fix anything the iPad misheard, then tap Done spelling.');
+  if(S.settings.readback)Speech.seq(['I heard:',...spellItems(R.typed.replace(/ /g,' '))],i=>$$('#tiles .tile:not(.caret)').forEach((t,j)=>t.classList.toggle('say',j===i)))}};
+function renderMic(){const b=$('#micBtn');if(!b)return;b.classList.toggle('on',Mic.on);$('#micLbl').textContent=Mic.on?'Listening... tap when done':'Spell it out loud';b.setAttribute('aria-pressed',String(Mic.on))}
+function showMicRow(on){$('#micRow').hidden=!(on&&micOn())}
+
+/* views */
+const VIEWS=['practice','study','progress','options','bee','results'];
+let view='practice';
+function show(v){view=v;for(const x of VIEWS)$('#v-'+x).hidden=x!==v;document.body.classList.toggle('inbee',v==='bee');
+ $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+ if(v!=='bee'){stopTimer();}
+ if(v==='practice')renderSetup();if(v==='study')renderStudy();if(v==='progress')renderProgress();if(v==='options')renderOptions();
+ window.scrollTo(0,0)}
+function setSeg(el,val){$$('button',el).forEach(b=>b.classList.toggle('on',b.dataset.v===String(val)))}
+const bar=(g,t,n)=>`<span class="bar"><i class="g" style="width:${n?g/n*100:0}%"></i><i class="t" style="width:${n?t/n*100:0}%"></i></span>`;
+
+/* practice setup */
+function buildPool(){let p=WORDS.filter(w=>S.setup.levels.includes(w.l));
+ if(S.setup.which==='notyet')p=p.filter(w=>status(w)!=='got');
+ if(S.setup.which==='tricky')p=p.filter(w=>status(w)==='tricky');return p}
+function renderSetup(){const nm=S.settings.name.trim();
+ $('#hello').textContent=nm?`Ready for the bee, ${nm}?`:'Ready for the bee?';$('#placardName').textContent=nm||'Speller';
+ $('#levels').innerHTML=[1,2,3].map(l=>{const ws=WORDS.filter(w=>w.l===l),g=ws.filter(w=>status(w)==='got').length,t=ws.filter(w=>status(w)==='tricky').length,on=S.setup.levels.includes(l);
+  return`<button class="lv${on?' on':''}" data-lv="${l}" aria-pressed="${on}"><span class="lvtop"><b>${LV[l]}</b><span class="check"></span></span><span class="lvsub">${LVsub[l]}, ${ws.length} words</span>${bar(g,t,ws.length)}<span class="lvnum">${g} learned${t?`, ${t} tricky`:''}</span></button>`}).join('');
+ for(const k of['which','count','sudden','timer'])setSeg($(`#v-practice [data-set="${k}"]`),S.setup[k]);
+ const p=buildPool(),n=S.setup.count==='all'?p.length:Math.min(+S.setup.count,p.length);
+ const names=S.setup.levels.slice().sort().map(l=>LV[l]).join(' + ');
+ $('#poolInfo').textContent=p.length?`${n} word${n===1?'':'s'} from ${names}`:(S.setup.which==='tricky'?'No tricky words yet. Nice!':'Every word here is learned. Pick "All" to review.');
+ $('#startBtn').disabled=!p.length}
+
+/* the bee */
+const R={list:[],i:0,ok:0,no:0,run:0,results:[],typed:'',state:'idle',retry:false,over:false,tid:null};
+const cur=()=>R.list[R.i];
+function cap(t){$('#caption').textContent=t}
+function startRound(list){if(!list.length)return;Object.assign(R,{list,i:0,ok:0,no:0,run:0,results:[],over:false});R.sudden=S.setup.sudden==='1';
+ $('#confirmEnd').hidden=true;$('#wTot').textContent=list.length;show('bee');renderKbd();nextWord()}
+function nextWord(){const w=cur();Mic.abort();showMicRow(true);$('#heard').textContent='';R.typed='';R.state='spelling';R.retry=false;R.timedOut=false;
+ $('#verdict').hidden=true;$('#kbd').hidden=false;$('#wNum').textContent=R.i+1;$('#sOk').textContent=R.ok;$('#sNo').textContent=R.no;
+ $$('#asks .ask').forEach(b=>b.disabled=false);renderTiles();
+ const nm=S.settings.name.trim(),lead=nm?`${nm}, your word is`:'Your word is';
+ cap(`${lead} ...`);const idx=R.i;
+ Speech.seq([`${lead}: ${sayW(w)}.`,650,sayW(w)+'.']).then(()=>{if(R.state==='spelling'&&R.i===idx&&!R.retry&&!R.tid)startTimer()})}
+function ask(kind){const w=cur();if(!w)return;Mic.abort();let say,txt;
+ switch(kind){
+  case'repeat':say=[sayW(w)+'.'];txt='(says the word again)';break;
+  case'slow':say=[{t:sayW(w),r:0.5}];txt='(says the word slowly)';break;
+  case'def':say=['Definition: '+w.d+'.'];txt='Definition: '+mask(w,w.d)+'.';break;
+  case'pos':say=[`It is ${article(w.p)} ${w.p}.`];txt=`It is ${article(w.p)} ${w.p}.`;break;
+  case'sent':say=[spokenSentence(w)];txt=mask(w,w.s);break;
+  case'origin':say=[originLine(w)];txt=mask(w,originLine(w));break;
+  case'alt':if(w.alt){say=['Another way to say it is: '+w.alt+'.',500,'The first way was: '+sayW(w)+'.'];txt='Another way to say it is ... (listen)'}else{say=['I have only one pronunciation for this word.'];txt='I have only one pronunciation for this word.'}break}
+ cap(txt);Speech.seq(say)}
+function renderTiles(){const el=$('#tiles'),t=R.typed;$('#clearBtn').hidden=R.state!=='spelling';
+ if(!t){el.innerHTML='<span class="tile caret"></span><span class="tile hint">Tap the letters to spell</span>';fitTiles(el,6);return}
+ el.innerHTML=[...t].map(c=>c===' '?'<span class="tile sp"></span>':`<span class="tile">${esc(c)}</span>`).join('')+(R.state==='spelling'?'<span class="tile caret"></span>':'');fitTiles(el,t.length+1)}
+function fitTiles(el,n){const W=el.clientWidth||600;const tw=Math.max(24,Math.min(56,Math.floor((W-6*n)/n)));el.style.setProperty('--tw',(n>14?Math.min(tw,40):tw)+'px')}
+function renderKbd(){const rows=S.settings.layout==='abc'?['abcdefghi','jklmnopqr','stuvwxyz']:['qwertyuiop','asdfghjkl','zxcvbnm'];
+ let h=rows.map((r,ri)=>`<div class="krow">${[...r].map(c=>`<button class="key" data-k="${c}" aria-label="${c.toUpperCase()}">${c}</button>`).join('')}${ri===2?`<button class="key wide back" data-k="back" aria-label="Erase last letter">${ICON.back}</button>`:''}</div>`).join('');
+ h+='<div class="krow"><button class="key" data-k="-" aria-label="Hyphen">-</button><button class="key space" data-k=" " aria-label="Space">space</button><button class="key done" data-k="done">Done spelling</button></div>';
+ $('#kbd').innerHTML=h;$('#beegrid').classList.toggle('strict',!!S.settings.strict);$('#beegrid').classList.toggle('captions-off',!S.settings.captions)}
+function typeKey(k){if(R.state!=='spelling')return;if(Mic.on){if(k==='done')Mic.stop();return}
+ if(k==='done')return finishSpelling();
+ if(k==='back'){if(S.settings.strict)return;R.typed=R.typed.slice(0,-1);return renderTiles()}
+ if(R.typed.length>=32)return;if(k===' '&&(!R.typed||R.typed.endsWith(' ')))return;
+ R.typed+=k;renderTiles();if(S.settings.echo)Speech.letter(k)}
+function finishSpelling(){if(R.state!=='spelling')return;if(!R.typed.trim()){cap('Tap the letters to spell your word, then tap Done spelling.');return}judge()}
+function judge(){Mic.abort();const w=cur(),typed=R.typed.trim(),ok=isRight(w,typed);stopTimer();R.state='verdict';
+ if(!R.retry){record(w,ok);R.results.push({w,typed,ok});if(ok){R.ok++;R.run++;if(R.run>S.best){S.best=R.run;persist()}}else{R.no++;R.run=0;if(R.sudden)R.over=true}}
+ $('#sOk').textContent=R.ok;$('#sNo').textContent=R.no;$$('#asks .ask').forEach(b=>b.disabled=true);
+ renderTiles();showVerdict(w,typed,ok);
+ if(ok){Sfx.good();const line=R.retry?'Yes! That is correct.':pick(['That is correct!','Correct! Nice work.','That is right!','Correct. Well done!']);cap(line);Speech.seq([450,line])}
+ else{Sfx.bell();const intro=R.timedOut&&!typed?'Time is up. The correct spelling is:':"I'm sorry, that is incorrect. The correct spelling is:";
+  cap(intro.replace(':','.'));Speech.seq([900,intro,250,...spellItems(w.w),350,sayW(w)+'.'],i=>{$$('#vCorrect .tile').forEach((t,j)=>t.classList.toggle('say',j===i))})}}
+function diff(a,b){const n=a.length,m=b.length,T=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=a[i]===b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ const ka=new Array(n).fill(false),kb=new Array(m).fill(false);let i=0,j=0;
+ while(i<n&&j<m){if(a[i]===b[j]){ka[i]=kb[j]=true;i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}return{ka,kb}}
+const tileHtml=(c,cls)=>c===' '?'<span class="tile sp"></span>':`<span class="tile${cls?' '+cls:''}">${esc(c)}</span>`;
+function showVerdict(w,typed,ok){Mic.abort();showMicRow(false);const v=$('#verdict'),last=R.over||R.i>=R.list.length-1;
+ const nextLbl=R.retry?(last?'See my results':'Next word'):(last?'See my results':'Next word');
+ const facts=`<p class="vdef"><b>${esc(w.p)}:</b> ${esc(w.d)}</p>`;
+ if(ok){v.className='verdict ok';v.innerHTML=`<div class="vhead"><span class="badge">${ICON.check}</span><div><b>${R.retry?'You got it!':'Correct!'}</b><span>${R.retry?'Practice spelling counted. Keep going!':'Great spelling.'}</span></div></div><div class="vword">${esc(w.w)}</div>${facts}<div class="vbtns"><button class="btn primary" data-act="next">${nextLbl}</button></div>`}
+ else{const a=[...typed].map(base),b=[...w.w].map(base),d=diff(a,b);
+  const mine=typed?[...typed].map((c,i)=>tileHtml(c,d.ka[i]||c===' '?'':'bad')).join(''):'<span class="muted" style="font-weight:700">(nothing typed)</span>';
+  const right=[...w.w].map((c,i)=>tileHtml(c,d.kb[i]||c===' '?'':'miss')).join('');
+  v.className='verdict no';v.innerHTML=`<div class="vhead"><span class="badge">${ICON.bell}</span><div><b>Not quite.</b><span>${R.timedOut&&!typed?'Time ran out.':'Here is how it is spelled.'}</span></div></div><div class="vrow"><span class="vl">You spelled</span><div class="mini">${mine}</div></div><div class="vrow"><span class="vl">Correct spelling</span><div class="mini" id="vCorrect">${right}</div></div>${facts}${w.n?`<p class="vdef"><b>Tip:</b> ${esc(w.n)}</p>`:''}<div class="vbtns"><button class="btn" data-act="retry">Try it again</button><button class="btn primary" data-act="next">${nextLbl}</button></div>`}
+ $('#kbd').hidden=true;v.hidden=false;const btn=$('[data-act="next"]',v);if(btn)btn.focus({preventScroll:true})}
+function goNext(){if(R.over||R.i>=R.list.length-1)return endRound();R.i++;nextWord()}
+function retry(){const w=cur();showMicRow(true);$('#heard').textContent='';R.retry=true;R.typed='';R.state='spelling';R.timedOut=false;$('#verdict').hidden=true;$('#kbd').hidden=false;$$('#asks .ask').forEach(b=>b.disabled=false);renderTiles();
+ cap('Try it once more, just for practice.');Speech.seq(['Try it once more, just for practice. Your word is: '+sayW(w)+'.'])}
+function endRound(){stopTimer();Speech.stop();Mic.abort();R.state='idle';if(!R.results.length){show('practice');return}show('results');renderResults()}
+/* timer */
+function startTimer(){stopTimer();const sec=+S.setup.timer,el=$('#timer');if(!sec){el.hidden=true;return}el.hidden=false;R.total=sec*1000;R.deadline=Date.now()+R.total;R.tid=setInterval(tick,200);tick()}
+function tick(){const left=R.deadline-Date.now(),el=$('#timer');$('i',el).style.width=Math.max(0,left/R.total*100)+'%';$('span',el).textContent=Math.max(0,Math.ceil(left/1000))+'s';el.classList.toggle('low',left<=10000);if(left<=0){stopTimer();if(R.state==='spelling'&&!R.retry){R.timedOut=true;judge()}}}
+function stopTimer(){if(R.tid)clearInterval(R.tid);R.tid=null;const el=$('#timer');if(el&&!+S.setup.timer)el.hidden=true}
+
+/* results */
+function renderResults(){const n=R.results.length,ok=R.results.filter(r=>r.ok).length,pct=ok/n;
+ $('#resScore').textContent=`${ok} of ${n}`;
+ const msg=R.sudden?(ok?`${ok} in a row!`:'Out on the first word. Try again!'):pct===1?'Perfect round!':pct>=0.8?'Great spelling!':pct>=0.5?'Nice work. Keep at it!':'Good practice. Champions practice the tricky ones.';
+ $('#resMsg').textContent=msg;$('#resSub').textContent=`Longest streak ever: ${S.best} words in a row.`;
+ const missed=R.results.filter(r=>!r.ok).map(r=>r.w);
+ $('#resActions').innerHTML=(missed.length?`<button class="btn primary" data-act="redoMissed">Practice the ${missed.length} missed word${missed.length===1?'':'s'}</button><button class="btn" data-act="studyMissed">Study the missed words</button>`:'')+`<button class="btn${missed.length?'':' primary'}" data-act="again">New round</button>`;
+ $('#resList').innerHTML=R.results.map(r=>`<div class="ritem ${r.ok?'ok':'no'}"><span class="dot">${r.ok?ICON.check:ICON.x}</span><div><b>${esc(r.w.w)}</b>${r.ok?'':`<s>${r.typed?esc(r.typed):'(no answer)'}</s>`}</div></div>`).join('');
+ R.missed=missed;if(pct>=0.8&&!R.sudden)Sfx.good();
+ Speech.seq([600,R.sudden?`You spelled ${ok} word${ok===1?'':'s'} in a row.`:`You spelled ${ok} out of ${n} words correctly. ${msg}`])}
+
+/* study */
+const St={level:1,filter:'all',q:'',idx:0};
+function studyList(){let l=St.q?WORDS.filter(w=>norm(w.w).includes(norm(St.q))):WORDS.filter(w=>w.l===St.level);if(St.filter!=='all')l=l.filter(w=>status(w)===St.filter);return l}
+const STL={got:'Learned',tricky:'Tricky',new:'Not tried yet'};
+function renderStudy(){setSeg($('[data-study="level"]'),St.q?'':St.level);setSeg($('[data-study="filter"]'),St.filter);
+ const l=studyList();if(St.idx>=l.length)St.idx=0;
+ $('#chips').innerHTML=l.length?l.map((w,i)=>`<button class="chip ${status(w)}${i===St.idx?' cur':''}" data-si="${i}">${esc(w.w)}</button>`).join(''):'<p class="muted">No words match.</p>';
+ const w=l[St.idx],c=$('#card');
+ if(!w){c.innerHTML='<p class="muted" style="font-size:18px">No words here yet. Try another list or filter.</p>';return}
+ const st=status(w),s=S.stats[w.w];
+ c.innerHTML=`<div class="cmeta"><span class="pill ${st}">${STL[st]}${s&&s.a?`, ${s.r} of ${s.a} right`:''}</span><span>${LV[w.l]}, word ${St.idx+1} of ${l.length}</span></div>
+ <div class="bigword" id="bigword">${[...w.w].map(ch=>`<span>${esc(ch)}</span>`).join('')}</div>
+ <div class="cbtns"><button class="btn honey" data-c="hear">Hear it</button><button class="btn" data-c="slow">Slowly</button><button class="btn" data-c="spell">Spell it to me</button><button class="btn primary" data-c="quiz">Quiz me</button></div>
+ <dl class="facts"><div><dt>Part of speech</dt><dd>${esc(w.p)}</dd></div><div><dt>Definition</dt><dd>${esc(w.d)}</dd></div><div><dt>Sentence</dt><dd>${esc(w.s)}</dd></div><div><dt>Language of origin</dt><dd>${w.o==='unknown'?'Not known':esc(w.o)}</dd></div>${w.say?`<div><dt>Sounds like</dt><dd>${esc(w.say)}</dd></div>`:''}${w.alt?`<div><dt>Also said</dt><dd>${esc(w.alt)}</dd></div>`:''}${w.x?`<div><dt>Also accepted</dt><dd>${w.x.map(esc).join(', ')}</dd></div>`:''}${w.n?`<div class="note"><dt>Watch out</dt><dd>${esc(w.n)}</dd></div>`:''}</dl>
+ <div class="cnav"><button class="btn" data-c="prev">Previous</button><button class="btn" data-c="next">Next</button></div>`;
+ const cc=$('#chips .cur');if(cc&&cc.scrollIntoView&&window.innerWidth>860)cc.scrollIntoView({block:'nearest'})}
+function studyAct(k){const l=studyList(),w=l[St.idx];if(!w)return;
+ if(k==='prev'||k==='next'){St.idx=(St.idx+(k==='next'?1:-1)+l.length)%l.length;Speech.stop();renderStudy();return}
+ if(k==='hear')Speech.seq([sayW(w)+'.']);
+ if(k==='slow')Speech.seq([{t:sayW(w),r:0.5}]);
+ if(k==='spell')Speech.seq([sayW(w)+'.',300,...spellItems(w.w),300,sayW(w)+'.'],i=>$$('#bigword span').forEach((s,j)=>s.classList.toggle('say',j===i)));
+ if(k==='quiz')startRound([w])}
+
+/* progress */
+function renderProgress(){let a=0,r=0,tried=0;for(const w of WORDS){const s=S.stats[w.w];if(s&&s.a){tried++;a+=s.a;r+=s.r}}
+ $('#kpis').innerHTML=`<div class="kpi"><b>${tried}</b><span>of 450 words tried</span></div><div class="kpi"><b>${a?Math.round(r/a*100)+'%':'-'}</b><span>spelled right overall</span></div><div class="kpi"><b>${S.best}</b><span>longest streak in a row</span></div>`;
+ $('#prows').innerHTML=[1,2,3].map(l=>{const ws=WORDS.filter(w=>w.l===l),g=ws.filter(w=>status(w)==='got').length,t=ws.filter(w=>status(w)==='tricky').length;return`<div class="prow"><b>${LV[l]}</b>${bar(g,t,ws.length)}<span class="nums">${g} learned, ${t} tricky, ${ws.length-g-t} not tried</span></div>`}).join('');
+ const tr=WORDS.filter(w=>status(w)==='tricky');
+ $('#trickyChips').innerHTML=tr.length?tr.map(w=>`<button class="chip tricky" data-tw="${w.id}">${esc(w.w)}</button>`).join(''):'<p class="muted">No tricky words right now.</p>';
+ $('#practiceTricky').disabled=!tr.length;const rb=$('#resetBtn');rb.textContent='Erase all progress';rb.dataset.armed=''}
+
+/* options */
+function renderVoices(){const sel=$('#optVoice');if(!sel)return;sel.disabled=!Speech.ok;const cur=Speech.voice?Speech.voice.voiceURI:'';
+ const tag=v=>/premium/i.test(v.voiceURI+v.name)?' Premium':/enhanced/i.test(v.voiceURI+v.name)?' Enhanced':'';
+ sel.innerHTML=`<option value=""${cur?'':' selected'}>iPad's voice setting (recommended)</option>`+Speech.voices.slice().sort((a,b)=>(/en[-_]US/i.test(b.lang)-/en[-_]US/i.test(a.lang))||a.name.localeCompare(b.name)).map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===cur?' selected':''}>${esc(v.name)}${tag(v)} (${esc(v.lang)})</option>`).join('')}
+function renderOptions(){$$('.micopt').forEach(r=>r.hidden=!micOK);$('#micNote').hidden=micOK;$('#optName').value=S.settings.name;$('#optRate').value=S.settings.rate;rateLabel();renderVoices();
+ $$('.sw').forEach(b=>b.setAttribute('aria-checked',String(!!S.settings[b.dataset.opt])));setSeg($('#v-options [data-set="layout"]'),S.settings.layout)}
+function rateLabel(){const r=+S.settings.rate;$('#rateLbl').textContent=r<0.8?'Slow':r<0.95?'Normal':r<1.1?'A bit faster':'Fast'}
+
+/* events */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.view){Speech.stop();show(t.dataset.view);return}
+ if(t.dataset.lv){const l=+t.dataset.lv,L=S.setup.levels;if(L.includes(l)){if(L.length>1)L.splice(L.indexOf(l),1)}else L.push(l);persist();renderSetup();return}
+ const seg=t.closest('[data-set]');if(seg&&t.dataset.v!==undefined){const k=seg.dataset.set;if(k==='layout'){S.settings.layout=t.dataset.v;persist();renderOptions();renderKbd();return}S.setup[k]=t.dataset.v;persist();renderSetup();return}
+ const sseg=t.closest('[data-study]');if(sseg){const k=sseg.dataset.study;if(k==='level'){St.level=+t.dataset.v;St.q='';$('#search').value=''}else St.filter=t.dataset.v;St.idx=0;renderStudy();return}
+ if(t.dataset.k!==undefined){typeKey(t.dataset.k);return}
+ if(t.dataset.ask){ask(t.dataset.ask);return}
+ if(t.dataset.si!==undefined){St.idx=+t.dataset.si;Speech.stop();renderStudy();const w=studyList()[St.idx];if(w)Speech.seq([sayW(w)+'.']);if(window.innerWidth<=860)$('#card').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.dataset.c){studyAct(t.dataset.c);return}
+ if(t.dataset.tw!==undefined){const w=WORDS[+t.dataset.tw];St.level=w.l;St.filter='all';St.q='';$('#search').value='';St.idx=WORDS.filter(x=>x.l===w.l).indexOf(w);show('study');return}
+ if(t.dataset.opt){const k=t.dataset.opt;S.settings[k]=!S.settings[k];persist();renderOptions();return}
+ const act=t.dataset.act;
+ if(act==='next')return goNext();
+ if(act==='retry')return retry();
+ if(act==='keep'){$('#confirmEnd').hidden=true;return}
+ if(act==='end'){$('#confirmEnd').hidden=true;return endRound()}
+ if(act==='again'){show('practice');return}
+ if(act==='redoMissed'){startRound(shuffle(R.missed||[]));return}
+ if(act==='studyMissed'){const m=R.missed||[];if(m.length){St.q='';St.filter='tricky';St.level=m[0].l;$('#search').value='';St.idx=0}show('study');return}
+ if(t.id==='startBtn'){const p=buildPool();const n=S.setup.count==='all'?p.length:Math.min(+S.setup.count,p.length);startRound(shuffle(p).slice(0,n));return}
+ if(t.id==='endBtn'){$('#confirmEnd').hidden=!$('#confirmEnd').hidden;return}
+ if(t.id==='micBtn'){if(Mic.on)Mic.stop();else Mic.start();return}
+ if(t.id==='clearBtn'){if(R.state==='spelling'&&!S.settings.strict){R.typed='';renderTiles()}return}
+ if(t.id==='practiceTricky'){const tr=WORDS.filter(w=>status(w)==='tricky');startRound(shuffle(tr));return}
+ if(t.id==='resetBtn'){if(t.dataset.armed){S.stats={};S.best=0;persist();renderProgress()}else{t.dataset.armed='1';t.textContent='Tap again to erase everything';setTimeout(()=>{if(t.dataset.armed){t.dataset.armed='';t.textContent='Erase all progress'}},4000)}return}
+ if(t.id==='testVoice'){const nm=S.settings.name.trim();Speech.seq([`${nm?nm+', y':'Y'}our word is: cabin.`,400,...spellItems('cabin')]);return}
+});
+$('#optName').addEventListener('input',e=>{S.settings.name=e.target.value.slice(0,24);persist()});
+$('#optRate').addEventListener('input',e=>{S.settings.rate=+e.target.value;persist();rateLabel()});
+$('#optVoice').addEventListener('change',e=>{S.settings.voice=e.target.value;persist();Speech.pick();Speech.seq(['Hello! I will be your judge today.'])});
+$('#search').addEventListener('input',e=>{St.q=e.target.value.trim();St.idx=0;renderStudy()});
+document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(view==='bee'){if(Mic.on&&e.key==='Enter'){e.preventDefault();Mic.stop();return}if(R.state==='spelling'){if(/^[a-z]$/i.test(e.key)){e.preventDefault();typeKey(e.key.toLowerCase());flash(e.key.toLowerCase())}else if(e.key==='Backspace'){e.preventDefault();typeKey('back')}else if(e.key==='Enter'){e.preventDefault();typeKey('done')}else if(e.key==='-'){typeKey('-')}else if(e.key===' '){e.preventDefault();typeKey(' ')}}
+  else if(R.state==='verdict'&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();goNext()}}
+ else if(view==='study'){if(e.key==='ArrowRight')studyAct('next');if(e.key==='ArrowLeft')studyAct('prev')}});
+function flash(k){const b=$(`#kbd [data-k="${k}"]`);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),120)}}
+const ro=new ResizeObserver(()=>{if(view==='bee')renderTiles()});ro.observe(document.body);
+
+if(!Speech.ok)$('#noSpeech').hidden=false;
+if(!WORDS.length)$('#poolInfo').textContent='The word list did not load. Please reload the page.';
+show('practice');
+}
+</script>
+</body>
+</html>
