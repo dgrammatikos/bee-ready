@@ -126,6 +126,7 @@ details.how summary{font:600 20px/1.2 var(--fd);cursor:pointer;min-height:44px;d
 .answer{background:var(--board);border-radius:22px;padding:14px;display:flex;align-items:center;gap:10px;min-height:96px}
 .tiles{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;--tw:52px}
 .tile{width:var(--tw);height:calc(var(--tw)*1.18);border-radius:10px;background:var(--tile);color:#2B1D0E;display:grid;place-items:center;font:700 calc(var(--tw)*.6)/1 var(--fd);text-transform:uppercase;box-shadow:inset 0 -4px 0 rgba(43,29,14,.18)}
+.tile.live{background:#FFE7A3;box-shadow:inset 0 0 0 3px var(--honey2)}
 .tile.sp{background:transparent;box-shadow:none;width:calc(var(--tw)*.45)}
 .tile.caret{background:transparent;box-shadow:none;border:3px dashed rgba(255,248,231,.35)}
 .tile.caret::after{content:"";width:3px;height:55%;background:var(--honey);animation:blink 1s steps(1) infinite}
@@ -985,27 +986,36 @@ function parseSpelling(text,w){
   if(/^[a-z]$/.test(lo)){out+=lo;continue}
   if(NAME2L[lo]){out+=NAME2L[lo];continue}
   if(/^[A-Z]{2,}$/.test(t)){out+=lo;continue}}
- return out.replace(/ +/g,' ').replace(/^ | $/g,'')}
+ return out}
 const Mic={rec:null,on:false,text:'',err:null,done:true,
  start(){if(!micOn()||this.on||R.state!=='spelling')return;Speech.stop();let r;
   try{r=new SR()}catch(e){cap('The microphone could not start on this device.');return}
   r.lang='en-US';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
-  this.rec=r;this.on=true;this.done=false;this.text='';this.err=null;
-  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=' '+e.results[i][0].transcript;this.text=t.trim();this.apply();this.bump(4500)};
+  this.rec=r;this.on=true;this.done=false;this.text='';this.err=null;this.chunks=[];this.live='';this.settled=false;this.lastAt=0;
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=' '+e.results[i][0].transcript;const n=e.results.length;this.take(t.trim(),!!(n&&e.results[n-1].isFinal));this.bump(6000)};
   r.onerror=e=>{this.err=e.error||'error'};
   r.onend=()=>this.finish();
   setAudioSession('play-and-record');
   try{r.start()}catch(e){setAudioSession('playback');this.on=false;this.rec=null;renderMic();cap('The microphone could not start. Tap it to try again.');return}
   R.typed='';renderTiles();$('#heard').textContent='';renderMic();
-  cap('Listening... say the word, spell it, then say the word again. Tap the red button when you finish.');this.bump(8000)},
+  cap('Listening... say the word, then each letter with a short pause, then the word again. Tap the red button when you finish.');this.bump(9000)},
+ take(t,fin){const now=Date.now(),gap=this.lastAt?now-this.lastAt:0;this.lastAt=now;
+  if(t===this.live&&gap<600){this.settled=this.settled||fin;return}
+  if(this.live&&!this.settled&&gap>1100)this.settled=true;
+  if(this.settled&&this.live){const w=cur(),a=parseSpelling(this.live,w).trim(),b=parseSpelling(t,w).trim();
+   const grows=(t.length>this.live.length&&t.startsWith(this.live))||(a&&b.length>a.length&&b.startsWith(a));
+   if(!grows)this.chunks.push(this.live)}
+  this.live=t;this.settled=fin;this.apply()},
  bump(ms){clearTimeout(this.idle);this.idle=setTimeout(()=>this.stop(),ms)},
  stop(){clearTimeout(this.idle);if(!this.on)return;try{this.rec&&this.rec.stop()}catch(e){}setTimeout(()=>{if(this.on){try{this.rec&&this.rec.abort()}catch(e){}this.finish()}},1500)},
  abort(){clearTimeout(this.idle);if(!this.on)return;setAudioSession('playback');this.done=true;try{this.rec&&this.rec.abort()}catch(e){}this.on=false;this.rec=null;renderMic()},
- apply(){if(R.state!=='spelling')return;R.typed=parseSpelling(this.text,cur()).slice(0,32);renderTiles();$('#heard').textContent=this.text?'The iPad heard: "'+this.text+'"':''},
- finish(){if(this.done)return;setAudioSession('playback');this.done=true;clearTimeout(this.idle);this.on=false;this.rec=null;this.apply();renderMic();
+ apply(){if(R.state!=='spelling')return;const w=cur(),fixed=(this.chunks||[]).map(c=>parseSpelling(c,w)).join(''),live=parseSpelling(this.live||'',w);
+  const all=(fixed+live).replace(/ +/g,' ').replace(/^ /,'');R.typed=all.slice(0,32);R.liveFrom=this.on?Math.min(all.length,fixed.replace(/ +/g,' ').replace(/^ /,'').length):-1;renderTiles();
+  const parts=[...(this.chunks||[]),this.live].filter(Boolean);$('#heard').textContent=parts.length?'Heard: '+parts.join('  \u00b7  '):''},
+ finish(){if(this.done)return;setAudioSession('playback');this.done=true;clearTimeout(this.idle);this.on=false;this.rec=null;this.apply();R.typed=R.typed.trim();R.liveFrom=-1;renderTiles();renderMic();
   if(R.state!=='spelling')return;const er=this.err;
   if(er&&er!=='no-speech'&&er!=='aborted'){micHelp(er);return}
-  if(!R.typed){cap(this.text?"I heard the word but couldn't pick out the letters. Tap the microphone and spell again with a little pause between letters.":"I didn't hear anything. Tap the microphone and try again.");return}
+  if(!R.typed){cap(((this.chunks&&this.chunks.length)||this.live)?"I heard the word but couldn't pick out the letters. Tap the microphone and spell again with a little pause between letters.":"I didn't hear anything. Tap the microphone and try again.");return}
   cap('Check the letters. Fix anything the iPad misheard, then tap Done spelling.');
   if(S.settings.readback)Speech.seq(['I heard:',...spellItems(R.typed.replace(/ /g,' '))],i=>$$('#tiles .tile:not(.caret)').forEach((t,j)=>t.classList.toggle('say',j===i)))}};
 function renderMic(){const b=$('#micBtn');if(!b)return;b.classList.toggle('on',Mic.on);$('#micLbl').textContent=Mic.on?'Listening... tap when done':'Spell it out loud';b.setAttribute('aria-pressed',String(Mic.on))}
@@ -1052,7 +1062,7 @@ const cur=()=>R.list[R.i];
 function cap(t){$('#caption').textContent=t}
 function startRound(list){if(!list.length)return;Object.assign(R,{list,i:0,ok:0,no:0,run:0,results:[],over:false});R.sudden=S.setup.sudden==='1';
  $('#confirmEnd').hidden=true;$('#wTot').textContent=list.length;show('bee');renderKbd();nextWord()}
-function nextWord(){const w=cur();Mic.abort();$('#heard').textContent='';showMicRow(true);R.typed='';R.state='spelling';R.retry=false;R.timedOut=false;
+function nextWord(){const w=cur();R.liveFrom=-1;Mic.abort();$('#heard').textContent='';showMicRow(true);R.typed='';R.state='spelling';R.retry=false;R.timedOut=false;
  $('#verdict').hidden=true;$('#kbd').hidden=false;$('#wNum').textContent=R.i+1;$('#sOk').textContent=R.ok;$('#sNo').textContent=R.no;
  $$('#asks .ask').forEach(b=>b.disabled=false);renderTiles();
  const nm=S.settings.name.trim(),lead=nm?`${nm}, your word is`:'Your word is';
@@ -1070,7 +1080,7 @@ function ask(kind){const w=cur();if(!w)return;Mic.abort();let say,txt;
  cap(txt);Speech.seq(say)}
 function renderTiles(){const el=$('#tiles'),t=R.typed;$('#clearBtn').hidden=R.state!=='spelling';
  if(!t){el.innerHTML='<span class="tile caret"></span><span class="tile hint">Tap the letters to spell</span>';fitTiles(el,6);return}
- el.innerHTML=[...t].map(c=>c===' '?'<span class="tile sp"></span>':`<span class="tile">${esc(c)}</span>`).join('')+(R.state==='spelling'?'<span class="tile caret"></span>':'');fitTiles(el,t.length+1)}
+ el.innerHTML=[...t].map((c,i)=>c===' '?'<span class="tile sp"></span>':`<span class="tile${R.liveFrom>=0&&i>=R.liveFrom?' live':''}">${esc(c)}</span>`).join('')+(R.state==='spelling'?'<span class="tile caret"></span>':'');fitTiles(el,t.length+1)}
 function fitTiles(el,n){const W=el.clientWidth||600;const tw=Math.max(24,Math.min(56,Math.floor((W-6*n)/n)));el.style.setProperty('--tw',(n>14?Math.min(tw,40):tw)+'px')}
 function renderKbd(){const rows=S.settings.layout==='abc'?['abcdefghi','jklmnopqr','stuvwxyz']:['qwertyuiop','asdfghjkl','zxcvbnm'];
  let h=rows.map((r,ri)=>`<div class="krow">${[...r].map(c=>`<button class="key" data-k="${c}" aria-label="${c.toUpperCase()}">${c}</button>`).join('')}${ri===2?`<button class="key wide back" data-k="back" aria-label="Erase last letter">${ICON.back}</button>`:''}</div>`).join('');
